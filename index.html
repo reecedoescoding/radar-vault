@@ -3,411 +3,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reece AI Radar Vault</title>
 <style>
-:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--border:#2a3040;--fg:#e8eaf0;--muted:#a3aabb;--accent:#7aa2ff;--accent-bg:#3860e0;--chip:#202634;
---r-top:#ffce6b;--r-try:#6bffb0;--r-disc:#6bc4ff;--r-watch:#c39bff;--r-ign:#666;
---top-bg:#3a2e12;--top-fg:#ffce6b;--top-bd:#5c4a1e;--try-bg:#123a26;--try-fg:#6bffb0;--try-bd:#1e5c40;--disc-bg:#12263a;--disc-fg:#6bc4ff;--disc-bd:#1e3f5c;--watch-bg:#2b1e3a;--watch-fg:#c39bff;--watch-bd:#45305c;--ign-bg:#333;--ign-fg:#c4c4c4;--ign-bd:#4a4a4a;
---urg-bg:#4a1d1d;--urg-fg:#ffb4a8;--soon-bg:#3a2e12;--soon-fg:#ffce6b;--past-bg:#2a2a2a;--past-fg:#c4c4c4;
---sans:Inter,'SF Pro Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;--head:var(--sans)}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f7fb;--card:#fff;--border:#dde1ea;--fg:#161a24;--muted:#566074;--accent:#2a4fd0;--accent-bg:#2a4fd0;--chip:#eef1f7;
---r-top:#d99a00;--r-try:#1f9d63;--r-disc:#2b8ad6;--r-watch:#8a5cd6;--r-ign:#9aa0ad;
---top-bg:#fff1c9;--top-fg:#6f4a00;--top-bd:#f0d98a;--try-bg:#d8f4e5;--try-fg:#0b6339;--try-bd:#a6e0c3;--disc-bg:#dbeaf8;--disc-fg:#0a5388;--disc-bd:#a9cdee;--watch-bg:#ebe2f9;--watch-fg:#55289a;--watch-bd:#cdb9ee;--ign-bg:#e9eaee;--ign-fg:#444a58;--ign-bd:#d0d3da;
---urg-bg:#fde0dc;--urg-fg:#9b1c0c;--soon-bg:#fff1c9;--soon-fg:#6f4a00;--past-bg:#ececf0;--past-fg:#4d5362}
-*{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--fg);line-height:1.4}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 22px 0}
-h1{margin:0 0 8px;font-size:20px;font-family:var(--head);font-weight:700;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px}
-#theme{margin-left:auto;align-self:center;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;cursor:pointer}
-#theme:hover{color:var(--fg);border-color:var(--accent)}
-h1 span#updated{color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
-#tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:40px;padding:5px 13px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--muted);font-size:13px}
-.tab:hover{color:var(--fg)}
-.tab[aria-current]{background:var(--accent-bg);border-color:var(--accent-bg);color:#fff}
-.item,.panel,.brief{box-shadow:0 1px 2px rgba(20,30,60,.04)}
-main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:4px}
-#search{flex:1 1 300px;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:14px}
-#search::placeholder{color:var(--muted);opacity:1}
+:root{--bg:#0f1117;--card:#171a23;--border:#262b38;--fg:#e8eaf0;--muted:#9aa1b2;--accent:#5b8cff;--chip:#202634}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:18px 22px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{margin:0 0 10px;font-size:19px}h1 span{color:var(--muted);font-size:13px;font-weight:400;margin-left:8px}
+.tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.tab{padding:6px 13px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--muted);font-size:13px}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#search{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:14px;outline:none;margin-bottom:8px}
 #search:focus{border-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:36px;padding:4px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
-.countrow[hidden]{display:none}
-.countrow{display:flex;align-items:center;gap:12px;min-height:30px;font-size:12px;color:var(--muted);margin:2px 0 8px}
-#clear{background:none;border:0;padding:4px 0;color:var(--accent);cursor:pointer;font-size:12px;text-decoration:underline}
-.t-Top{--rule:var(--r-top)}.t-Try{--rule:var(--r-try)}.t-Discuss{--rule:var(--r-disc)}.t-Watch{--rule:var(--r-watch)}.t-Ignore{--rule:var(--r-ign)}
-.item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--rule,var(--border));border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.item .top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
-.item .nm{margin:0 4px 0 0;font-weight:650;font-size:16px;letter-spacing:-.01em;font-family:var(--head)}
-.item.past .nm{color:var(--muted)}
-.item.sparse{padding:10px 14px}
-.item.sparse .meta{margin-top:4px}
-.badge{font-size:11px;padding:2px 9px;border-radius:12px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
-.badge.tag-Top{background:var(--top-bg);color:var(--top-fg);border-color:var(--top-bd)}
-.badge.tag-Try{background:var(--try-bg);color:var(--try-fg);border-color:var(--try-bd)}
-.badge.tag-Discuss{background:var(--disc-bg);color:var(--disc-fg);border-color:var(--disc-bd)}
-.badge.tag-Watch{background:var(--watch-bg);color:var(--watch-fg);border-color:var(--watch-bd)}
-.badge.tag-Ignore{background:var(--ign-bg);color:var(--ign-fg);border-color:var(--ign-bd)}
-.badge.new{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
-.dl{font-size:11px;font-weight:600;padding:2px 9px;border-radius:12px;white-space:nowrap}
-.dl.urgent{background:var(--urg-bg);color:var(--urg-fg)}
-.dl.soon{background:var(--soon-bg);color:var(--soon-fg)}
-.dl.later{background:var(--chip);color:var(--muted)}
-.dl.past{background:var(--past-bg);color:var(--past-fg)}
-.item p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
-.lbl{color:var(--fg);font-weight:600}
-.item .act{margin-top:10px}
+.chip{padding:4px 11px;border-radius:14px;background:var(--chip);border:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
+.item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.item .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item .nm{font-weight:600;font-size:15px}
+.badge{font-size:11px;padding:2px 9px;border-radius:12px;border:1px solid var(--border);color:var(--muted)}
+.badge.tag-Top{background:#3a2e12;color:#ffce6b;border-color:#5c4a1e}
+.badge.tag-Try{background:#123a26;color:#6bffb0;border-color:#1e5c40}
+.badge.tag-Discuss{background:#12263a;color:#6bc4ff;border-color:#1e3f5c}
+.badge.tag-Watch{background:#2b1e3a;color:#c39bff;border-color:#45305c}
+.badge.tag-Ignore{background:#333;color:#888}
+.item p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.item p b{color:var(--fg)}
 .item a{color:var(--accent);text-decoration:none;font-size:13px;word-break:break-all}
-.item a:hover{text-decoration:underline}
-.meta{font-size:12px;color:var(--muted);margin-top:8px}
-.sec{margin:26px 0 8px;font-size:16px;font-family:var(--head);font-weight:650;letter-spacing:-.01em;border-bottom:1px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.meta{font-size:11px;color:var(--muted);margin-top:8px}
+.sec{margin:26px 0 8px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
 .sec small{color:var(--muted);font-weight:400;font-size:12px}
 #list.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 12px 12px}
 .panel .sec{margin:12px 0 10px}
-.panel .item{border:none;border-left:3px solid var(--rule,var(--border));background:var(--chip);padding:10px 12px;margin-bottom:8px}
-.more{display:inline-block;margin-top:2px;font-size:12px;color:var(--accent)}
-.glance{display:flex;flex-wrap:wrap;gap:8px}
-.glance a{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:6px 14px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--muted);text-decoration:none;font-size:13px}
-.glance a:hover{border-color:var(--accent);color:var(--fg)}
-.glance b{color:var(--fg);font-size:15px}
-.agenda{grid-column:1/-1}
-.agenda .item{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:4px 14px;margin-bottom:6px}
-.when{text-align:center;line-height:1.1}
-.when b{display:block;font-family:var(--head);font-size:22px;color:var(--fg)}
-.when span{font-size:12px;color:var(--muted)}
-.agenda .nm a{color:var(--fg);word-break:normal;font-size:inherit}
-.agenda .nm a:hover{color:var(--accent)}
-.agenda .sub{font-size:13px;color:var(--muted)}
-.brief{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px}
-.brief summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 16px;cursor:pointer;min-height:44px}
-.brief summary .bd{font-weight:650;font-size:16px;letter-spacing:-.01em;font-family:var(--head)}
-.brief summary .hl{flex-basis:100%;font-size:13px;color:var(--muted)}
-.brief[open] summary .hl{display:none}
-.brief .body{padding:0 16px 14px;border-top:1px solid var(--border)}
-.ed+.ed{margin-top:18px;padding-top:6px;border-top:1px dashed var(--border)}
-.edh{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.ed h3:not(.edh),.ed h4{margin:14px 0 4px;font-size:13px;color:var(--fg)}
-.ln{font-size:13px;color:var(--muted);line-height:1.55;margin:2px 0}
-.ln b{color:var(--fg)}
-.ln a{color:var(--accent);word-break:break-all}
-.ln.li{padding-left:2px}
-.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:600px){
-  h1 span#updated{display:none}
-  #theme{min-height:32px}
-  main{padding:12px 14px 40px}
-  header{padding:10px 14px 0}
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .chip{flex:none}
-  #list.grid{grid-template-columns:1fr}
-  .toolbar{display:block}
-  #search{width:100%;margin-bottom:8px}
-  .agenda .item{grid-template-columns:48px 1fr}
-  .agenda .dl{grid-column:2;justify-self:start}
-}
-@media(max-height:500px){header{position:static}}
-@media(forced-colors:active){.tab[aria-current],.chip[aria-pressed="true"]{outline:2px solid CanvasText}}
-</style>
-<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script></head><body>
-<header><h1>Reece AI Radar Vault <span id="updated">updated 2026-12-10</span><button id="theme" type="button"></button></h1>
-<nav id="tabs" aria-label="Sections"></nav></header>
-<main>
-<div class="toolbar">
-<label class="sr" for="search">Search items, links and notes</label>
-<input id="search" type="search" placeholder="Search items, links, why-it-matters..." autocomplete="off">
-<div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
-</div>
-<div class="countrow" id="countrow"><span id="count" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div>
-<h2 id="viewtitle" class="sr" tabindex="-1"></h2>
-<div id="list"></div>
-</main>
+.panel .item{border:none;background:var(--chip);padding:10px 12px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--accent)}
+.stat span{font-size:11px;color:var(--muted)}
+.brief{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.brief h3{margin:0 0 6px;font-size:15px}
+.brief pre{white-space:pre-wrap;font-family:inherit;font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.brief.collapsed pre{max-height:80px;overflow:hidden}
+.count{font-size:12px;color:var(--muted);margin:4px 0 10px}
+@media(max-width:600px){main{padding:12px 14px 40px}header{padding:14px 14px 8px}}
+</style></head><body>
+<header><h1>Reece AI Radar Vault <span>updated 2026-12-10</span></h1>
+<div class="tabs" id="tabs"></div>
+<input id="search" placeholder="Search items, links, why-it-matters...">
+<div class="chips" id="chips"></div></header>
+<main><div id="count" class="count"></div><div id="list"></div></main>
 <script>
-const themeBtn = document.getElementById('theme');
-const paintTheme = () => { const light = document.documentElement.dataset.theme === 'light'; themeBtn.textContent = light ? '\u263E Dark' : '\u2600 Light'; themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); };
-themeBtn.onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} paintTheme(); };
-paintTheme();
-const DATA = {"entries": [{"name": "Google Nano Banana 3 image model (Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Egonex-AI/Understand-Anything", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.", "why": "", "link": "https://github.com/Egonex-AI/Understand-Anything", "days": ["2026-12-10"]}, {"name": "tt-a1i/archify", "tag": "Try", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.", "why": "", "link": "https://github.com/tt-a1i/archify", "days": ["2026-12-10"]}, {"name": "Grok Build multiplayer agents (Dec 2)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Google Nano Banana 3 in Gemini (Dec 8)", "tag": "Try", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "hindsightai/hindsight", "tag": "Top pick", "category": "Top pick", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.", "link": "https://github.com/hindsightai/hindsight", "days": ["2026-12-10"]}, {"name": "AI Summit London, Jun 9-10 2027, Tobacco Dock", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "Deadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.", "link": "https://london.theaisummit.com/", "days": ["2026-12-10"]}, {"name": "Amazon Ergo open-weight 1.1T model", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Civo Navigate London, Sep 27 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "Deadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.", "link": "https://www.civo.com/navigate/london/2027", "days": ["2026-12-10"]}, {"name": "mvanhorn/last30days-skill", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.", "why": "instant fan-sentiment scans around match weeks.", "link": "https://github.com/mvanhorn/last30days-skill", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "magnitudedev/magnitude", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "local inference engine spreading models across GPU/RAM/SSD.", "why": "cheap on-device models for internal automation pilots.", "link": "https://github.com/magnitudedev/magnitude", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "mksglu/context-mode", "tag": "Try", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.", "why": "", "link": "https://github.com/mksglu/context-mode", "days": ["2026-12-10"]}, {"name": "cursor/plugins", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.", "why": "", "link": "https://github.com/cursor/plugins", "days": ["2026-12-10"]}, {"name": "NYT sues Musk's SpaceXSI over Grok", "tag": "Discuss", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Advances in AI Conference, Apr 6-7 2027, Manchester", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-10", "what": "", "why": "local, cheap (£150 early bird) applied-AI scouting.", "link": "https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "Microsoft seeks US release-halt powers", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Asymptote-Labs/agent-beacon", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.", "why": "", "link": "https://github.com/Asymptote-Labs/agent-beacon", "days": ["2026-12-10"]}, {"name": "EveryInc/compound-engineering-plugin", "tag": "Watch", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.", "why": "", "link": "https://github.com/EveryInc/compound-engineering-plugin", "days": ["2026-12-10"]}, {"name": "Gemini agent for work, worldwide rollout (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "microsoft/FreeHand", "tag": "Top pick", "category": "Top pick", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.", "link": "https://github.com/microsoft/FreeHand", "days": ["2026-12-09"]}, {"name": "stablyai/orca", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-09", "what": "run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.", "why": "", "link": "https://github.com/stablyai/orca", "days": ["2026-12-08", "2026-12-09"]}, {"name": "jackwener/OpenCLI", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-09", "what": "", "why": "turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.", "link": "https://github.com/jackwener/OpenCLI", "days": ["2026-12-08", "2026-12-09"]}, {"name": "Meta Muse agent live across all 27 EU countries (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "Canva Cora agent (Dec 8)", "tag": "Ignore", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "glassray/good-mcp-server", "tag": "Watch", "category": "Skills", "first": "2026-12-09", "last": "2026-12-09", "what": "skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.", "why": "", "link": "https://github.com/glassray/good-mcp-server", "days": ["2026-12-09"]}, {"name": "openai/mcpfs", "tag": "Watch", "category": "GitHub", "first": "2026-12-09", "last": "2026-12-09", "what": "official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.", "why": "", "link": "https://github.com/openai/mcpfs", "days": ["2026-12-09"]}, {"name": "Transport AI 2027, Jan 28, Birmingham", "tag": "Ignore", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "https://agentconfs.com/topics/ai-general", "days": ["2026-12-09"]}, {"name": "Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "AI Safety & Trust Summit, Feb 24-25 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "Deadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.", "link": "https://agentconfs.com/cfp", "days": ["2026-12-09"]}, {"name": "Copilot Fusion GA (GitHub, Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "agentic chatbot patterns map straight onto fan-facing bots.", "link": "https://agentconfs.com/ai-conferences/united-kingdom", "days": ["2026-12-08"]}, {"name": "magicX \"Intent Model\" real-time assistants (Dec 4)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "HKUDS/Game-Anything", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.", "link": "https://github.com/HKUDS/Game-Anything", "days": ["2026-12-08"]}, {"name": "Meta Muse agent live across the EU (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "MTVA-Bench open multi-turn voice agent benchmark (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "AI in Production, Jun 10-11 2027, Newcastle", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "Deadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.", "link": "https://ai-in-production.jumpingrivers.com/", "days": ["2026-12-08"]}, {"name": "VoltAgent/awesome-design-md", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.", "why": "", "link": "https://github.com/VoltAgent/awesome-design-md", "days": ["2026-12-08"]}, {"name": "NVlabs/nanolize", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "shrinks any repo to ~half the code while preserving chosen behaviours.", "why": "candidate for trimming legacy code before AI tooling onboards it.", "link": "https://github.com/NVlabs/nanolize", "days": ["2026-12-08"]}, {"name": "AI Engineer Europe, Feb 17-19 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "Deadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.", "link": "https://ai.engineer/europe/2027", "days": ["2026-12-08"]}, {"name": "ScaleDown single-task small models, free all December", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}], "briefings": [{"date": "2026-12-10", "kind": "Radar", "text": "AI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n2. cursor/plugins - Watch\nWhat: official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.\nhttps://github.com/cursor/plugins\n3. Asymptote-Labs/agent-beacon - Watch\nWhat: cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.\nhttps://github.com/Asymptote-Labs/agent-beacon\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. EveryInc/compound-engineering-plugin - Watch\nWhat: 35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.\nhttps://github.com/EveryInc/compound-engineering-plugin\n\nX tools (web-aggregated; no free X trending feed)\n1. Grok Build multiplayer agents (Dec 2) - Watch; default-multiplayer agent building worth tracking (unverified).\n2. Google Nano Banana 3 image model (Dec 8) - Watch; next-gen image gen for editorial/social assets (unverified).\n\nUK events\n1. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.\nhttps://www.civo.com/navigate/london/2027\n2. AI Summit London, Jun 9-10 2027, Tobacco Dock - Discuss\nDeadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.\nhttps://london.theaisummit.com/\n\nLiveScore experiment\nRun archify on LiveScore's live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding/docs you can show editorial and engineering.\n\n---\n\nAI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on everyday machines. Why for you: cheap local model serving for internal prototypes.\nhttps://github.com/magnitudedev/magnitude\n2. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of coding agents' context via SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n3. Egonex-AI/Understand-Anything - Watch\nWhat: turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.\nhttps://github.com/Egonex-AI/Understand-Anything\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning codebases/plans into interactive diagrams. Why for you: quick architecture docs for stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. mvanhorn/last30days-skill - Watch\nWhat: agent skill searching Reddit, X, YouTube, TikTok etc. on any topic. Why for you: cheap fan-sentiment research for sports content.\nhttps://github.com/mvanhorn/last30days-skill\n\nX tools (web-aggregated; no free X feed)\n1. Google Nano Banana 3 in Gemini (Dec 8) - Try (15 minutes); free image gen with layers and transparent backgrounds; useful for editorial/social assets.\n2. Gemini agent for work, worldwide rollout (Dec 7) - Watch; agents inside Gmail/Docs, watch for adoption patterns (unverified).\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP closes today 10 Dec, early bird to Jan 15 (£150). Why for you: local academic AI event, easy poster/talk slot.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes.\nhttps://www.civo.com/navigate/london/2027\n\nLiveScore experiment\nPoint archify or Understand-Anything at the live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding and docs."}, {"date": "2026-12-10", "kind": "News", "text": "AI news - 2026-12-10\n\n1. NYT sues Musk's SpaceXSI over Grok - Discuss\nWhat: NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.\nWhy for you: copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.\nhttps://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/\n\n2. Microsoft seeks US release-halt powers - Watch (unverified)\nWhat: 8 Dec policy paper reportedly asks Congress for AI safety law incl. power to halt dangerous frontier releases.\nWhy for you: a major vendor pushing governance - early signal of compliance duties that will reach enterprise AI teams.\nhttps://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor\n\n3. Amazon Ergo open-weight 1.1T model - Watch\nWhat: Amazon released Ergo, an open-weight reasoning model for software engineering and enterprise agent workflows, on Bedrock.\nWhy for you: another self-hostable option when data control or cost matters for our deployments.\nhttps://ai-news.ikangai.com/briefs/2026-12-10/"}, {"date": "2026-12-09", "kind": "Radar", "text": "AI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. openai/mcpfs - Watch\nWhat: official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.\nhttps://github.com/openai/mcpfs\n2. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill that searches Reddit, X, YouTube, TikTok, HN and 15+ sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n3. jackwener/OpenCLI - Watch\nWhat: turns any website into a CLI for agents via your logged-in Chrome, 170+ site adapters. Why for you: automation over sites with no public API.\nhttps://github.com/jackwener/OpenCLI\n\nX tools (web-aggregated; no free X trending feed)\n1. Meta Muse agent live across all 27 EU countries (Dec 7) - Watch; consumer-agent habits that fan apps will need to match.\n2. Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7) - Watch; cheap local transcription for voice scores/updates. (unverified)\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP for posters/spotlight talks closes TOMORROW, 10 Dec, 11pm. Why for you: University of Manchester AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Transport AI 2027, Jan 28, Birmingham - Ignore (unless ops-data angle arises); near you but sector-specific.\nhttps://agentconfs.com/topics/ai-general\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube to hand editorial as a matchday-content pilot.\n\n---\n\nAI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (200-word prompt, one bash tool, model manages its own context, ~9k stars in 3 weeks); lean harnesses beating heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on ordinary machines. Why for you: run mid-size models on existing hardware for cheap internal pilots.\nhttps://github.com/magnitudedev/magnitude\n2. stablyai/orca - Watch\nWhat: run a fleet of agent bots (Claude Code, Codex) under your own subscription, desktop/mobile. Why for you: pattern for parallel agent workers on live ops tasks.\nhttps://github.com/stablyai/orca\n\nSkills\n1. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill searching Reddit, X, YouTube, TikTok, HN, Polymarket +15 sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n2. glassray/good-mcp-server - Watch\nWhat: skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.\nhttps://github.com/glassray/good-mcp-server\n\nX tools (web-aggregated; no free X trending feed)\n1. Copilot Fusion GA (GitHub, Dec 8) - Watch; new Copilot plumbing worth tracking for MS-shop automation.\n2. Canva Cora agent (Dec 8) - Ignore; consumer design agent, sets expectation bar for agentic UX.\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: poster/spotlight CFP closes TOMORROW, 10 Dec, 11pm GMT. Why for you: UoM AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. AI Safety & Trust Summit, Feb 24-25 2027, London - Discuss\nDeadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.\nhttps://agentconfs.com/cfp\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube as a matchday-content pilot for editorial."}, {"date": "2026-12-08", "kind": "Radar", "text": "AI DAILY - Tue 8 Dec 2026\nTOP PICK: stablyai/orca (+15k stars/wk) - parallel coding-agent fleet across git worktrees; a cheap way to scale AI-assisted dev for LiveScore's eng teams.\nGITHUB:\n- microsoft/Freehand - minimal agent harness (one bash tool, model-managed context); evidence simpler agent design beats complex workflows.\n- openai/mcpfs - mounts MCP servers as a filesystem; neat pattern for plugging agents into live sports data feeds.\n- HKUDS/Game-Anything (+1.3k/day) - open interactive-simulation engine; potential fan-engagement playbook.\nX TRENDS:\n- GitHub Copilot Fusion GA - agentic coding going mainstream; benchmark for internal dev-tool adoption.\n- opencode + Gemini 4 Neon - teams publicly switching from Claude Code; model-agnostic harnesses de-risk vendor lock-in.\n- Grok Bot automation - bot-building on X accelerating; relevant to social fan interaction. (web-aggregated, not X-native: xurl unavailable)\nUK EVENTS:\n- East London AI Summit, Dec 12, London - local, low-cost scouting of applied AI.\n- Peak of Data and AI, Mar 9-11, QEII Centre London - data-integration focus matches sports-data ops.\n- AI Summit London, Jun 9-10, Tobacco Dock - flagship enterprise AI; vendor/partner landscape.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: jackwener/OpenCLI - turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.\n\nGitHub\n1. NVlabs/nanolize - Watch\n  What: shrinks any repo to ~half the code while preserving chosen behaviours.\n  Why for you: candidate for trimming legacy code before AI tooling onboards it.\n  https://github.com/NVlabs/nanolize\n2. mvanhorn/last30days-skill - Try (15 minutes)\n  What: agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.\n  Why for you: instant fan-sentiment scans around match weeks.\n  https://github.com/mvanhorn/last30days-skill\n3. magnitudedev/magnitude - Watch\n  What: local inference engine spreading models across GPU/RAM/SSD.\n  Why for you: cheap on-device models for internal automation pilots.\n  https://github.com/magnitudedev/magnitude\nX tools\n1. Meta Muse agent live across the EU (Dec 7) - Watch; consumer agents at scale in our regulatory zone.\n2. magicX \"Intent Model\" real-time assistants (Dec 4) - Watch; real-time assistant pattern fits live-scores UX. (web-aggregated, not X-native)\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\n  Deadline: poster/spotlight CFP closes 10 Dec 2026 - two days away.\n  Why for you: local, cheap (£150 early bird) applied-AI scouting.\n  https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh - Discuss\n  Deadline: none published yet.\n  Why for you: agentic chatbot patterns map straight onto fan-facing bots.\n  https://agentconfs.com/ai-conferences/united-kingdom\nLiveScore experiment\nInstall last30days-skill (or point your agent at Reddit/X via OpenCLI), run \"LiveScore vs FlashScore vs Sofascore fan sentiment, last 30 days\". ~15 min. Success: a one-page digest of top praise/complaints per brand to share with product.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: HKUDS/Game-Anything - agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.\nhttps://github.com/HKUDS/Game-Anything\n\nGitHub\n1. VoltAgent/awesome-design-md - Try (15 minutes)\nWhat: brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.\nhttps://github.com/VoltAgent/awesome-design-md\n2. stablyai/orca - Watch\nWhat: run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.\nhttps://github.com/stablyai/orca\n\nX tools (web-aggregated; no free X trending feed)\n1. ScaleDown single-task small models, free all December - Watch; cheaper constrained outputs for high-volume automation.\n2. MTVA-Bench open multi-turn voice agent benchmark (Dec 7) - Watch; baseline for live-scores voice UX. (unverified)\n\nUK events\n1. AI Engineer Europe, Feb 17-19 2027, London - Discuss\nDeadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.\nhttps://ai.engineer/europe/2027\n2. AI in Production, Jun 10-11 2027, Newcastle - Discuss\nDeadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.\nhttps://ai-in-production.jumpingrivers.com/\n\nLiveScore experiment\nInstall Game-Anything, prompt: \"build a matchday prediction game from this week's fixtures and odds\". ~15 min. Success: a playable browser quiz to hand product as a fan-engagement prototype."}]};
+const DATA = {"entries": [{"name": "Google Nano Banana 3 image model (Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Egonex-AI/Understand-Anything", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.", "why": "", "link": "https://github.com/Egonex-AI/Understand-Anything", "days": ["2026-12-10"]}, {"name": "tt-a1i/archify", "tag": "Try", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.", "why": "", "link": "https://github.com/tt-a1i/archify", "days": ["2026-12-10"]}, {"name": "Grok Build multiplayer agents (Dec 2)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Google Nano Banana 3 in Gemini (Dec 8)", "tag": "Try", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "hindsightai/hindsight", "tag": "Top pick", "category": "Top pick", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.", "link": "https://github.com/hindsightai/hindsight", "days": ["2026-12-10"]}, {"name": "AI Summit London, Jun 9-10 2027, Tobacco Dock", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "Deadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.", "link": "https://london.theaisummit.com/", "days": ["2026-12-10"]}, {"name": "Amazon Ergo open-weight 1.1T model", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "Amazon released Ergo, an open-weight reasoning model for software engineering and enterprise agent workflows, on Bedrock.", "why": "another self-hostable option when data control or cost matters for our deployments.", "link": "https://ai-news.ikangai.com/briefs/2026-12-10/", "days": ["2026-12-10"]}, {"name": "Civo Navigate London, Sep 27 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "Deadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.", "link": "https://www.civo.com/navigate/london/2027", "days": ["2026-12-10"]}, {"name": "mvanhorn/last30days-skill", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.", "why": "instant fan-sentiment scans around match weeks.", "link": "https://github.com/mvanhorn/last30days-skill", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "magnitudedev/magnitude", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "local inference engine spreading models across GPU/RAM/SSD.", "why": "cheap on-device models for internal automation pilots.", "link": "https://github.com/magnitudedev/magnitude", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "mksglu/context-mode", "tag": "Try", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.", "why": "", "link": "https://github.com/mksglu/context-mode", "days": ["2026-12-10"]}, {"name": "cursor/plugins", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.", "why": "", "link": "https://github.com/cursor/plugins", "days": ["2026-12-10"]}, {"name": "NYT sues Musk's SpaceXSI over Grok", "tag": "Discuss", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.", "why": "copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.", "link": "https://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/", "days": ["2026-12-10"]}, {"name": "Advances in AI Conference, Apr 6-7 2027, Manchester", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-10", "what": "", "why": "local, cheap (£150 early bird) applied-AI scouting.", "link": "https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "Microsoft seeks US release-halt powers", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "8 Dec policy paper reportedly asks Congress for AI safety law incl. power to halt dangerous frontier releases.", "why": "a major vendor pushing governance - early signal of compliance duties that will reach enterprise AI teams.", "link": "https://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor", "days": ["2026-12-10"]}, {"name": "Asymptote-Labs/agent-beacon", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.", "why": "", "link": "https://github.com/Asymptote-Labs/agent-beacon", "days": ["2026-12-10"]}, {"name": "EveryInc/compound-engineering-plugin", "tag": "Watch", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.", "why": "", "link": "https://github.com/EveryInc/compound-engineering-plugin", "days": ["2026-12-10"]}, {"name": "Gemini agent for work, worldwide rollout (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "microsoft/FreeHand", "tag": "Top pick", "category": "Top pick", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.", "link": "https://github.com/microsoft/FreeHand", "days": ["2026-12-09"]}, {"name": "stablyai/orca", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-09", "what": "run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.", "why": "", "link": "https://github.com/stablyai/orca", "days": ["2026-12-08", "2026-12-09"]}, {"name": "jackwener/OpenCLI", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-09", "what": "", "why": "turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.", "link": "https://github.com/jackwener/OpenCLI", "days": ["2026-12-08", "2026-12-09"]}, {"name": "Meta Muse agent live across all 27 EU countries (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "Canva Cora agent (Dec 8)", "tag": "Ignore", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "glassray/good-mcp-server", "tag": "Watch", "category": "Skills", "first": "2026-12-09", "last": "2026-12-09", "what": "skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.", "why": "", "link": "https://github.com/glassray/good-mcp-server", "days": ["2026-12-09"]}, {"name": "openai/mcpfs", "tag": "Watch", "category": "GitHub", "first": "2026-12-09", "last": "2026-12-09", "what": "official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.", "why": "", "link": "https://github.com/openai/mcpfs", "days": ["2026-12-09"]}, {"name": "Transport AI 2027, Jan 28, Birmingham", "tag": "Ignore", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "https://agentconfs.com/topics/ai-general", "days": ["2026-12-09"]}, {"name": "Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "AI Safety & Trust Summit, Feb 24-25 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "Deadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.", "link": "https://agentconfs.com/cfp", "days": ["2026-12-09"]}, {"name": "Copilot Fusion GA (GitHub, Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "agentic chatbot patterns map straight onto fan-facing bots.", "link": "https://agentconfs.com/ai-conferences/united-kingdom", "days": ["2026-12-08"]}, {"name": "magicX \"Intent Model\" real-time assistants (Dec 4)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "HKUDS/Game-Anything", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.", "link": "https://github.com/HKUDS/Game-Anything", "days": ["2026-12-08"]}, {"name": "Meta Muse agent live across the EU (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "MTVA-Bench open multi-turn voice agent benchmark (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "AI in Production, Jun 10-11 2027, Newcastle", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "Deadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.", "link": "https://ai-in-production.jumpingrivers.com/", "days": ["2026-12-08"]}, {"name": "VoltAgent/awesome-design-md", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.", "why": "", "link": "https://github.com/VoltAgent/awesome-design-md", "days": ["2026-12-08"]}, {"name": "NVlabs/nanolize", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "shrinks any repo to ~half the code while preserving chosen behaviours.", "why": "candidate for trimming legacy code before AI tooling onboards it.", "link": "https://github.com/NVlabs/nanolize", "days": ["2026-12-08"]}, {"name": "AI Engineer Europe, Feb 17-19 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "Deadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.", "link": "https://ai.engineer/europe/2027", "days": ["2026-12-08"]}, {"name": "ScaleDown single-task small models, free all December", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}], "briefings": [{"date": "2026-12-10", "kind": "Radar", "text": "AI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n2. cursor/plugins - Watch\nWhat: official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.\nhttps://github.com/cursor/plugins\n3. Asymptote-Labs/agent-beacon - Watch\nWhat: cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.\nhttps://github.com/Asymptote-Labs/agent-beacon\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. EveryInc/compound-engineering-plugin - Watch\nWhat: 35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.\nhttps://github.com/EveryInc/compound-engineering-plugin\n\nX tools (web-aggregated; no free X trending feed)\n1. Grok Build multiplayer agents (Dec 2) - Watch; default-multiplayer agent building worth tracking (unverified).\n2. Google Nano Banana 3 image model (Dec 8) - Watch; next-gen image gen for editorial/social assets (unverified).\n\nUK events\n1. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.\nhttps://www.civo.com/navigate/london/2027\n2. AI Summit London, Jun 9-10 2027, Tobacco Dock - Discuss\nDeadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.\nhttps://london.theaisummit.com/\n\nLiveScore experiment\nRun archify on LiveScore's live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding/docs you can show editorial and engineering.\n\n---\n\nAI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on everyday machines. Why for you: cheap local model serving for internal prototypes.\nhttps://github.com/magnitudedev/magnitude\n2. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of coding agents' context via SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n3. Egonex-AI/Understand-Anything - Watch\nWhat: turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.\nhttps://github.com/Egonex-AI/Understand-Anything\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning codebases/plans into interactive diagrams. Why for you: quick architecture docs for stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. mvanhorn/last30days-skill - Watch\nWhat: agent skill searching Reddit, X, YouTube, TikTok etc. on any topic. Why for you: cheap fan-sentiment research for sports content.\nhttps://github.com/mvanhorn/last30days-skill\n\nX tools (web-aggregated; no free X feed)\n1. Google Nano Banana 3 in Gemini (Dec 8) - Try (15 minutes); free image gen with layers and transparent backgrounds; useful for editorial/social assets.\n2. Gemini agent for work, worldwide rollout (Dec 7) - Watch; agents inside Gmail/Docs, watch for adoption patterns (unverified).\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP closes today 10 Dec, early bird to Jan 15 (£150). Why for you: local academic AI event, easy poster/talk slot.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes.\nhttps://www.civo.com/navigate/london/2027\n\nLiveScore experiment\nPoint archify or Understand-Anything at the live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding and docs."}, {"date": "2026-12-10", "kind": "News", "text": "AI news - 2026-12-10\n\n1. NYT sues Musk's SpaceXSI over Grok - Discuss\nWhat: NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.\nWhy for you: copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.\nhttps://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/\n\n2. Microsoft seeks US release-halt powers - Watch (unverified)\nWhat: 8 Dec policy paper reportedly asks Congress for AI safety law incl. power to halt dangerous frontier releases.\nWhy for you: a major vendor pushing governance - early signal of compliance duties that will reach enterprise AI teams.\nhttps://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor\n\n3. Amazon Ergo open-weight 1.1T model - Watch\nWhat: Amazon released Ergo, an open-weight reasoning model for software engineering and enterprise agent workflows, on Bedrock.\nWhy for you: another self-hostable option when data control or cost matters for our deployments.\nhttps://ai-news.ikangai.com/briefs/2026-12-10/"}, {"date": "2026-12-09", "kind": "Radar", "text": "AI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. openai/mcpfs - Watch\nWhat: official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.\nhttps://github.com/openai/mcpfs\n2. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill that searches Reddit, X, YouTube, TikTok, HN and 15+ sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n3. jackwener/OpenCLI - Watch\nWhat: turns any website into a CLI for agents via your logged-in Chrome, 170+ site adapters. Why for you: automation over sites with no public API.\nhttps://github.com/jackwener/OpenCLI\n\nX tools (web-aggregated; no free X trending feed)\n1. Meta Muse agent live across all 27 EU countries (Dec 7) - Watch; consumer-agent habits that fan apps will need to match.\n2. Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7) - Watch; cheap local transcription for voice scores/updates. (unverified)\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP for posters/spotlight talks closes TOMORROW, 10 Dec, 11pm. Why for you: University of Manchester AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Transport AI 2027, Jan 28, Birmingham - Ignore (unless ops-data angle arises); near you but sector-specific.\nhttps://agentconfs.com/topics/ai-general\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube to hand editorial as a matchday-content pilot.\n\n---\n\nAI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (200-word prompt, one bash tool, model manages its own context, ~9k stars in 3 weeks); lean harnesses beating heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on ordinary machines. Why for you: run mid-size models on existing hardware for cheap internal pilots.\nhttps://github.com/magnitudedev/magnitude\n2. stablyai/orca - Watch\nWhat: run a fleet of agent bots (Claude Code, Codex) under your own subscription, desktop/mobile. Why for you: pattern for parallel agent workers on live ops tasks.\nhttps://github.com/stablyai/orca\n\nSkills\n1. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill searching Reddit, X, YouTube, TikTok, HN, Polymarket +15 sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n2. glassray/good-mcp-server - Watch\nWhat: skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.\nhttps://github.com/glassray/good-mcp-server\n\nX tools (web-aggregated; no free X trending feed)\n1. Copilot Fusion GA (GitHub, Dec 8) - Watch; new Copilot plumbing worth tracking for MS-shop automation.\n2. Canva Cora agent (Dec 8) - Ignore; consumer design agent, sets expectation bar for agentic UX.\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: poster/spotlight CFP closes TOMORROW, 10 Dec, 11pm GMT. Why for you: UoM AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. AI Safety & Trust Summit, Feb 24-25 2027, London - Discuss\nDeadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.\nhttps://agentconfs.com/cfp\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube as a matchday-content pilot for editorial."}, {"date": "2026-12-08", "kind": "Radar", "text": "AI DAILY - Tue 8 Dec 2026\nTOP PICK: stablyai/orca (+15k stars/wk) - parallel coding-agent fleet across git worktrees; a cheap way to scale AI-assisted dev for LiveScore's eng teams.\nGITHUB:\n- microsoft/Freehand - minimal agent harness (one bash tool, model-managed context); evidence simpler agent design beats complex workflows.\n- openai/mcpfs - mounts MCP servers as a filesystem; neat pattern for plugging agents into live sports data feeds.\n- HKUDS/Game-Anything (+1.3k/day) - open interactive-simulation engine; potential fan-engagement playbook.\nX TRENDS:\n- GitHub Copilot Fusion GA - agentic coding going mainstream; benchmark for internal dev-tool adoption.\n- opencode + Gemini 4 Neon - teams publicly switching from Claude Code; model-agnostic harnesses de-risk vendor lock-in.\n- Grok Bot automation - bot-building on X accelerating; relevant to social fan interaction. (web-aggregated, not X-native: xurl unavailable)\nUK EVENTS:\n- East London AI Summit, Dec 12, London - local, low-cost scouting of applied AI.\n- Peak of Data and AI, Mar 9-11, QEII Centre London - data-integration focus matches sports-data ops.\n- AI Summit London, Jun 9-10, Tobacco Dock - flagship enterprise AI; vendor/partner landscape.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: jackwener/OpenCLI - turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.\n\nGitHub\n1. NVlabs/nanolize - Watch\n  What: shrinks any repo to ~half the code while preserving chosen behaviours.\n  Why for you: candidate for trimming legacy code before AI tooling onboards it.\n  https://github.com/NVlabs/nanolize\n2. mvanhorn/last30days-skill - Try (15 minutes)\n  What: agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.\n  Why for you: instant fan-sentiment scans around match weeks.\n  https://github.com/mvanhorn/last30days-skill\n3. magnitudedev/magnitude - Watch\n  What: local inference engine spreading models across GPU/RAM/SSD.\n  Why for you: cheap on-device models for internal automation pilots.\n  https://github.com/magnitudedev/magnitude\nX tools\n1. Meta Muse agent live across the EU (Dec 7) - Watch; consumer agents at scale in our regulatory zone.\n2. magicX \"Intent Model\" real-time assistants (Dec 4) - Watch; real-time assistant pattern fits live-scores UX. (web-aggregated, not X-native)\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\n  Deadline: poster/spotlight CFP closes 10 Dec 2026 - two days away.\n  Why for you: local, cheap (£150 early bird) applied-AI scouting.\n  https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh - Discuss\n  Deadline: none published yet.\n  Why for you: agentic chatbot patterns map straight onto fan-facing bots.\n  https://agentconfs.com/ai-conferences/united-kingdom\nLiveScore experiment\nInstall last30days-skill (or point your agent at Reddit/X via OpenCLI), run \"LiveScore vs FlashScore vs Sofascore fan sentiment, last 30 days\". ~15 min. Success: a one-page digest of top praise/complaints per brand to share with product.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: HKUDS/Game-Anything - agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.\nhttps://github.com/HKUDS/Game-Anything\n\nGitHub\n1. VoltAgent/awesome-design-md - Try (15 minutes)\nWhat: brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.\nhttps://github.com/VoltAgent/awesome-design-md\n2. stablyai/orca - Watch\nWhat: run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.\nhttps://github.com/stablyai/orca\n\nX tools (web-aggregated; no free X trending feed)\n1. ScaleDown single-task small models, free all December - Watch; cheaper constrained outputs for high-volume automation.\n2. MTVA-Bench open multi-turn voice agent benchmark (Dec 7) - Watch; baseline for live-scores voice UX. (unverified)\n\nUK events\n1. AI Engineer Europe, Feb 17-19 2027, London - Discuss\nDeadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.\nhttps://ai.engineer/europe/2027\n2. AI in Production, Jun 10-11 2027, Newcastle - Discuss\nDeadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.\nhttps://ai-in-production.jumpingrivers.com/\n\nLiveScore experiment\nInstall Game-Anything, prompt: \"build a matchday prediction game from this week's fixtures and odds\". ~15 min. Success: a playable browser quiz to hand product as a fan-engagement prototype."}]};
 const CATS = ['Overview','All','Top pick','GitHub','Skills','X tools','Conferences','News','Briefings'];
 const CATKEY = {'Top pick':'Top pick','GitHub':'GitHub','Skills':'Skills','X tools':'X tools','Conferences':'UK events','News':'News'};
-const TAGS = ['Top pick','Try','Discuss','Watch','Ignore'];
-const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-const DAY = 864e5;
-const state = {view:'Overview', q:'', tags:new Set()};
-
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const URL_RE = /https?:\/\/[^\s<]*[^\s<.,;:)!?]/g;
-const linkify = s => esc(s).replace(URL_RE, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
-const tagLabel = t => (t || '').startsWith('Try') ? 'Try' : (t || '');
-const tagClass = t => 'tag-' + ((t || '') === 'Top pick' ? 'Top' : tagLabel(t));
-const dayNum = iso => { const [y,m,d] = iso.split('-').map(Number); return Date.UTC(y, m-1, d); };
-const now = new Date();
-const NOW = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-const fmtDay = (t, opts) => new Date(t).toLocaleDateString('en-GB', Object.assign({timeZone:'UTC'}, opts));
-const fmtShort = t => fmtDay(t, {day:'numeric', month:'short'});
-
-// ---- Parse dates out of free text like "ends 14 Dec", "CFP 29 Jan 2027", "early bird to Jan 15"
-function parseDates(text) {
-  const out = [];
-  const add = (d, m, y) => {
-    let year = y ? Number(y) : new Date(NOW).getUTCFullYear();
-    let t = Date.UTC(year, m, Number(d));
-    if (!y && t < NOW - 60 * DAY) t = Date.UTC(year + 1, m, Number(d));
-    out.push(t);
-  };
-  let m;
-  const dm = /\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?(?:\s+(20\d\d))?/gi;
-  while ((m = dm.exec(text))) add(m[1], MONTHS.indexOf(m[2].toLowerCase()), m[3]);
-  const md = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:,?\s+(20\d\d))?/gi;
-  while ((m = md.exec(text))) add(m[2], MONTHS.indexOf(m[1].toLowerCase()), m[3]);
-  return out;
+const TAGS=['Top pick','Try','Try (15 minutes)','Discuss','Watch','Ignore'];
+let view='Overview', q='', tags=new Set();
+const short=t=>t==='Top pick'?'Top':(t||'').startsWith('Try')?'Try':t;
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tabs(){
+  const c=document.getElementById('tabs');c.innerHTML='';
+  const n={All:DATA.entries.length};
+  Object.entries(CATKEY).forEach(([k,v])=>n[k]=DATA.entries.filter(e=>e.category===v).length);
+  CATS.forEach(t=>{const d=document.createElement('button');d.className='tab'+(view===t?' on':'');
+    d.textContent=t==='Overview'?'Overview':(t==='Briefings'?t+' ('+DATA.briefings.length+')':t+' ('+n[t]+')');d.onclick=()=>{view=t;render();};c.appendChild(d);});
 }
-function deadlineFrom(text) {
-  if (!text) return null;
-  const dates = parseDates(text).sort((a, b) => a - b);
-  const info = {text, t:null, days:null, cls:'', label:''};
-  if (!dates.length) return info;
-  const upcoming = dates.filter(t => t >= NOW);
-  const t = upcoming.length ? upcoming[0] : dates[dates.length - 1];
-  const days = Math.round((t - NOW) / DAY);
-  info.t = t; info.days = days;
-  if (days < 0) { info.cls = 'past'; info.label = 'Closed'; }
-  else if (days === 0) { info.cls = 'urgent'; info.label = 'Closes today'; }
-  else if (days === 1) { info.cls = 'urgent'; info.label = 'Closes tomorrow'; }
-  else if (days <= 3) { info.cls = 'urgent'; info.label = `${days} days left`; }
-  else if (days <= 14) { info.cls = 'soon'; info.label = `${days} days left`; }
-  else { info.cls = 'later'; info.label = 'Closes ' + fmtShort(t); }
-  return info;
+function chips(){
+  const c=document.getElementById('chips');c.innerHTML='';
+  TAGS.forEach(t=>{const d=document.createElement('div');d.className='chip'+(tags.has(t)?' on':'');d.textContent=short(t);d.onclick=()=>{tags.has(t)?tags.delete(t):tags.add(t);chips();render();};c.appendChild(d);});
 }
-// Best-effort: when an entry carries no deadline, look for "Deadline:" under its name in the newest briefing that has one.
-function deadlineFromBriefings(name) {
-  const key = name.split(',')[0].trim();
-  const bs = DATA.briefings.slice().sort((a, b) => b.date.localeCompare(a.date));
-  for (const b of bs) {
-    let i = b.text.indexOf(key);
-    while (i !== -1) {
-      let seg = b.text.slice(i + key.length, i + key.length + 500);
-      seg = seg.split(/\n\s*\n|\n\s*\d+\.\s/)[0];
-      const m = /Deadline:\s*([^\n]*)/i.exec(seg);
-      if (m) return m[1].split(/\s*Why for you:/i)[0].replace(/[.\s]+$/, '');
-      i = b.text.indexOf(key, i + key.length);
-    }
-  }
-  return '';
+function match(e){
+  if(tags.size&&![...tags].some(t=>t===e.tag||(t==='Try'&&e.tag.startsWith('Try'))))return false;
+  if(!q)return true;
+  return (e.name+' '+e.what+' '+e.why+' '+e.link+' '+e.category+' '+e.tag+' '+e.days.join(' ')).toLowerCase().includes(q);
 }
-const LATEST = DATA.entries.reduce((m, e) => e.days.reduce((a, d) => d > a ? d : a, m), '');
-function normalise(e) {
-  let what = e.what || '', why = e.why || '', dtext = '';
-  const wm = /^([\s\S]*?)\s*Why for you:\s*([\s\S]*)$/i.exec(what);
-  if (wm) { what = wm[1].trim(); if (!why) why = wm[2].trim(); }
-  const dm = /^Deadline:\s*([\s\S]*?)(?:\s*Why for you:\s*([\s\S]*))?$/i.exec(why);
-  if (dm) { dtext = dm[1].replace(/[.\s]+$/, ''); why = (dm[2] || '').trim(); }
-  if (!dtext && e.category === 'UK events') dtext = deadlineFromBriefings(e.name);
-  return Object.assign({}, e, {what, why, deadline: deadlineFrom(dtext), isNew: e.first === LATEST});
+function card(e){
+  return `<div class="item"><div class="top"><span class="nm">${esc(e.name)}</span>
+    <span class="badge tag-${short(e.tag)}">${esc(short(e.tag)||e.tag)}</span><span class="badge">${esc(e.category)}</span></div>
+    ${e.what?`<p><b>What:</b> ${esc(e.what)}</p>`:''}${e.why?`<p><b>Why:</b> ${esc(e.why)}</p>`:''}
+    ${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.link)}</a>`:''}
+    <div class="meta">first ${e.first} · last ${e.last} · mentioned ${e.days.length}x</div></div>`;
 }
-const ENTRIES = DATA.entries.map(normalise);
-
-// ---- state <-> URL hash
-function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  state.view = CATS.includes(p.get('view')) ? p.get('view') : 'Overview';
-  state.q = p.get('q') || '';
-  state.tags = new Set((p.get('tags') || '').split(',').filter(t => TAGS.includes(t)));
-  if (state.view === 'Overview' && (state.q || state.tags.size)) state.view = 'All';
-}
-function writeHash(replace) {
-  const p = new URLSearchParams();
-  if (state.view !== 'Overview') p.set('view', state.view);
-  if (state.q) p.set('q', state.q);
-  if (state.tags.size) p.set('tags', [...state.tags].join(','));
-  const h = p.toString();
-  const url = location.pathname + location.search + (h ? '#' + h : '');
-  history[replace ? 'replaceState' : 'pushState'](null, '', url);
-}
-const href = view => '#view=' + encodeURIComponent(view);
-
-// ---- cards
-const host = link => { try { const u = new URL(link); const p = u.pathname.replace(/\/$/, ''); const s = u.hostname.replace(/^www\./, '') + p; return s.length > 60 ? s.slice(0, 57) + '…' : s; } catch (_) { return link; } };
-function card(e, ctx) {
-  ctx = ctx || {};
-  const sparse = !e.what && !e.why && !e.link && !e.deadline;
-  const showCat = ctx.cat && e.category !== 'Top pick';
-  const dl = e.deadline;
-  const times = e.days.length;
-  const meta = times > 1 ? `Seen ${times} times, ${fmtShort(dayNum(e.first))} to ${fmtShort(dayNum(e.last))}` : `Added ${fmtShort(dayNum(e.first))}`;
-  return `<article class="item t-${tagClass(e.tag).slice(4)}${sparse ? ' sparse' : ''}${dl && dl.cls === 'past' ? ' past' : ''}">
-    <div class="top"><h3 class="nm">${esc(e.name)}</h3>
-      <span class="badge ${tagClass(e.tag)}"${e.tag !== tagLabel(e.tag) ? ` title="${esc(e.tag)}"` : ''}>${esc(tagLabel(e.tag))}</span>
-      ${e.isNew ? '<span class="badge new">New</span>' : ''}
-      ${showCat ? `<span class="badge cat">${esc(e.category)}</span>` : ''}
-      ${dl && dl.label ? `<span class="dl ${dl.cls}">${esc(dl.label)}</span>` : ''}</div>
-    ${e.what ? `<p><span class="lbl">What:</span> ${esc(e.what)}</p>` : ''}
-    ${e.why ? `<p><span class="lbl">Why it matters:</span> ${esc(e.why)}</p>` : ''}
-    ${dl && dl.text ? `<p><span class="lbl">Deadline:</span> ${esc(dl.text)}</p>` : ''}
-    ${e.link ? `<div class="act"><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(host(e.link))}<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
-    <div class="meta">${meta}</div></article>`;
-}
-function deadlineOrder(a, b) {
-  const rank = e => !e.deadline || e.deadline.t == null ? 1 : e.deadline.days >= 0 ? 0 : 2;
-  const ra = rank(a), rb = rank(b);
-  if (ra !== rb) return ra - rb;
-  if (ra === 0) return a.deadline.days - b.deadline.days;
-  if (ra === 2) return b.deadline.days - a.deadline.days;
-  return 0;
-}
-
-function agendaRow(e) {
-  const d = e.deadline, iso = new Date(d.t).toISOString().slice(0, 10);
-  const name = e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(e.name)}<span class="sr"> (opens in a new tab)</span></a>` : esc(e.name);
-  return `<article class="item row t-${tagClass(e.tag).slice(4)}"><time class="when" datetime="${iso}"><b>${new Date(d.t).getUTCDate()}</b><span>${fmtDay(d.t, {month:'short'})}</span></time>
-    <div><h3 class="nm">${name}</h3><div class="sub">${esc(d.text)}</div></div><span class="dl ${d.cls}">${esc(d.label)}</span></article>`;
-}
-
-// ---- briefings
-const HEADING = /^(top picks?|github|skills|x tools|x trends|uk events|livescore experiment)\b[^:]*:?$/i;
-function briefLine(raw, lvl) {
-  const s = raw.replace(/\s+$/, '');
-  if (!s.trim()) return '';
-  if (s.length < 70 && HEADING.test(s.trim()) && !/^top pick:/i.test(s.trim())) return `<h${lvl}>${linkify(s.trim().replace(/:$/, ''))}</h${lvl}>`;
-  let m = /^\s*(top pick|what|why for you|why|deadline|success):\s*(.*)$/i.exec(s);
-  if (m) return `<div class="ln"><b>${esc(m[1][0].toUpperCase() + m[1].slice(1).toLowerCase())}:</b> ${linkify(m[2])}</div>`;
-  m = /^(\s*\d+\.\s+)(.+?)( - .*)?$/.exec(s);
-  if (m) return `<div class="ln li">${esc(m[1].trim())} <b>${linkify(m[2])}</b>${linkify(m[3] || '')}</div>`;
-  m = /^\s*-\s+(.+?)( - .*)?$/.exec(s);
-  if (m) return `<div class="ln li">• <b>${linkify(m[1])}</b>${linkify(m[2] || '')}</div>`;
-  return `<div class="ln">${linkify(s.trim())}</div>`;
-}
-function briefHeadline(b) {
-  const first = b.text.split(/\n\s*---\s*\n/)[0];
-  let m = /^\s*top pick:\s*(.+)$/im.exec(first);
-  if (m) return 'Top pick: ' + m[1];
-  m = /^\s*1\.\s+(.+?)(?: - (?:Discuss|Watch|Try|Ignore).*)?$/m.exec(first);
-  if (m) return m[1];
-  return first.split('\n').filter(Boolean)[1] || '';
-}
-function brief(b, i) {
-  const eds = b.text.split(/\n\s*---\s*\n/);
-  const body = eds.map((t, k) => `<section class="ed">${eds.length > 1 ? `<h3 class="edh">Edition ${k + 1} of ${eds.length}</h3>` : ''}${t.split('\n').map(l => briefLine(l, eds.length > 1 ? 4 : 3)).join('')}</section>`).join('');
-  return `<details class="brief"${i === 0 ? ' open' : ''}><summary>
-    <span class="bd">${esc(fmtDay(dayNum(b.date), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}</span>
-    <span class="badge${b.kind === 'News' ? ' tag-Discuss' : ''}">${esc(b.kind)}</span>
-    <span class="hl">${esc(briefHeadline(b))}</span></summary><div class="body">${body}</div></details>`;
-}
-
-// ---- filtering + rendering
-function match(e) {
-  if (state.tags.size && ![...state.tags].some(t => t === e.tag || (t === 'Try' && e.tag.startsWith('Try')))) return false;
-  if (!state.q) return true;
-  const hay = [e.name, e.what, e.why, e.deadline && e.deadline.text, e.link, e.category, e.tag, e.days.join(' ')].join(' ').toLowerCase();
-  return hay.includes(state.q.toLowerCase());
-}
-function chrome() {
-  const nCat = {All: ENTRIES.length};
-  Object.entries(CATKEY).forEach(([k, v]) => nCat[k] = ENTRIES.filter(e => e.category === v).length);
-  const tabs = document.getElementById('tabs');
-  tabs.innerHTML = CATS.map(t => {
-    const n = t === 'Overview' ? '' : t === 'Briefings' ? DATA.briefings.length : nCat[t];
-    return `<button type="button" class="tab" data-view="${esc(t)}"${state.view === t ? ' aria-current="page"' : ''}>${esc(t)}${n === '' ? '' : ' (' + n + ')'}</button>`;
-  }).join('');
-  const cur = tabs.querySelector('[aria-current]');
-  if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = cur.offsetLeft - (tabs.clientWidth - cur.offsetWidth) / 2;
-  document.getElementById('chips').innerHTML = TAGS.map(t => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('');
-  document.getElementById('chips').hidden = state.view === 'Briefings';
-  const s = document.getElementById('search');
-  if (s.value !== state.q) s.value = state.q;
-  document.title = (state.view === 'Overview' ? '' : state.view + ' – ') + 'Reece AI Radar Vault';
-  document.getElementById('viewtitle').textContent = state.view;
-  const upd = document.getElementById('updated');
-  if (LATEST) upd.textContent = 'updated ' + fmtDay(dayNum(LATEST), {day:'numeric', month:'short', year:'numeric'});
-}
-function overview(list) {
-  const seen = new Set();
-  const take = (arr, limit) => { const out = arr.filter(e => !seen.has(e.name)).slice(0, limit || arr.length); out.forEach(e => seen.add(e.name)); return out; };
-  const upcoming = ENTRIES.filter(e => e.deadline && e.deadline.days != null && e.deadline.days >= 0).sort(deadlineOrder);
-  const panel = (label, arr, more, total) => arr.length ? `<section class="panel"><div class="sec"><h2 style="margin:0;font:inherit">${label}</h2><small>${total != null ? total : arr.length}</small></div>${arr.map(e => card(e, {cat:true})).join('')}${more ? `<a class="more" href="${href(more[0])}">${more[1]} →</a>` : ''}</section>` : '';
-  const glance = (v, l, view) => `<a href="${href(view)}"><b>${v}</b> ${l}</a>`;
-  let h = `<nav class="glance" style="grid-column:1/-1" aria-label="Quick links">${glance(ENTRIES.length, 'items', 'All')}${glance(ENTRIES.filter(e => e.category === 'Top pick').length, 'top picks', 'Top pick')}${glance(upcoming.length, 'open deadlines', 'Conferences')}${glance(DATA.briefings.length, 'briefings', 'Briefings')}</nav>`;
-  const dl = take(upcoming, 6);
-  if (dl.length) h += `<section class="panel agenda"><div class="sec"><h2 style="margin:0;font:inherit">Deadlines coming up</h2><small>${upcoming.length}</small></div>${dl.map(agendaRow).join('')}<a class="more" href="${href('Conferences')}">All conferences →</a></section>`;
-  const tops = take(ENTRIES.filter(e => e.category === 'Top pick'));
-  h += panel('Top picks', tops, ['Top pick', 'All top picks']);
-  const tries = take(ENTRIES.filter(e => e.tag.startsWith('Try')));
-  h += panel('Worth trying', tries);
-  const news = take(ENTRIES.filter(e => e.category === 'News'), 3);
-  h += panel('Latest news', news, ['News', 'All news'], ENTRIES.filter(e => e.category === 'News').length);
-  const rep = take(ENTRIES.filter(e => e.days.length > 1).sort((a, b) => b.days.length - a.days.length));
-  h += panel('Keeps coming up', rep);
-  const fresh = ENTRIES.filter(e => e.isNew && !seen.has(e.name));
-  h += panel('New today', take(fresh, 6), ['All', 'See everything'], fresh.length);
-  list.innerHTML = h;
-}
-function render() {
-  chrome();
-  const list = document.getElementById('list');
-  const count = document.getElementById('count');
-  const filtered = !!(state.q || state.tags.size);
-  document.getElementById('clear').hidden = !filtered;
-  const row = document.getElementById('countrow');
-  list.className = state.view === 'Overview' ? 'grid' : '';
-  count.textContent = '';
-  row.hidden = state.view === 'Overview' && !filtered;
-  if (state.view === 'Overview') return overview(list);
-  const q = state.q.toLowerCase();
-  if (state.view === 'Briefings') {
-    const bs = DATA.briefings.filter(b => !q || b.text.toLowerCase().includes(q)).sort((a, b) => b.date.localeCompare(a.date));
-    count.textContent = bs.length + ' briefing' + (bs.length === 1 ? '' : 's');
-    list.innerHTML = bs.map(brief).join('') || '<div class="empty">No briefings match.</div>';
+function render(){
+  tabs();
+  const list=document.getElementById('list');
+  const isPlain=(view==='Briefings'||view==='Overview');
+  document.getElementById('search').style.display=isPlain?'none':'';
+  document.getElementById('chips').style.display=isPlain?'none':'';
+  document.getElementById('count').textContent='';
+  if(view==='Overview'){
+    const es=DATA.entries;
+    const nRadar=DATA.briefings.filter(b=>b.kind!=='News').length, nNews=DATA.briefings.filter(b=>b.kind==='News').length;
+    const days=[...new Set(es.flatMap(e=>e.days))].sort();
+    const rep=es.filter(e=>e.days.length>1).sort((a,b)=>b.days.length-a.days.length);
+    document.getElementById('list').classList.add('grid');
+    const stat=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+    let h=`<div class="stats" style="grid-column:1/-1">${stat(es.length,'items tracked')}${stat(nRadar,'radar briefings')}${stat(nNews,'news alerts')}${stat(days.length,'days covered')}</div>`;
+    const panel=(label,arr,limit)=>{
+      if(!arr.length)return '';
+      return `<div class="panel"><div class="sec">${label}<small>${arr.length}</small></div>${arr.slice(0,limit||arr.length).map(card).join('')}</div>`;
+    };
+    h+=panel('Top picks so far', es.filter(e=>e.category==='Top pick'));
+    h+=panel('Mentioned more than once', rep);
+    h+=panel('Worth trying', es.filter(e=>e.tag.startsWith('Try')));
+    h+=panel('Conferences & deadlines', es.filter(e=>e.category==='UK events'));
+    h+=panel('Latest news', es.filter(e=>e.category==='News'), 5);
+    list.innerHTML=h;
     return;
   }
-  let es = ENTRIES.filter(match);
-  if (state.view !== 'All') es = es.filter(e => e.category === CATKEY[state.view]);
-  count.textContent = es.length + ' item' + (es.length === 1 ? '' : 's');
-  if (!es.length) { list.innerHTML = `<div class="empty">Nothing matches${filtered ? ' those filters' : ' yet'}.</div>`; return; }
-  const ordered = arr => arr.slice().sort(deadlineOrder);
-  if (state.view === 'All') {
-    const secs = [['Top picks','Top pick'],['GitHub repos','GitHub'],['Skills','Skills'],['X tools','X tools'],['Conferences','UK events'],['News','News']];
-    list.innerHTML = secs.map(([label, key]) => {
-      let sub = es.filter(e => e.category === key);
-      if (!sub.length) return '';
-      if (key === 'UK events') sub = ordered(sub);
-      return `<h2 class="sec">${label}<small>${sub.length}</small></h2>` + sub.map(e => card(e, {cat:true})).join('');
+  document.getElementById('list').classList.remove('grid');
+  if(view==='Briefings'){
+    const bs=DATA.briefings.filter(b=>!q||b.text.toLowerCase().includes(q));
+    document.getElementById('count').textContent=bs.length+' briefing'+(bs.length===1?'':'s');
+    list.innerHTML=bs.map(b=>`<div class="brief collapsed" onclick="this.classList.toggle('collapsed')"><h3>${b.kind==='News'?'📣 ':''}${b.date} <span style="color:var(--muted);font-size:11px;font-weight:400">(${b.kind}) (tap to expand)</span></h3><pre>${esc(b.text)}</pre></div>`).join('');
+    return;
+  }
+  let es=DATA.entries.filter(match);
+  if(view!=='All')es=es.filter(e=>e.category===CATKEY[view]);
+  document.getElementById('count').textContent=es.length+' item'+(es.length===1?'':'s');
+  if(view==='All'){
+    const secs=[['Top picks','Top pick'],['GitHub repos','GitHub'],['Skills','Skills'],['X tools','X tools'],['Conferences','UK events'],['News','News']];
+    list.innerHTML=secs.map(([label,key])=>{
+      const sub=es.filter(e=>e.category===key);
+      if(!sub.length)return '';
+      return `<div class="sec">${label}<small>${sub.length}</small></div>`+sub.map(card).join('');
     }).join('');
-  } else {
-    if (state.view === 'Conferences') es = ordered(es);
-    list.innerHTML = es.map(e => card(e)).join('');
+  }else{
+    list.innerHTML=es.map(card).join('')||'<div class="count">Nothing here yet.</div>';
   }
 }
-
-// ---- events
-function keepFocus() {
-  const a = document.activeElement;
-  if (!a || a === document.body || !document.body.contains(a)) document.getElementById('viewtitle').focus({preventScroll:true});
-}
-function go(view, scroll) { state.view = view; writeHash(false); render(); if (scroll) window.scrollTo(0, 0); }
-document.getElementById('tabs').addEventListener('click', e => {
-  const b = e.target.closest('[data-view]'); if (!b) return;
-  go(b.dataset.view, true);
-  const cur = document.querySelector('#tabs [aria-current]'); if (cur) cur.focus({preventScroll:true});
-});
-document.getElementById('chips').addEventListener('click', e => {
-  const b = e.target.closest('[data-tag]'); if (!b) return;
-  const t = b.dataset.tag; state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t);
-  if (state.view === 'Overview') state.view = 'All';
-  writeHash(false); render();
-  const again = document.querySelector(`#chips [data-tag="${t}"]`); if (again) again.focus();
-});
-document.getElementById('search').addEventListener('input', e => {
-  state.q = e.target.value.trim();
-  if (state.view === 'Overview' && state.q) state.view = 'All';
-  writeHash(true); render();
-});
-document.getElementById('clear').addEventListener('click', () => {
-  state.q = ''; state.tags.clear(); writeHash(false); render(); document.getElementById('search').focus();
-});
-window.addEventListener('hashchange', () => { readHash(); render(); keepFocus(); });
-readHash(); render();
+document.getElementById('search').oninput=e=>{q=e.target.value.toLowerCase();render();};
+chips();render();
 </script></body></html>
