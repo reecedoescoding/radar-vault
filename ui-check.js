@@ -60,20 +60,36 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
     check('ICON', 'page declares the iOS web-app title and capability', /apple-mobile-web-app-title" content="Radar Vault"/.test(head) && /apple-mobile-web-app-capable" content="yes"/.test(head));
   }
 
-  // ---- XSRC: X tools cards carry a summary, an unverified flag and labelled search links (the data has no source link)
+  // ---- XSRC: X tools cards. Fixture data covers both paths: a verified source link, and no link (search fallback)
   {
+    const fx = {
+      entries: [
+        { name: 'Linked tool (Dec 8)', tag: 'Try', category: 'X tools', first: '2026-12-10', last: '2026-12-10', what: 'Has a verified source.', why: 'Because.', link: 'https://example.com/announcement', days: ['2026-12-10'] },
+        { name: 'Unlinked tool (Dec 7)', tag: 'Watch', category: 'X tools', first: '2026-12-10', last: '2026-12-10', what: '', why: '', link: '', days: ['2026-12-10'] },
+        { name: 'org/repo', tag: 'Watch', category: 'GitHub', first: '2026-12-10', last: '2026-12-10', what: 'A repo.', why: '', link: '', days: ['2026-12-10'] },
+      ],
+      briefings: [{ date: '2026-12-10', kind: 'Radar', text: 'AI radar\n\nX tools\n1. Unlinked tool (Dec 7) - Watch; worth tracking for editorial (unverified).\n' }],
+    };
+    const html = fs.readFileSync(FILE, 'utf8').split('\n').map((l) => (l.startsWith('const DATA') ? 'const DATA = ' + JSON.stringify(fx) + ';' : l)).join('\n');
+    const tmp = path.join(require('os').tmpdir(), 'radar-xsrc-fixture.html');
+    fs.writeFileSync(tmp, html);
     const x = await open(1280, 900);
-    await x.evaluate(() => (location.hash = 'view=X%20tools'));
+    await x.goto('file://' + tmp + '#view=X%20tools');
     await x.waitForTimeout(40);
-    const cards = await x.$$eval('article.item', (a) => a.map((c) => ({ what: !!c.querySelector('p'), links: [...c.querySelectorAll('.act a')].map((l) => ({ h: l.href, n: l.getAttribute('aria-label') || l.textContent })), unv: !!c.querySelector('.badge.unv'), name: c.querySelector('.nm').textContent })));
-    check('XSRC', 'every X tools card shows a one-line summary', cards.length > 0 && cards.every((c) => c.what), 'missing=' + cards.filter((c) => !c.what).map((c) => c.name).join(' | '));
-    check('XSRC', 'every X tools card without a source offers an X search and a web search link', cards.every((c) => c.links.length === 2 && /x\.com\/search\?q=/.test(c.links[0].h) && /google\.com\/search\?q=/.test(c.links[1].h)), JSON.stringify(cards.filter((c) => c.links.length !== 2).map((c) => c.name)));
-    check('XSRC', 'search link names are unique and say which item they search for', new Set(cards.flatMap((c) => c.links.map((l) => l.n))).size === cards.length * 2);
-    check('XSRC', 'items the briefing marked unverified keep the Unverified badge', cards.filter((c) => /Grok Build|Image model|image model/.test(c.name)).every((c) => c.unv), JSON.stringify(cards.map((c) => [c.name, c.unv])));
-    const gh = await x.evaluate(() => { location.hash = 'view=GitHub'; return null; });
+    const cards = await x.$$eval('article.item', (a) => a.map((c) => ({ name: c.querySelector('.nm').textContent, text: c.textContent, unv: !!c.querySelector('.badge.unv'), links: [...c.querySelectorAll('.act a')].map((l) => ({ h: l.href, n: l.getAttribute('aria-label') || l.textContent })) })));
+    const linked = cards.find((c) => /^Linked/.test(c.name)), bare = cards.find((c) => /^Unlinked/.test(c.name));
+    check('XSRC', 'card with a verified link shows only the source link, no search stopgap', linked && linked.links.length === 1 && /example\.com\/announcement/.test(linked.links[0].h) && !/No source link/.test(linked.text), JSON.stringify(linked));
+    check('XSRC', 'card with no link offers an X search and a web search, labelled as such', bare && bare.links.length === 2 && /x\.com\/search\?q=Unlinked%20tool&/.test(bare.links[0].h) && /google\.com\/search\?q=Unlinked%20tool/.test(bare.links[1].h) && /No source link/.test(bare.text), JSON.stringify(bare));
+    check('XSRC', 'unlinked card takes its summary from the briefing and keeps the Unverified badge', bare && /Worth tracking for editorial/.test(bare.text) && bare.unv, JSON.stringify(bare));
+    check('XSRC', 'search link names say which item they search for', bare && bare.links.every((l) => /Unlinked tool/.test(l.n)));
+    await x.goto('file://' + tmp + '#view=GitHub');
     await x.waitForTimeout(40);
-    check('XSRC', 'GitHub cards do not get search links', (await x.$$eval('article.item .act.srch', (a) => a.length)) === 0);
+    check('XSRC', 'non-X-tools cards never get search links', (await x.$$eval('article.item .act.srch', (a) => a.length)) === 0);
     check('XSRC', 'no page errors', x.errors.length === 0, x.errors.join(' | '));
+    // and with the real data: nothing in X tools may be both link-less and without the stopgap
+    const rd = await open(1280, 900, '#view=X%20tools');
+    const bad = await rd.$$eval('article.item', (a) => a.filter((c) => !c.querySelector('.act a')).map((c) => c.querySelector('.nm').textContent));
+    check('XSRC', 'real data: every X tools card has either a source link or the search fallback', bad.length === 0, bad.join(' | '));
   }
 
   // ---- R10: data line untouched + no console errors in any view
