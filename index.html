@@ -31,6 +31,14 @@ main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
 .meta{font-size:11px;color:var(--muted);margin-top:8px}
 .sec{margin:26px 0 8px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
 .sec small{color:var(--muted);font-weight:400;font-size:12px}
+#list.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 12px 12px}
+.panel .sec{margin:12px 0 10px}
+.panel .item{border:none;background:var(--chip);padding:10px 12px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--accent)}
+.stat span{font-size:11px;color:var(--muted)}
 .brief{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
 .brief h3{margin:0 0 6px;font-size:15px}
 .brief pre{white-space:pre-wrap;font-family:inherit;font-size:13px;color:var(--muted);margin:0;line-height:1.55}
@@ -85,21 +93,23 @@ function render(){
     const es=DATA.entries;
     const nRadar=DATA.briefings.filter(b=>b.kind!=='News').length, nNews=DATA.briefings.filter(b=>b.kind==='News').length;
     const days=[...new Set(es.flatMap(e=>e.days))].sort();
-    let h=`<div class="item"><div class="top"><span class="nm">At a glance</span></div>
-      <p><b>${es.length}</b> items tracked across <b>${nRadar}</b> radar briefings and <b>${nNews}</b> news alerts, ${days[0]?'since '+days[0]:''}.</p></div>`;
-    const sec=(label,arr,limit)=>{
-      if(!arr.length)return '';
-      return `<div class="sec">${label}<small>${arr.length}</small></div>`+arr.slice(0,limit||arr.length).map(card).join('');
-    };
-    h+=sec('Top picks so far — the strongest signals', es.filter(e=>e.category==='Top pick'));
     const rep=es.filter(e=>e.days.length>1).sort((a,b)=>b.days.length-a.days.length);
-    h+=sec('Mentioned more than once — recurring themes', rep);
-    h+=sec('Worth trying — quick experiments', es.filter(e=>e.tag.startsWith('Try')));
-    h+=sec('Upcoming conferences & deadlines', es.filter(e=>e.category==='UK events'));
-    h+=sec('Latest news', es.filter(e=>e.category==='News'), 5);
+    document.getElementById('list').classList.add('grid');
+    const stat=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+    let h=`<div class="stats" style="grid-column:1/-1">${stat(es.length,'items tracked')}${stat(nRadar,'radar briefings')}${stat(nNews,'news alerts')}${stat(days.length,'days covered')}</div>`;
+    const panel=(label,arr,limit)=>{
+      if(!arr.length)return '';
+      return `<div class="panel"><div class="sec">${label}<small>${arr.length}</small></div>${arr.slice(0,limit||arr.length).map(card).join('')}</div>`;
+    };
+    h+=panel('Top picks so far', es.filter(e=>e.category==='Top pick'));
+    h+=panel('Mentioned more than once', rep);
+    h+=panel('Worth trying', es.filter(e=>e.tag.startsWith('Try')));
+    h+=panel('Conferences & deadlines', es.filter(e=>e.category==='UK events'));
+    h+=panel('Latest news', es.filter(e=>e.category==='News'), 5);
     list.innerHTML=h;
     return;
   }
+  document.getElementById('list').classList.remove('grid');
   if(view==='Briefings'){
     const bs=DATA.briefings.filter(b=>!q||b.text.toLowerCase().includes(q));
     document.getElementById('count').textContent=bs.length+' briefing'+(bs.length===1?'':'s');
