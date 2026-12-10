@@ -154,6 +154,9 @@ h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2
 .item p{margin:7px 0 0;font-size:13px;color:var(--ink-secondary);line-height:1.5}
 .lbl{color:var(--ink-primary);font-weight:600}
 .item .act{margin-top:9px}
+.item .act.srch{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.item .act .hint{font-size:12px;color:var(--ink-muted)}
+.item a.alt{color:var(--ink-secondary)}
 .item a{color:var(--accent-primary);text-decoration:none;font-size:12.5px;word-break:break-all}
 .item a:hover{text-decoration:underline}
 .meta{font-size:12px;color:var(--ink-muted);margin-top:8px}
@@ -321,7 +324,7 @@ paintTheme();
 // ---- navigation model: view key -> label, icon, hint
 const NAV = [
   {id:'workspace', label:'Workspace', items:[['Overview','Overview','grid','What needs attention today across the radar.'],['All','All items','list','Every tracked item, grouped by type.'],['Briefings','Briefings','file','Full text of each daily briefing, newest first.']]},
-  {id:'signals', label:'Signals', items:[['Top pick','Top picks','star','The strongest signal from each daily radar.'],['GitHub','GitHub','branch','Repositories and tools worth knowing about.'],['Skills','Skills','zap','Agent skills and plugins.'],['X tools','X tools','radio','Launches and tools spotted on X and the web.'],['News','News','news','AI news that affects our work.']]},
+  {id:'signals', label:'Signals', items:[['Top pick','Top picks','star','The strongest signal from each daily radar.'],['GitHub','GitHub','branch','Repositories and tools worth knowing about.'],['Skills','Skills','zap','Agent skills and plugins.'],['X tools','X tools','radio','Launches and tools spotted on X and the web. The radar has no direct X feed, so these have no original source link: treat them as leads and check before relying on them.'],['News','News','news','AI news that affects our work.']]},
   {id:'planning', label:'Planning', items:[['Conferences','Conferences','calendar','UK events, sorted by nearest deadline.']]}
 ];
 const VIEWMETA = Object.fromEntries(NAV.flatMap(s => s.items).map(([v, label, icon, hint]) => [v, {label, icon, hint}]));
@@ -400,7 +403,18 @@ function normalise(e) {
   const unverified = /\bunverified\b/i.test([e.name, what, why].join(' '));
   return Object.assign({}, e, {what, why, unverified, deadline: deadlineFrom(dtext), isNew: e.first === LATEST});
 }
-const ENTRIES = DATA.entries.map(normalise);
+// X tools items arrive with no summary or link; reuse the one-line note from the briefing they came from
+function descFromBriefings(name) {
+  const esc_ = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('^\\s*\\d+\\.\\s+' + esc_ + '\\s+-\\s+[^;\\n]*;\\s*(.+)$', 'im');
+  const bs = DATA.briefings.slice().sort((a, b) => b.date.localeCompare(a.date));
+  for (const b of bs) { const m = re.exec(b.text); if (m) return m[1].replace(/[.\s]+$/, ''); }
+  return '';
+}
+const ENTRIES = DATA.entries.map(normalise).map(e => {
+  if (e.category === 'X tools' && !e.what) { const d = descFromBriefings(e.name); if (d) { if (/\(unverified\)$/i.test(d)) e.unverified = true; const t = d.replace(/\s*\(unverified\)$/i, ''); e.what = t[0].toUpperCase() + t.slice(1) + '.'; } }
+  return e;
+});
 
 // ---- state <-> URL hash
 function readHash() {
@@ -426,7 +440,9 @@ const host = link => { try { const u = new URL(link); const p = u.pathname.repla
 const catTag = c => { const m = CATMETA[c]; return m ? `<span class="cat-tag ${m.cls}">${ico(m.icon)}${esc(c === 'UK events' ? 'Conferences' : c)}</span>` : ''; };
 function card(e, ctx) {
   ctx = ctx || {};
-  const sparse = !e.what && !e.why && !e.link && !e.deadline;
+  const noSrc = e.category === 'X tools' && !e.link;
+  const sparse = !e.what && !e.why && !e.link && !e.deadline && !noSrc;
+  const q = encodeURIComponent(e.name.replace(/\s*\([^)]*\)\s*$/, '').trim());
   const showCat = ctx.cat && e.category !== 'Top pick';
   const dl = e.deadline;
   const times = e.days.length;
@@ -441,6 +457,9 @@ function card(e, ctx) {
     ${e.what ? `<p><span class="lbl">What:</span> ${esc(e.what)}</p>` : ''}
     ${e.why ? `<p><span class="lbl">Why it matters:</span> ${esc(e.why)}</p>` : ''}
     ${dl && dl.text ? `<p><span class="lbl">Deadline:</span> ${esc(dl.text)}</p>` : ''}
+    ${noSrc ? `<div class="act srch"><span class="hint">No source link. Find it:</span>
+      <a href="https://x.com/search?q=${q}&amp;f=live" target="_blank" rel="noopener noreferrer" aria-label="Search X for ${esc(e.name)}">Search X<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+      <a class="alt" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer" aria-label="Search the web for ${esc(e.name)}">Search the web<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
     ${e.link ? `<div class="act"><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(host(e.link))}<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
     <div class="meta tabular">${meta}</div></article>`;
 }

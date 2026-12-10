@@ -60,6 +60,22 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
     check('ICON', 'page declares the iOS web-app title and capability', /apple-mobile-web-app-title" content="Radar Vault"/.test(head) && /apple-mobile-web-app-capable" content="yes"/.test(head));
   }
 
+  // ---- XSRC: X tools cards carry a summary, an unverified flag and labelled search links (the data has no source link)
+  {
+    const x = await open(1280, 900);
+    await x.evaluate(() => (location.hash = 'view=X%20tools'));
+    await x.waitForTimeout(40);
+    const cards = await x.$$eval('article.item', (a) => a.map((c) => ({ what: !!c.querySelector('p'), links: [...c.querySelectorAll('.act a')].map((l) => ({ h: l.href, n: l.getAttribute('aria-label') || l.textContent })), unv: !!c.querySelector('.badge.unv'), name: c.querySelector('.nm').textContent })));
+    check('XSRC', 'every X tools card shows a one-line summary', cards.length > 0 && cards.every((c) => c.what), 'missing=' + cards.filter((c) => !c.what).map((c) => c.name).join(' | '));
+    check('XSRC', 'every X tools card without a source offers an X search and a web search link', cards.every((c) => c.links.length === 2 && /x\.com\/search\?q=/.test(c.links[0].h) && /google\.com\/search\?q=/.test(c.links[1].h)), JSON.stringify(cards.filter((c) => c.links.length !== 2).map((c) => c.name)));
+    check('XSRC', 'search link names are unique and say which item they search for', new Set(cards.flatMap((c) => c.links.map((l) => l.n))).size === cards.length * 2);
+    check('XSRC', 'items the briefing marked unverified keep the Unverified badge', cards.filter((c) => /Grok Build|Image model|image model/.test(c.name)).every((c) => c.unv), JSON.stringify(cards.map((c) => [c.name, c.unv])));
+    const gh = await x.evaluate(() => { location.hash = 'view=GitHub'; return null; });
+    await x.waitForTimeout(40);
+    check('XSRC', 'GitHub cards do not get search links', (await x.$$eval('article.item .act.srch', (a) => a.length)) === 0);
+    check('XSRC', 'no page errors', x.errors.length === 0, x.errors.join(' | '));
+  }
+
   // ---- R10: data line untouched + no console errors in any view
   try {
     const head = execSync('git show HEAD:index.html', { cwd: __dirname, maxBuffer: 1 << 26 }).toString();
