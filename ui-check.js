@@ -43,6 +43,23 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
   };
   const names = (page) => page.$$eval('.item .nm', (els) => els.map((e) => e.textContent.trim()));
 
+  // ---- ICON: favicon + iOS home-screen icon wiring (file-level checks)
+  {
+    const html = fs.readFileSync(FILE, 'utf8');
+    const head = html.slice(0, html.indexOf('</head>'));
+    const hrefs = [...head.matchAll(/<link[^>]+rel="(icon|apple-touch-icon|manifest)"[^>]*href="([^"]+)"/g)].map((m) => ({ rel: m[1], href: m[2] }));
+    const missing = hrefs.filter((h) => !fs.existsSync(path.join(__dirname, h.href))).map((h) => h.href);
+    check('ICON', 'head links icon, apple-touch-icon and manifest, and every target file exists', ['icon', 'apple-touch-icon', 'manifest'].every((r) => hrefs.some((h) => h.rel === r)) && missing.length === 0, 'missing=' + missing.join(','));
+    const png = (f) => { const b = fs.readFileSync(path.join(__dirname, f)); return { sig: b.slice(1, 4).toString() === 'PNG', w: b.readUInt32BE(16), h: b.readUInt32BE(20), colour: b[25] }; };
+    const ai = png('apple-touch-icon.png');
+    check('ICON', 'apple-touch-icon.png is 180x180 and opaque (iOS rejects transparency)', ai.sig && ai.w === 180 && ai.h === 180 && ai.colour === 2, JSON.stringify(ai));
+    const m = JSON.parse(fs.readFileSync(path.join(__dirname, 'manifest.webmanifest'), 'utf8'));
+    const sizes = (m.icons || []).map((i) => i.sizes);
+    const mp = (m.icons || []).every((i) => { const d = png(i.src); return i.sizes === d.w + 'x' + d.h; });
+    check('ICON', 'manifest: standalone, relative start_url, 192 and 512 icons that match their files', m.display === 'standalone' && m.start_url === './' && sizes.includes('192x192') && sizes.includes('512x512') && mp, JSON.stringify({ d: m.display, s: m.start_url, sizes }));
+    check('ICON', 'page declares the iOS web-app title and capability', /apple-mobile-web-app-title" content="Radar Vault"/.test(head) && /apple-mobile-web-app-capable" content="yes"/.test(head));
+  }
+
   // ---- R10: data line untouched + no console errors in any view
   try {
     const head = execSync('git show HEAD:index.html', { cwd: __dirname, maxBuffer: 1 << 26 }).toString();
