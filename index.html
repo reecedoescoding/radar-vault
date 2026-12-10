@@ -56,7 +56,7 @@ function tabs(){
   const n={All:DATA.entries.length};
   Object.entries(CATKEY).forEach(([k,v])=>n[k]=DATA.entries.filter(e=>e.category===v).length);
   CATS.forEach(t=>{const d=document.createElement('button');d.className='tab'+(view===t?' on':'');
-    d.textContent=t==='Overview'?'Overview':(t==='Briefings'?' ('+DATA.briefings.length+')':' ('+n[t]+')');d.onclick=()=>{view=t;render();};c.appendChild(d);});
+    d.textContent=t==='Overview'?'Overview':(t==='Briefings'?t+' ('+DATA.briefings.length+')':t+' ('+n[t]+')');d.onclick=()=>{view=t;render();};c.appendChild(d);});
 }
 function chips(){
   const c=document.getElementById('chips');c.innerHTML='';
