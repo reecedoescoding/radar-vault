@@ -150,6 +150,38 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
   check('R10', 'no console errors on mobile', m.errors.length === 0, m.errors.join(' | '));
   await m.context().close();
 
+  // ---- Audit regressions (a11y + polish)
+  const a = await open(1280, 900);
+  await a.focus('#tabs button:nth-child(2)');
+  await a.keyboard.press('Enter');
+  const kf = await a.evaluate(() => document.activeElement.closest('#tabs') ? 'tabs' : document.activeElement.tagName);
+  check('R8', 'keyboard focus stays on the tab bar after activating a tab', kf === 'tabs', 'focus=' + kf);
+  const hv = ['', '#view=All', '#view=GitHub', '#view=Conferences', '#view=Briefings'];
+  const skips = [];
+  for (const h of hv) {
+    await a.evaluate((h) => (location.hash = h), h);
+    const lv = await a.$$eval('h1,h2,h3,h4,h5,h6', (hs) => hs.map((x) => +x.tagName[1]));
+    for (let i = 1; i < lv.length; i++) if (lv[i] - lv[i - 1] > 1) skips.push(`${h || 'Overview'}: h${lv[i - 1]}->h${lv[i]}`);
+  }
+  check('R8', 'heading levels never skip downward', skips.length === 0, skips.slice(0, 3).join('; '));
+  await a.evaluate(() => (location.hash = 'view=GitHub'));
+  const lk = await a.$$eval('.item .act a', (as) => as.filter((x) => x.hasAttribute('aria-label')).length);
+  check('R8', 'link names contain their visible text (no aria-label override)', lk === 0, 'overrides=' + lk);
+  const ph = await a.evaluate(() => {
+    const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const s = document.getElementById('search');
+    const f = lum(getComputedStyle(s, '::placeholder').color), b = lum(getComputedStyle(s).backgroundColor);
+    return (Math.max(f, b) + 0.05) / (Math.min(f, b) + 0.05);
+  });
+  check('R8', 'search placeholder contrast >= 4.5:1', ph >= 4.5, ph.toFixed(2));
+  const noise = await a.$$eval('.meta', (m) => m.filter((x) => /Seen 1/.test(x.textContent)).length);
+  check('R3', 'single-sighting items do not say "Seen 1×"', noise === 0, 'count=' + noise);
+  await a.evaluate(() => (location.hash = ''));
+  const ag = await a.evaluate(() => ({ rows: document.querySelectorAll('.agenda .item time[datetime]').length, gap: Math.round(document.querySelector('.glance').getBoundingClientRect().top - document.getElementById('chips').getBoundingClientRect().bottom) }));
+  check('R5', 'Overview shows a dated agenda of deadlines', ag.rows >= 3, JSON.stringify(ag));
+  check('R9', 'no dead gap between filters and Overview content (<= 24px)', ag.gap <= 24, 'gap=' + ag.gap);
+  await a.context().close();
+
   await browser.close();
   const failed = results.filter((r) => !r.ok).length;
   console.log(`\n${results.length - failed}/${results.length} checks passed`);

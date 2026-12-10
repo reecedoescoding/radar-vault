@@ -3,32 +3,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reece AI Radar Vault</title>
 <style>
-:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--border:#2a3040;--fg:#e8eaf0;--muted:#a3aabb;--accent:#7aa2ff;--accent-bg:#3860e0;--chip:#202634}
+:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--border:#2a3040;--fg:#e8eaf0;--muted:#a3aabb;--accent:#7aa2ff;--accent-bg:#3860e0;--chip:#202634;--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.4}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 22px 0}
-h1{margin:0 0 8px;font-size:19px}
+h1{margin:0 0 8px;font-size:21px;font-family:var(--serif);font-weight:600}
 h1 span{color:var(--muted);font-size:13px;font-weight:400;margin-left:8px}
 #tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
 #tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:34px;padding:5px 13px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--muted);font-size:13px}
+.tab{flex:none;min-height:40px;padding:5px 13px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--muted);font-size:13px}
 .tab:hover{color:var(--fg)}
 .tab[aria-current]{background:var(--accent-bg);border-color:var(--accent-bg);color:#fff}
 main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
-.toolbar{margin-bottom:6px}
-#search{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:14px;margin-bottom:8px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:4px}
+#search{flex:1 1 300px;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:14px}
+#search::placeholder{color:var(--muted);opacity:1}
 #search:focus{border-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:32px;padding:4px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer}
+.chip{min-height:36px;padding:4px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
+.countrow[hidden]{display:none}
 .countrow{display:flex;align-items:center;gap:12px;min-height:30px;font-size:12px;color:var(--muted);margin:2px 0 8px}
 #clear{background:none;border:0;padding:4px 0;color:var(--accent);cursor:pointer;font-size:12px;text-decoration:underline}
-.item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.t-Top{--rule:#ffce6b}.t-Try{--rule:#6bffb0}.t-Discuss{--rule:#6bc4ff}.t-Watch{--rule:#c39bff}.t-Ignore{--rule:#666}
+.item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--rule,var(--border));border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .item .top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
-.item .nm{margin:0 4px 0 0;font-weight:600;font-size:15px}
+.item .nm{margin:0 4px 0 0;font-weight:600;font-size:16px;font-family:var(--serif)}
 .item.past .nm{color:var(--muted)}
 .item.sparse{padding:10px 14px}
 .item.sparse .meta{margin-top:4px}
@@ -50,27 +53,34 @@ main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
 .item a{color:var(--accent);text-decoration:none;font-size:13px;word-break:break-all}
 .item a:hover{text-decoration:underline}
 .meta{font-size:12px;color:var(--muted);margin-top:8px}
-.sec{margin:26px 0 8px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.sec{margin:26px 0 8px;font-size:16px;font-family:var(--serif);font-weight:600;border-bottom:1px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
 .sec small{color:var(--muted);font-weight:400;font-size:12px}
 #list.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 12px 12px}
 .panel .sec{margin:12px 0 10px}
-.panel .item{border:none;background:var(--chip);padding:10px 12px;margin-bottom:8px}
+.panel .item{border:none;border-left:3px solid var(--rule,var(--border));background:var(--chip);padding:10px 12px;margin-bottom:8px}
 .more{display:inline-block;margin-top:2px;font-size:12px;color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:4px}
-.stat{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;text-decoration:none;color:var(--muted)}
-.stat:hover{border-color:var(--accent)}
-.stat b{display:block;font-size:24px;color:var(--accent)}
-.stat span{font-size:12px}
+.glance{display:flex;flex-wrap:wrap;gap:8px}
+.glance a{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:6px 14px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--muted);text-decoration:none;font-size:13px}
+.glance a:hover{border-color:var(--accent);color:var(--fg)}
+.glance b{color:var(--fg);font-size:15px}
+.agenda{grid-column:1/-1}
+.agenda .item{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:4px 14px;margin-bottom:6px}
+.when{text-align:center;line-height:1.1}
+.when b{display:block;font-family:var(--serif);font-size:22px;color:var(--fg)}
+.when span{font-size:12px;color:var(--muted)}
+.agenda .nm a{color:var(--fg);word-break:normal;font-size:inherit}
+.agenda .nm a:hover{color:var(--accent)}
+.agenda .sub{font-size:13px;color:var(--muted)}
 .brief{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px}
 .brief summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 16px;cursor:pointer;min-height:44px}
-.brief summary .bd{font-weight:600;font-size:15px}
+.brief summary .bd{font-weight:600;font-size:16px;font-family:var(--serif)}
 .brief summary .hl{flex-basis:100%;font-size:13px;color:var(--muted)}
 .brief[open] summary .hl{display:none}
 .brief .body{padding:0 16px 14px;border-top:1px solid var(--border)}
 .ed+.ed{margin-top:18px;padding-top:6px;border-top:1px dashed var(--border)}
 .edh{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.ed h4{margin:14px 0 4px;font-size:13px;color:var(--fg)}
+.ed h3:not(.edh),.ed h4{margin:14px 0 4px;font-size:13px;color:var(--fg)}
 .ln{font-size:13px;color:var(--muted);line-height:1.55;margin:2px 0}
 .ln b{color:var(--fg)}
 .ln a{color:var(--accent);word-break:break-all}
@@ -82,7 +92,13 @@ main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .chip{flex:none}
   #list.grid{grid-template-columns:1fr}
+  .toolbar{display:block}
+  #search{width:100%;margin-bottom:8px}
+  .agenda .item{grid-template-columns:48px 1fr}
+  .agenda .dl{grid-column:2;justify-self:start}
 }
+@media(max-height:500px){header{position:static}}
+@media(forced-colors:active){.tab[aria-current],.chip[aria-pressed="true"]{outline:2px solid CanvasText}}
 </style></head><body>
 <header><h1>Reece AI Radar Vault <span id="updated">updated 2026-12-10</span></h1>
 <nav id="tabs" aria-label="Sections"></nav></header>
@@ -92,7 +108,8 @@ main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
 <input id="search" type="search" placeholder="Search items, links, why-it-matters..." autocomplete="off">
 <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
 </div>
-<div class="countrow"><span id="count" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div>
+<div class="countrow" id="countrow"><span id="count" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div>
+<h2 id="viewtitle" class="sr" tabindex="-1"></h2>
 <div id="list"></div>
 </main>
 <script>
@@ -203,8 +220,8 @@ function card(e, ctx) {
   const showCat = ctx.cat && e.category !== 'Top pick';
   const dl = e.deadline;
   const times = e.days.length;
-  const meta = `Seen ${times}× · first ${fmtShort(dayNum(e.first))} · last ${fmtShort(dayNum(e.last))}`;
-  return `<article class="item${sparse ? ' sparse' : ''}${dl && dl.cls === 'past' ? ' past' : ''}">
+  const meta = times > 1 ? `Seen ${times} times, ${fmtShort(dayNum(e.first))} to ${fmtShort(dayNum(e.last))}` : `Added ${fmtShort(dayNum(e.first))}`;
+  return `<article class="item t-${tagClass(e.tag).slice(4)}${sparse ? ' sparse' : ''}${dl && dl.cls === 'past' ? ' past' : ''}">
     <div class="top"><h3 class="nm">${esc(e.name)}</h3>
       <span class="badge ${tagClass(e.tag)}"${e.tag !== tagLabel(e.tag) ? ` title="${esc(e.tag)}"` : ''}>${esc(tagLabel(e.tag))}</span>
       ${e.isNew ? '<span class="badge new">New</span>' : ''}
@@ -213,7 +230,7 @@ function card(e, ctx) {
     ${e.what ? `<p><span class="lbl">What:</span> ${esc(e.what)}</p>` : ''}
     ${e.why ? `<p><span class="lbl">Why it matters:</span> ${esc(e.why)}</p>` : ''}
     ${dl && dl.text ? `<p><span class="lbl">Deadline:</span> ${esc(dl.text)}</p>` : ''}
-    ${e.link ? `<div class="act"><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(e.name)} (opens in a new tab)">${esc(host(e.link))} ↗</a></div>` : ''}
+    ${e.link ? `<div class="act"><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(host(e.link))}<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
     <div class="meta">${meta}</div></article>`;
 }
 function deadlineOrder(a, b) {
@@ -225,12 +242,19 @@ function deadlineOrder(a, b) {
   return 0;
 }
 
+function agendaRow(e) {
+  const d = e.deadline, iso = new Date(d.t).toISOString().slice(0, 10);
+  const name = e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(e.name)}<span class="sr"> (opens in a new tab)</span></a>` : esc(e.name);
+  return `<article class="item row t-${tagClass(e.tag).slice(4)}"><time class="when" datetime="${iso}"><b>${new Date(d.t).getUTCDate()}</b><span>${fmtDay(d.t, {month:'short'})}</span></time>
+    <div><h3 class="nm">${name}</h3><div class="sub">${esc(d.text)}</div></div><span class="dl ${d.cls}">${esc(d.label)}</span></article>`;
+}
+
 // ---- briefings
 const HEADING = /^(top picks?|github|skills|x tools|x trends|uk events|livescore experiment)\b[^:]*:?$/i;
-function briefLine(raw) {
+function briefLine(raw, lvl) {
   const s = raw.replace(/\s+$/, '');
   if (!s.trim()) return '';
-  if (s.length < 70 && HEADING.test(s.trim()) && !/^top pick:/i.test(s.trim())) return `<h4>${linkify(s.trim().replace(/:$/, ''))}</h4>`;
+  if (s.length < 70 && HEADING.test(s.trim()) && !/^top pick:/i.test(s.trim())) return `<h${lvl}>${linkify(s.trim().replace(/:$/, ''))}</h${lvl}>`;
   let m = /^\s*(top pick|what|why for you|why|deadline|success):\s*(.*)$/i.exec(s);
   if (m) return `<div class="ln"><b>${esc(m[1][0].toUpperCase() + m[1].slice(1).toLowerCase())}:</b> ${linkify(m[2])}</div>`;
   m = /^(\s*\d+\.\s+)(.+?)( - .*)?$/.exec(s);
@@ -249,7 +273,7 @@ function briefHeadline(b) {
 }
 function brief(b, i) {
   const eds = b.text.split(/\n\s*---\s*\n/);
-  const body = eds.map((t, k) => `<section class="ed">${eds.length > 1 ? `<h5 class="edh">Edition ${k + 1} of ${eds.length}</h5>` : ''}${t.split('\n').map(briefLine).join('')}</section>`).join('');
+  const body = eds.map((t, k) => `<section class="ed">${eds.length > 1 ? `<h3 class="edh">Edition ${k + 1} of ${eds.length}</h3>` : ''}${t.split('\n').map(l => briefLine(l, eds.length > 1 ? 4 : 3)).join('')}</section>`).join('');
   return `<details class="brief"${i === 0 ? ' open' : ''}><summary>
     <span class="bd">${esc(fmtDay(dayNum(b.date), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}</span>
     <span class="badge${b.kind === 'News' ? ' tag-Discuss' : ''}">${esc(b.kind)}</span>
@@ -277,6 +301,8 @@ function chrome() {
   document.getElementById('chips').hidden = state.view === 'Briefings';
   const s = document.getElementById('search');
   if (s.value !== state.q) s.value = state.q;
+  document.title = (state.view === 'Overview' ? '' : state.view + ' – ') + 'Reece AI Radar Vault';
+  document.getElementById('viewtitle').textContent = state.view;
   const upd = document.getElementById('updated');
   if (LATEST) upd.textContent = 'updated ' + fmtDay(dayNum(LATEST), {day:'numeric', month:'short', year:'numeric'});
 }
@@ -284,12 +310,11 @@ function overview(list) {
   const seen = new Set();
   const take = (arr, limit) => { const out = arr.filter(e => !seen.has(e.name)).slice(0, limit || arr.length); out.forEach(e => seen.add(e.name)); return out; };
   const upcoming = ENTRIES.filter(e => e.deadline && e.deadline.days != null && e.deadline.days >= 0).sort(deadlineOrder);
-  const panel = (label, arr, more, total) => arr.length ? `<section class="panel"><div class="sec"><h2 style="margin:0;font-size:15px">${label}</h2><small>${total != null ? total : arr.length}</small></div>${arr.map(e => card(e, {cat:true})).join('')}${more ? `<a class="more" href="${href(more[0])}">${more[1]} →</a>` : ''}</section>` : '';
-  const nRadar = DATA.briefings.filter(b => b.kind !== 'News').length;
-  const stat = (v, l, v2) => `<a class="stat" href="${href(v2)}"><b>${v}</b><span>${l}</span></a>`;
-  let h = `<div class="stats" style="grid-column:1/-1">${stat(ENTRIES.length, 'items tracked', 'All')}${stat(ENTRIES.filter(e => e.category === 'Top pick').length, 'top picks', 'Top pick')}${stat(upcoming.length, 'open deadlines', 'Conferences')}${stat(DATA.briefings.length, 'briefings (' + nRadar + ' radar)', 'Briefings')}</div>`;
-  const dl = take(upcoming, 4);
-  h += panel('Deadlines coming up', dl, ['Conferences', 'All conferences'], upcoming.length);
+  const panel = (label, arr, more, total) => arr.length ? `<section class="panel"><div class="sec"><h2 style="margin:0;font:inherit">${label}</h2><small>${total != null ? total : arr.length}</small></div>${arr.map(e => card(e, {cat:true})).join('')}${more ? `<a class="more" href="${href(more[0])}">${more[1]} →</a>` : ''}</section>` : '';
+  const glance = (v, l, view) => `<a href="${href(view)}"><b>${v}</b> ${l}</a>`;
+  let h = `<nav class="glance" style="grid-column:1/-1" aria-label="Quick links">${glance(ENTRIES.length, 'items', 'All')}${glance(ENTRIES.filter(e => e.category === 'Top pick').length, 'top picks', 'Top pick')}${glance(upcoming.length, 'open deadlines', 'Conferences')}${glance(DATA.briefings.length, 'briefings', 'Briefings')}</nav>`;
+  const dl = take(upcoming, 6);
+  if (dl.length) h += `<section class="panel agenda"><div class="sec"><h2 style="margin:0;font:inherit">Deadlines coming up</h2><small>${upcoming.length}</small></div>${dl.map(agendaRow).join('')}<a class="more" href="${href('Conferences')}">All conferences →</a></section>`;
   const tops = take(ENTRIES.filter(e => e.category === 'Top pick'));
   h += panel('Top picks', tops, ['Top pick', 'All top picks']);
   const tries = take(ENTRIES.filter(e => e.tag.startsWith('Try')));
@@ -308,8 +333,10 @@ function render() {
   const count = document.getElementById('count');
   const filtered = !!(state.q || state.tags.size);
   document.getElementById('clear').hidden = !filtered;
+  const row = document.getElementById('countrow');
   list.className = state.view === 'Overview' ? 'grid' : '';
   count.textContent = '';
+  row.hidden = state.view === 'Overview' && !filtered;
   if (state.view === 'Overview') return overview(list);
   const q = state.q.toLowerCase();
   if (state.view === 'Briefings') {
@@ -338,8 +365,16 @@ function render() {
 }
 
 // ---- events
+function keepFocus() {
+  const a = document.activeElement;
+  if (!a || a === document.body || !document.body.contains(a)) document.getElementById('viewtitle').focus({preventScroll:true});
+}
 function go(view, scroll) { state.view = view; writeHash(false); render(); if (scroll) window.scrollTo(0, 0); }
-document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) go(b.dataset.view, true); });
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]'); if (!b) return;
+  go(b.dataset.view, true);
+  const cur = document.querySelector('#tabs [aria-current]'); if (cur) cur.focus({preventScroll:true});
+});
 document.getElementById('chips').addEventListener('click', e => {
   const b = e.target.closest('[data-tag]'); if (!b) return;
   const t = b.dataset.tag; state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t);
@@ -355,6 +390,6 @@ document.getElementById('search').addEventListener('input', e => {
 document.getElementById('clear').addEventListener('click', () => {
   state.q = ''; state.tags.clear(); writeHash(false); render(); document.getElementById('search').focus();
 });
-window.addEventListener('hashchange', () => { readHash(); render(); });
+window.addEventListener('hashchange', () => { readHash(); render(); keepFocus(); });
 readHash(); render();
 </script></body></html>
