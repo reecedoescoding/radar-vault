@@ -15,18 +15,29 @@ const check = (id, name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${id}  ${name}${ok ? '' : detail ? '  -> ' + detail : ''}`);
 };
 
+// Composites translucent backgrounds (glass surfaces) before computing WCAG contrast.
+const CONTRAST_LIB = `(() => {
+  const parse = (c) => { let m = c.match(/^color\\(srgb ([\\d.e+-]+) ([\\d.e+-]+) ([\\d.e+-]+)(?: \\/ ([\\d.e+-]+))?\\)/); if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] == null ? 1 : +m[4]]; m = c.match(/[\\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] == null ? 1 : m[3]]; };
+  const over = (t, b) => [t[0] * t[3] + b[0] * (1 - t[3]), t[1] * t[3] + b[1] * (1 - t[3]), t[2] * t[3] + b[2] * (1 - t[3]), 1];
+  const bgOf = (el) => { const L = []; for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c[3] > 0) L.push(c); if (c[3] >= 1) break; } let base = L.length && L[L.length - 1][3] >= 1 ? L.pop() : parse(getComputedStyle(document.documentElement).backgroundColor); while (L.length) base = over(L.pop(), base); return base; };
+  const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  window.__ratio = (el, pseudo) => { const bg = bgOf(el); const fg = over(parse(getComputedStyle(el, pseudo).color), bg); const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+  window.__low = (sels) => { const low = []; for (const s of sels) for (const el of document.querySelectorAll(s)) { if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') continue; const r = window.__ratio(el); if (r < 4.5) { low.push(s + '=' + r.toFixed(2)); break; } } return low; };
+})();`;
+const SAMPLE = ['.nav-item', '.nav-item[aria-current]', '.nav-count', '.nav-group-label', '.crumb', '.crumb b', '.updated', '.subtitle', '.item p', '.item a', '.item .meta', '.item .nm', '.badge', '.badge.tag-Top', '.badge.tag-Try', '.badge.tag-Discuss', '.badge.tag-Watch', '.badge.tag-Ignore', '.badge.unv', '.badge.new', '.cat-tag', '.dl.urgent', '.dl.soon', '.dl.later', '.chip:not([aria-pressed="true"])', '.chip[aria-pressed="true"]', '.sec small', '.kpi .micro-label', '.kpi b', '.agenda .sub', '.agenda .nm a', '.when span', '.more', '#count', '#clear', '.brief summary .hl', '.ln', '.ln b'];
 const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '));
 
 (async () => {
   const browser = await chromium.launch();
-  const open = async (w, h, hash = '') => {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  const open = async (w, h, hash = '', scheme) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme || 'dark' });
     const page = await ctx.newPage();
     page.setDefaultTimeout(3000);
     page.errors = [];
     page.on('pageerror', (e) => page.errors.push(String(e)));
     page.on('console', (m) => m.type() === 'error' && page.errors.push(m.text()));
     await page.clock.install({ time: NOW });
+    await page.addInitScript(CONTRAST_LIB);
     await page.goto(URL + hash);
     return page;
   };
@@ -100,8 +111,8 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
   const dupBadge = await d.$$eval('.item', (els) => els.filter((e) => { const t = [...e.querySelectorAll('.badge')].map((b) => b.textContent.trim().toLowerCase()); return t.includes('top') && t.includes('top pick'); }).length);
   check('R4', 'no Top + Top pick duplicate badges', dupBadge === 0);
   await d.evaluate(() => (location.hash = 'view=GitHub'));
-  const catBadges = await d.$$eval('.item .badge.cat', (e) => e.length);
-  check('R4', 'category badge hidden inside a category tab', catBadges === 0, 'count=' + catBadges);
+  const catBadges = await d.$$eval('.item .cat-tag', (e) => e.length);
+  check('R4', 'category tag hidden inside a category tab', catBadges === 0, 'count=' + catBadges);
 
   // ---- R5: overview shows each item once
   await d.evaluate(() => (location.hash = ''));
@@ -123,17 +134,16 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
 
   // ---- R8: accessibility basics
   await d.evaluate(() => (location.hash = 'view=All'));
-  const a11y = await d.evaluate(() => {
-    const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-    const bg = (el) => { while (el) { const c = getComputedStyle(el).backgroundColor; if (!/rgba?\(.*,\s*0\)$/.test(c) && c !== 'transparent') return c; el = el.parentElement; } return 'rgb(15,17,23)'; };
-    const ratio = (el) => { const a = lum(getComputedStyle(el).color), b = lum(bg(el)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
-    const sels = ['#tabs [aria-current]', '#tabs button:not([aria-current])', '.item p', '.item a', '.item .meta', '.badge[class*="tag-Top"]', '.badge[class*="tag-Try"]', '.badge[class*="tag-Discuss"]', '.badge[class*="tag-Watch"]', '.badge[class*="tag-Ignore"]', '#chips button:not([aria-pressed="true"])', '.sec small', '#search'];
-    const low = [];
-    for (const s of sels) { const el = document.querySelector(s); if (el && ratio(el) < 4.5) low.push(s + '=' + ratio(el).toFixed(2)); }
-    const meta = document.querySelector('.item .meta');
-    return { low, metaPx: meta ? parseFloat(getComputedStyle(meta).fontSize) : 0 };
-  });
-  check('R8', 'text contrast >= 4.5:1 on sampled elements', a11y.low.length === 0, a11y.low.join(', '));
+  const a11y = await d.evaluate(() => { const meta = document.querySelector('.item .meta'); return { metaPx: meta ? parseFloat(getComputedStyle(meta).fontSize) : 0 }; });
+  const low = [];
+  for (const v of ['', '#view=All', '#view=Conferences', '#view=Briefings']) {
+    await d.evaluate((v) => (location.hash = v), v);
+    await d.evaluate(() => document.querySelectorAll('details.brief').forEach((x) => (x.open = true)));
+    low.push(...(await d.evaluate((s) => window.__low(s), SAMPLE)));
+  }
+  await d.evaluate(() => (location.hash = 'view=All'));
+  a11y.low = [...new Set(low)];
+  check('R8', 'text contrast >= 4.5:1 across views (dark theme, glass composited)', a11y.low.length === 0, a11y.low.join(', '));
   check('R8', 'meta text >= 12px', a11y.metaPx >= 12, 'px=' + a11y.metaPx);
   await d.evaluate(() => document.activeElement && document.activeElement.blur());
   await d.keyboard.press('Tab');
@@ -152,7 +162,7 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
 
   // ---- Audit regressions (a11y + polish)
   const a = await open(1280, 900);
-  await a.focus('#tabs button:nth-child(2)');
+  await a.focus('#tabs [data-view="All"]');
   await a.keyboard.press('Enter');
   const kf = await a.evaluate(() => document.activeElement.closest('#tabs') ? 'tabs' : document.activeElement.tagName);
   check('R8', 'keyboard focus stays on the tab bar after activating a tab', kf === 'tabs', 'focus=' + kf);
@@ -167,20 +177,99 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
   await a.evaluate(() => (location.hash = 'view=GitHub'));
   const lk = await a.$$eval('.item .act a', (as) => as.filter((x) => x.hasAttribute('aria-label')).length);
   check('R8', 'link names contain their visible text (no aria-label override)', lk === 0, 'overrides=' + lk);
-  const ph = await a.evaluate(() => {
-    const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-    const s = document.getElementById('search');
-    const f = lum(getComputedStyle(s, '::placeholder').color), b = lum(getComputedStyle(s).backgroundColor);
-    return (Math.max(f, b) + 0.05) / (Math.min(f, b) + 0.05);
-  });
+  const ph = await a.evaluate(() => window.__ratio(document.getElementById('search'), '::placeholder'));
   check('R8', 'search placeholder contrast >= 4.5:1', ph >= 4.5, ph.toFixed(2));
   const noise = await a.$$eval('.meta', (m) => m.filter((x) => /Seen 1/.test(x.textContent)).length);
   check('R3', 'single-sighting items do not say "Seen 1×"', noise === 0, 'count=' + noise);
   await a.evaluate(() => (location.hash = ''));
-  const ag = await a.evaluate(() => ({ rows: document.querySelectorAll('.agenda .item time[datetime]').length, gap: Math.round(document.querySelector('.glance').getBoundingClientRect().top - document.getElementById('chips').getBoundingClientRect().bottom) }));
+  const ag = await a.evaluate(() => ({ rows: document.querySelectorAll('.agenda .item time[datetime]').length, gap: Math.round(document.querySelector('.kpis').getBoundingClientRect().top - document.getElementById('chips').getBoundingClientRect().bottom) }));
   check('R5', 'Overview shows a dated agenda of deadlines', ag.rows >= 3, JSON.stringify(ag));
   check('R9', 'no dead gap between filters and Overview content (<= 24px)', ag.gap <= 24, 'gap=' + ag.gap);
   await a.context().close();
+
+  // ---- Hub design system: theme, shell, palette, drawer
+  const h = await open(1280, 900);
+  check('HUB', 'dark is the default when the OS prefers dark', (await h.evaluate(() => document.documentElement.dataset.theme)) === 'dark');
+  await h.click('#theme');
+  const lightNow = await h.evaluate(() => document.documentElement.dataset.theme);
+  await h.reload();
+  const lightKept = await h.evaluate(() => [document.documentElement.dataset.theme, localStorage.getItem('theme')]);
+  check('HUB', 'theme toggle flips and persists under the existing "theme" key', lightNow === 'light' && lightKept[0] === 'light' && lightKept[1] === 'light', JSON.stringify([lightNow, lightKept]));
+  const lowLight = [];
+  for (const v of ['', '#view=All', '#view=Conferences', '#view=Briefings']) {
+    await h.evaluate((v) => (location.hash = v), v);
+    await h.evaluate(() => document.querySelectorAll('details.brief').forEach((x) => (x.open = true)));
+    lowLight.push(...(await h.evaluate((s) => window.__low(s), SAMPLE)));
+  }
+  check('R8', 'text contrast >= 4.5:1 across views (light theme)', lowLight.length === 0, [...new Set(lowLight)].join(', '));
+  await h.click('#theme');
+
+  await h.evaluate(() => (location.hash = 'view=GitHub'));
+  check('HUB', 'items flagged "unverified" in the data get an Unverified badge', (await h.$$eval('.badge.unv', (e) => e.length)) >= 1);
+  const rail = await h.$$eval('.item', (els) => els.every((e) => getComputedStyle(e, '::before').width === '3px'));
+  check('HUB', 'every item has a 3px category rail', rail);
+
+  await h.evaluate(() => (location.hash = ''));
+  const w1 = await h.$eval('#sidebar', (s) => s.getBoundingClientRect().width);
+  await h.click('#collapse');
+  await h.waitForTimeout(300);
+  const w2 = await h.$eval('#sidebar', (s) => s.getBoundingClientRect().width);
+  await h.reload();
+  const kept = await h.evaluate(() => document.documentElement.dataset.sidebar);
+  const navNamed = await h.$$eval('.nav-item', (b) => b.map((x) => (x.textContent || '').trim()).filter(Boolean).length);
+  check('HUB', 'sidebar collapses 248px -> 68px and persists', Math.round(w1) === 248 && Math.round(w2) === 68 && kept === 'collapsed', JSON.stringify([w1, w2, kept]));
+  check('HUB', 'collapsed rail keeps accessible names for every nav item', navNamed === 9, 'named=' + navNamed);
+  await h.click('#collapse');
+
+  // palette
+  await h.focus('#palbtn');
+  await h.keyboard.press('Control+k');
+  check('HUB', 'Ctrl+K opens the command palette', await h.$eval('#palette', (d) => d.open));
+  await h.keyboard.type('conf');
+  await h.keyboard.press('Enter');
+  const afterView = await h.evaluate(() => ({ open: document.getElementById('palette').open, hash: location.hash, focus: document.activeElement.id }));
+  check('HUB', 'palette jumps to a section and closes', !afterView.open && /view=Conferences/.test(afterView.hash) && afterView.focus === 'viewtitle', JSON.stringify(afterView));
+  await h.keyboard.press('Control+k');
+  await h.keyboard.type('nano');
+  const opts = await h.$$eval('#pal-list [role=option]', (o) => o.length);
+  await h.keyboard.press('ArrowDown');
+  await h.keyboard.press('Enter');
+  const afterItem = await h.evaluate(() => ({ hash: decodeURIComponent(location.hash), cards: document.querySelectorAll('.item').length }));
+  check('HUB', 'palette finds items and filters to the chosen one', opts >= 2 && /q=Google Nano Banana 3 in Gemini/.test(afterItem.hash.replace(/\+/g, ' ')) && afterItem.cards === 1, JSON.stringify([opts, afterItem]));
+  await h.focus('#palbtn');
+  await h.keyboard.press('Control+k');
+  await h.keyboard.press('Escape');
+  const palBack = await h.evaluate(() => ({ open: document.getElementById('palette').open, focus: document.activeElement.id }));
+  check('HUB', 'Escape closes the palette and returns focus to the opener', !palBack.open && palBack.focus === 'palbtn', JSON.stringify(palBack));
+  await h.goto(URL);
+  await h.keyboard.press('Tab');
+  await h.keyboard.press('Enter');
+  check('HUB', 'skip link moves focus to the main content', (await h.evaluate(() => document.activeElement.id)) === 'main');
+  await h.context().close();
+
+  // rail at tablet width
+  const t2 = await open(800, 900);
+  const tw = await t2.$eval('#sidebar', (s) => Math.round(s.getBoundingClientRect().width));
+  check('HUB', 'sidebar becomes an icon rail at tablet width', tw === 68, 'width=' + tw);
+  await t2.context().close();
+
+  // phone drawer
+  const ph2 = await open(390, 844);
+  check('HUB', 'phone: navigation drawer is closed (and unreachable) by default', !(await ph2.isVisible('#sidebar')));
+  await ph2.click('#menu');
+  await ph2.waitForTimeout(300);
+  check('HUB', 'phone: menu button opens the drawer', await ph2.isVisible('#sidebar'));
+  await ph2.keyboard.press('Escape');
+  await ph2.waitForTimeout(300);
+  const closed = await ph2.evaluate(() => ({ focus: document.activeElement.id, exp: document.getElementById('menu').getAttribute('aria-expanded') }));
+  check('HUB', 'phone: Escape closes the drawer and returns focus to the menu button', closed.focus === 'menu' && closed.exp === 'false', JSON.stringify(closed));
+  await ph2.click('#menu');
+  await ph2.waitForTimeout(300);
+  await ph2.click('#sidebar [data-view="GitHub"]');
+  await ph2.waitForTimeout(300);
+  const picked = await ph2.evaluate(() => ({ hash: location.hash, shown: !!document.getElementById('sidebar').offsetParent && getComputedStyle(document.getElementById('sidebar')).visibility !== 'hidden' }));
+  check('HUB', 'phone: choosing a section closes the drawer and navigates', /GitHub/.test(picked.hash) && !picked.shown, JSON.stringify(picked));
+  await ph2.context().close();
 
   await browser.close();
   const failed = results.filter((r) => !r.ok).length;

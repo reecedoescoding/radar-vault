@@ -3,134 +3,283 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reece AI Radar Vault</title>
 <style>
-:root{color-scheme:dark;--bg:#0f1117;--card:#171a23;--border:#2a3040;--fg:#e8eaf0;--muted:#a3aabb;--accent:#7aa2ff;--accent-bg:#3860e0;--chip:#202634;
---r-top:#ffce6b;--r-try:#6bffb0;--r-disc:#6bc4ff;--r-watch:#c39bff;--r-ign:#666;
---top-bg:#3a2e12;--top-fg:#ffce6b;--top-bd:#5c4a1e;--try-bg:#123a26;--try-fg:#6bffb0;--try-bd:#1e5c40;--disc-bg:#12263a;--disc-fg:#6bc4ff;--disc-bd:#1e3f5c;--watch-bg:#2b1e3a;--watch-fg:#c39bff;--watch-bd:#45305c;--ign-bg:#333;--ign-fg:#c4c4c4;--ign-bd:#4a4a4a;
---urg-bg:#4a1d1d;--urg-fg:#ffb4a8;--soon-bg:#3a2e12;--soon-fg:#ffce6b;--past-bg:#2a2a2a;--past-fg:#c4c4c4;
---sans:Inter,'SF Pro Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;--head:var(--sans)}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f7fb;--card:#fff;--border:#dde1ea;--fg:#161a24;--muted:#566074;--accent:#2a4fd0;--accent-bg:#2a4fd0;--chip:#eef1f7;
---r-top:#d99a00;--r-try:#1f9d63;--r-disc:#2b8ad6;--r-watch:#8a5cd6;--r-ign:#9aa0ad;
---top-bg:#fff1c9;--top-fg:#6f4a00;--top-bd:#f0d98a;--try-bg:#d8f4e5;--try-fg:#0b6339;--try-bd:#a6e0c3;--disc-bg:#dbeaf8;--disc-fg:#0a5388;--disc-bd:#a9cdee;--watch-bg:#ebe2f9;--watch-fg:#55289a;--watch-bd:#cdb9ee;--ign-bg:#e9eaee;--ign-fg:#444a58;--ign-bd:#d0d3da;
---urg-bg:#fde0dc;--urg-fg:#9b1c0c;--soon-bg:#fff1c9;--soon-fg:#6f4a00;--past-bg:#ececf0;--past-fg:#4d5362}
+/* Obsidian Glass tokens, ported from lsg-intelligence-hub (docs/design-system.md). Dark is the default; light via [data-theme=light]. */
+:root,:root[data-theme=dark]{color-scheme:dark;
+--bg-canvas:#05070b;--bg-surface-1:#0d1118;--bg-inset:rgba(255,255,255,.025);--bg-hover:rgba(255,255,255,.045);--bg-active:rgba(255,255,255,.07);
+--bg-glass:rgba(15,21,32,.56);--bg-glass-raised:rgba(20,28,42,.66);--bg-glass-elevated:rgba(18,25,38,.9);--bg-overlay:rgba(2,4,7,.66);
+--glass-sheen:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 42%);--edge-top:rgba(255,255,255,.18);--edge-bottom:rgba(255,255,255,.03);
+--border-hairline:rgba(255,255,255,.075);--border-strong:rgba(255,255,255,.13);--border-specular:rgba(255,255,255,.1);
+--ink-primary:#f1f5f9;--ink-secondary:#b0bccd;--ink-muted:#8d9aae;
+--accent-primary:#2dd4bf;--accent-strong:#14b8a6;--accent-soft:rgba(45,212,191,.12);--accent-ink:#042f2c;
+--status-verified:#34d399;--status-verified-soft:rgba(52,211,153,.12);--status-review:#fbbf24;--status-review-soft:rgba(251,191,36,.12);
+--status-risk:#fb7185;--status-risk-soft:rgba(251,113,133,.12);--status-info:#38bdf8;--status-info-soft:rgba(56,189,248,.12);
+--shadow-panel:0 1px 0 rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.75);--shadow-raised:0 1px 0 rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.85);--shadow-float:0 28px 72px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);
+--btn-top:rgba(255,255,255,.09);--btn-bottom:rgba(255,255,255,.02);--btn-bevel:rgba(255,255,255,.16);--btn-base:rgba(0,0,0,.55);--btn-gloss:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 52%);
+--ambient-1:rgba(45,212,191,.11);--ambient-2:rgba(99,102,241,.09);--ambient-3:rgba(56,189,248,.06);--grid-line:rgba(255,255,255,.025);
+--cat-competitor:#fb923c;--cat-brand:#c084fc;--cat-sports:#60a5fa;--cat-product:#818cf8;--cat-trend:#22d3ee;}
+:root[data-theme=light]{color-scheme:light;--darken:24%;
+--bg-canvas:#f4f6f9;--bg-surface-1:#fff;--bg-inset:rgba(15,23,42,.03);--bg-hover:rgba(15,23,42,.045);--bg-active:rgba(15,23,42,.07);
+--bg-glass:rgba(255,255,255,.68);--bg-glass-raised:rgba(255,255,255,.82);--bg-glass-elevated:rgba(255,255,255,.95);--bg-overlay:rgba(15,23,42,.3);
+--glass-sheen:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 45%);--edge-top:#fff;--edge-bottom:rgba(15,23,42,.06);
+--border-hairline:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.16);--border-specular:rgba(255,255,255,.9);
+--ink-primary:#0f172a;--ink-secondary:#475569;--ink-muted:#526074;
+--accent-primary:#0f766e;--accent-strong:#0f766e;--accent-soft:rgba(15,118,110,.09);--accent-ink:#fff;
+--status-verified:#047857;--status-verified-soft:rgba(4,120,87,.09);--status-review:#b45309;--status-review-soft:rgba(180,83,9,.09);
+--status-risk:#be123c;--status-risk-soft:rgba(190,18,60,.08);--status-info:#0369a1;--status-info-soft:rgba(3,105,161,.08);
+--shadow-panel:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.18);--shadow-raised:0 1px 2px rgba(15,23,42,.06),0 18px 36px -16px rgba(15,23,42,.24);--shadow-float:0 24px 64px -20px rgba(15,23,42,.3),0 2px 6px rgba(15,23,42,.06);
+--btn-top:#fff;--btn-bottom:#eef1f5;--btn-bevel:#fff;--btn-base:rgba(15,23,42,.16);--btn-gloss:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);
+--ambient-1:rgba(20,184,166,.1);--ambient-2:rgba(99,102,241,.07);--ambient-3:rgba(14,165,233,.06);--grid-line:rgba(15,23,42,.035);
+--cat-competitor:#c2410c;--cat-brand:#7e22ce;--cat-sports:#1d4ed8;--cat-product:#4338ca;--cat-trend:#0e7490;}
+:root{--darken:0%;--font-sans:Inter,'SF Pro Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--fg);line-height:1.4}
+html{background:var(--bg-canvas);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink-primary);font:13px/1.5 var(--font-sans);font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 88% -10%,var(--ambient-1),transparent 62%),radial-gradient(760px 560px at -8% 38%,var(--ambient-2),transparent 62%),radial-gradient(900px 620px at 62% 112%,var(--ambient-3),transparent 62%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(1100px 520px at 60% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(1100px 520px at 60% 0%,#000 0%,transparent 75%)}
+::selection{background:color-mix(in srgb,var(--accent-primary) 30%,transparent)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-primary)}
+:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px;border-radius:6px}
+h1:focus,h2:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 22px 0}
-h1{margin:0 0 8px;font-size:20px;font-family:var(--head);font-weight:700;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px}
-#theme{margin-left:auto;align-self:center;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;cursor:pointer}
-#theme:hover{color:var(--fg);border-color:var(--accent)}
-h1 span#updated{color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0}
-#tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
-#tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:40px;padding:5px 13px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:transparent;color:var(--muted);font-size:13px}
-.tab:hover{color:var(--fg)}
-.tab[aria-current]{background:var(--accent-bg);border-color:var(--accent-bg);color:#fff}
-.item,.panel,.brief{box-shadow:0 1px 2px rgba(20,30,60,.04)}
-main{padding:14px 22px 60px;max-width:860px;margin:0 auto}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:4px}
-#search{flex:1 1 300px;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-size:14px}
-#search::placeholder{color:var(--muted);opacity:1}
-#search:focus{border-color:var(--accent)}
+.tabular{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.micro-label{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.ico{width:16px;height:16px;flex:none}
+
+/* Glass surfaces */
+.glass,.glass-flat{position:relative;background:var(--glass-sheen),var(--bg-glass);border:1px solid var(--border-hairline);border-radius:14px;box-shadow:inset 0 1px 0 var(--border-specular),var(--shadow-panel)}
+.glass{isolation:isolate;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+.glass::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(180deg,var(--edge-top),transparent 38%,var(--edge-bottom));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.glass-hover{transition:transform 160ms cubic-bezier(.2,.8,.2,1),box-shadow 160ms ease,background-color 160ms ease,border-color 160ms ease}
+.glass-hover:hover{transform:translateY(-2px);background:var(--glass-sheen),var(--bg-glass-raised);border-color:var(--border-strong);box-shadow:inset 0 1px 0 var(--border-specular),var(--shadow-raised)}
+.glass-elevated{background:var(--glass-sheen),var(--bg-glass-elevated);border:1px solid var(--border-strong);box-shadow:inset 0 1px 0 var(--border-specular),var(--shadow-float);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.cat-glow{background:radial-gradient(420px 140px at 0% 0%,color-mix(in srgb,var(--cat) 14%,transparent),transparent 70%),var(--glass-sheen),var(--bg-glass)}
+
+/* Tactile buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:560;line-height:1;white-space:nowrap;color:var(--ink-primary);background:radial-gradient(120% 90% at 50% -25%,var(--btn-sheen,transparent),transparent 62%),var(--btn-gloss),linear-gradient(to bottom,var(--btn-top),var(--btn-bottom));border:1px solid var(--border-strong);box-shadow:inset 0 1px 0 var(--btn-bevel),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 1px var(--btn-base),0 4px 10px -5px var(--btn-base);transition:transform 120ms cubic-bezier(.2,.8,.2,1),box-shadow 140ms ease,border-color 140ms ease,color 140ms ease;user-select:none;cursor:pointer;text-decoration:none}
+.btn:hover{--btn-sheen:rgba(255,255,255,.12);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 2px 3px var(--btn-base)}
+.btn-sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.btn-icon{padding:0;width:32px}
+.btn-sm.btn-icon{width:30px}
+.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 52%),linear-gradient(to bottom,color-mix(in srgb,var(--accent-primary) 90%,white),var(--accent-strong));border-color:color-mix(in srgb,var(--accent-strong) 65%,black)}
+.btn-ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-secondary)}
+.btn-ghost:hover{background:var(--bg-hover);box-shadow:none;color:var(--ink-primary);transform:none}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;font-family:var(--font-mono);font-size:10.5px;font-weight:500;color:var(--ink-muted);background:var(--bg-inset);border:1px solid var(--border-hairline)}
+.skip{position:fixed;left:12px;top:-64px;z-index:100;transition:top 120ms}
+.skip:focus{top:12px}
+
+/* Shell */
+.app{display:flex;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;width:248px;flex:none;display:flex;flex-direction:column;gap:14px;padding:14px 10px;overflow-y:auto;z-index:30;background:linear-gradient(180deg,color-mix(in srgb,var(--accent-primary) 5%,transparent),transparent 220px),var(--bg-glass);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:inset -1px 0 0 var(--border-hairline);transition:width 200ms cubic-bezier(.2,.8,.2,1)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px;min-height:36px}
+.logo{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:9px;color:var(--accent-primary);background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-primary) 30%,transparent)}
+.brand-text{font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.brand-text small{display:block;font-size:11px;font-weight:400;color:var(--ink-muted);letter-spacing:0}
+#tabs{display:flex;flex-direction:column;gap:16px;flex:1}
+.nav-group-label{margin:0 0 4px;padding:0 10px}
+.nav-list{display:flex;flex-direction:column;gap:1px}
+.nav-item{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink-secondary);font-size:13px;font-weight:500;text-align:left;cursor:pointer;transition:color 150ms,background-color 150ms}
+.nav-item:hover{background:var(--bg-hover);color:var(--ink-primary)}
+.nav-item .ico{color:var(--ink-muted)}
+.nav-item:hover .ico{color:var(--ink-secondary)}
+.nav-item[aria-current]{color:var(--ink-primary);background:linear-gradient(90deg,color-mix(in srgb,var(--accent-primary) 16%,transparent),transparent 85%),var(--bg-active);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-primary) 22%,var(--border-hairline)),inset 0 1px 0 var(--border-specular)}
+.nav-item[aria-current]::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--accent-primary);box-shadow:0 0 10px 1px color-mix(in srgb,var(--accent-primary) 70%,transparent)}
+.nav-item[aria-current] .ico{color:var(--accent-primary)}
+.nav-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-count{font-size:11px;color:var(--ink-muted)}
+.side-foot{display:flex;flex-direction:column;gap:6px}
+.col-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;background:color-mix(in srgb,var(--bg-glass-elevated) 82%,transparent);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 -1px 0 var(--border-hairline)}
+.crumb{font-size:13px;color:var(--ink-muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink-primary);font-weight:600}
+.spacer{flex:1}
+.updated{font-size:11.5px;color:var(--ink-muted);white-space:nowrap}
+.only-mobile{display:none}
+.scrim{position:fixed;inset:0;z-index:25;background:var(--bg-overlay)}
+.scrim[hidden]{display:none}
+main{width:100%;max-width:1180px;margin:0 auto;padding:22px 22px 64px}
+main:focus{outline:none}
+.pagehead{margin-bottom:16px}
+h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.subtitle{margin:4px 0 0;max-width:60ch;font-size:13px;color:var(--ink-secondary)}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.search{position:relative;flex:1 1 300px;min-width:0}
+.search .ico{position:absolute;left:11px;top:50%;margin-top:-8px;color:var(--ink-muted);pointer-events:none}
+#search{width:100%;height:34px;padding:0 12px 0 34px;border-radius:9px;border:1px solid var(--border-hairline);background:var(--bg-inset);box-shadow:inset 0 1px 2px rgba(0,0,0,.18);color:var(--ink-primary);font-size:13px}
+#search::placeholder{color:var(--ink-muted);opacity:1}
+#search:focus{border-color:var(--accent-primary);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:36px;padding:4px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-primary);border-color:color-mix(in srgb,var(--accent-primary) 45%,transparent);box-shadow:none}
 .countrow[hidden]{display:none}
-.countrow{display:flex;align-items:center;gap:12px;min-height:30px;font-size:12px;color:var(--muted);margin:2px 0 8px}
-#clear{background:none;border:0;padding:4px 0;color:var(--accent);cursor:pointer;font-size:12px;text-decoration:underline}
-.t-Top{--rule:var(--r-top)}.t-Try{--rule:var(--r-try)}.t-Discuss{--rule:var(--r-disc)}.t-Watch{--rule:var(--r-watch)}.t-Ignore{--rule:var(--r-ign)}
-.item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--rule,var(--border));border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.countrow{display:flex;align-items:center;gap:12px;min-height:28px;font-size:12px;color:var(--ink-muted);margin:0 0 8px}
+#clear{background:none;border:0;padding:4px 0;color:var(--accent-primary);cursor:pointer;font-size:12px;text-decoration:underline}
+
+/* Badges + status */
+.badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap;color:var(--ink-secondary);background:var(--bg-inset);box-shadow:inset 0 0 0 1px var(--border-hairline)}
+.badge.tag-Top,.badge.new{color:color-mix(in srgb,var(--accent-primary),#000 var(--darken));background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-primary) 28%,transparent)}
+.badge.tag-Try{color:color-mix(in srgb,var(--status-verified),#000 var(--darken));background:var(--status-verified-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status-verified) 28%,transparent)}
+.badge.tag-Discuss{color:color-mix(in srgb,var(--status-info),#000 var(--darken));background:var(--status-info-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status-info) 28%,transparent)}
+.badge.tag-Watch,.badge.unv{color:color-mix(in srgb,var(--status-review),#000 var(--darken));background:var(--status-review-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status-review) 28%,transparent)}
+.badge.tag-Ignore{color:var(--ink-muted)}
+.cat-tag{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px 0 6px;border-radius:6px;font-size:11px;font-weight:600;line-height:1;white-space:nowrap;color:color-mix(in srgb,var(--cat),#000 var(--darken));background:color-mix(in srgb,var(--cat) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cat) 30%,transparent)}
+.cat-tag .ico{width:12px;height:12px}
+.dl{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-family:var(--font-mono);font-size:11px;font-weight:600;white-space:nowrap}
+.dl.urgent{color:color-mix(in srgb,var(--status-risk),#000 var(--darken));background:var(--status-risk-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status-risk) 28%,transparent)}
+.dl.soon{color:color-mix(in srgb,var(--status-review),#000 var(--darken));background:var(--status-review-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--status-review) 28%,transparent)}
+.dl.later,.dl.past{color:var(--ink-muted);background:var(--bg-inset);box-shadow:inset 0 0 0 1px var(--border-hairline)}
+
+/* Category colours + rail */
+.c-Top{--cat:var(--accent-primary)}.c-GitHub{--cat:var(--cat-product)}.c-Skills{--cat:var(--cat-brand)}.c-Xtools{--cat:var(--cat-trend)}.c-Events{--cat:var(--cat-sports)}.c-News{--cat:var(--cat-competitor)}
+
+/* Items */
+.item{padding:13px 16px 12px 18px;margin-bottom:10px;overflow:hidden}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cat,var(--border-strong));opacity:.9}
 .item .top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
-.item .nm{margin:0 4px 0 0;font-weight:650;font-size:16px;letter-spacing:-.01em;font-family:var(--head)}
-.item.past .nm{color:var(--muted)}
-.item.sparse{padding:10px 14px}
-.item.sparse .meta{margin-top:4px}
-.badge{font-size:11px;padding:2px 9px;border-radius:12px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
-.badge.tag-Top{background:var(--top-bg);color:var(--top-fg);border-color:var(--top-bd)}
-.badge.tag-Try{background:var(--try-bg);color:var(--try-fg);border-color:var(--try-bd)}
-.badge.tag-Discuss{background:var(--disc-bg);color:var(--disc-fg);border-color:var(--disc-bd)}
-.badge.tag-Watch{background:var(--watch-bg);color:var(--watch-fg);border-color:var(--watch-bd)}
-.badge.tag-Ignore{background:var(--ign-bg);color:var(--ign-fg);border-color:var(--ign-bd)}
-.badge.new{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
-.dl{font-size:11px;font-weight:600;padding:2px 9px;border-radius:12px;white-space:nowrap}
-.dl.urgent{background:var(--urg-bg);color:var(--urg-fg)}
-.dl.soon{background:var(--soon-bg);color:var(--soon-fg)}
-.dl.later{background:var(--chip);color:var(--muted)}
-.dl.past{background:var(--past-bg);color:var(--past-fg)}
-.item p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
-.lbl{color:var(--fg);font-weight:600}
-.item .act{margin-top:10px}
-.item a{color:var(--accent);text-decoration:none;font-size:13px;word-break:break-all}
+.item .nm{margin:0 4px 0 0;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.item.past .nm{color:var(--ink-secondary)}
+.item.sparse{padding:10px 16px 9px 18px}
+.item.sparse .meta{margin-top:3px}
+.item p{margin:7px 0 0;font-size:13px;color:var(--ink-secondary);line-height:1.5}
+.lbl{color:var(--ink-primary);font-weight:600}
+.item .act{margin-top:9px}
+.item a{color:var(--accent-primary);text-decoration:none;font-size:12.5px;word-break:break-all}
 .item a:hover{text-decoration:underline}
-.meta{font-size:12px;color:var(--muted);margin-top:8px}
-.sec{margin:26px 0 8px;font-size:16px;font-family:var(--head);font-weight:650;letter-spacing:-.01em;border-bottom:1px solid var(--border);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
-.sec small{color:var(--muted);font-weight:400;font-size:12px}
+.meta{font-size:12px;color:var(--ink-muted);margin-top:8px}
+.sec{margin:26px 0 10px;font-size:14px;font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec small{color:var(--ink-muted);font-weight:500;font-size:12px;font-family:var(--font-mono)}
+.sec .ptile{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:8px;border-radius:6px;color:var(--cat);background:color-mix(in srgb,var(--cat) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cat) 30%,transparent)}
+.sec h2{display:flex;align-items:center;margin:0;font:inherit}
+
+/* Overview */
 #list.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 12px 12px}
-.panel .sec{margin:12px 0 10px}
-.panel .item{border:none;border-left:3px solid var(--rule,var(--border));background:var(--chip);padding:10px 12px;margin-bottom:8px}
-.more{display:inline-block;margin-top:2px;font-size:12px;color:var(--accent)}
-.glance{display:flex;flex-wrap:wrap;gap:8px}
-.glance a{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:6px 14px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--muted);text-decoration:none;font-size:13px}
-.glance a:hover{border-color:var(--accent);color:var(--fg)}
-.glance b{color:var(--fg);font-size:15px}
+.panel{padding:2px 14px 14px;min-width:0}
+.panel .sec{margin:14px 0 12px}
+.panel .item{background:var(--bg-inset);box-shadow:none;border-radius:10px}
+.more{display:inline-block;margin-top:2px;font-size:12px}
+.kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{display:flex;flex-direction:column;gap:2px;padding:12px 14px;color:inherit;text-decoration:none}
+.kpi b{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink-primary)}
 .agenda{grid-column:1/-1}
-.agenda .item{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:4px 14px;margin-bottom:6px}
+.agenda .item{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:4px 14px;margin-bottom:8px}
 .when{text-align:center;line-height:1.1}
-.when b{display:block;font-family:var(--head);font-size:22px;color:var(--fg)}
-.when span{font-size:12px;color:var(--muted)}
-.agenda .nm a{color:var(--fg);word-break:normal;font-size:inherit}
-.agenda .nm a:hover{color:var(--accent)}
-.agenda .sub{font-size:13px;color:var(--muted)}
-.brief{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px}
+.when b{display:block;font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--ink-primary)}
+.when span{font-size:11.5px;color:var(--ink-muted)}
+.agenda .nm a{color:var(--ink-primary);word-break:normal;font-size:inherit}
+.agenda .nm a:hover{color:var(--accent-primary)}
+.agenda .sub{font-size:12.5px;color:var(--ink-secondary)}
+
+/* Briefings */
+.brief{margin-bottom:10px}
 .brief summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 16px;cursor:pointer;min-height:44px}
-.brief summary .bd{font-weight:650;font-size:16px;letter-spacing:-.01em;font-family:var(--head)}
-.brief summary .hl{flex-basis:100%;font-size:13px;color:var(--muted)}
+.brief summary .bd{font-weight:600;font-size:14px;letter-spacing:-.01em}
+.brief summary .hl{flex-basis:100%;font-size:12.5px;color:var(--ink-secondary)}
 .brief[open] summary .hl{display:none}
-.brief .body{padding:0 16px 14px;border-top:1px solid var(--border)}
-.ed+.ed{margin-top:18px;padding-top:6px;border-top:1px dashed var(--border)}
-.edh{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.ed h3:not(.edh),.ed h4{margin:14px 0 4px;font-size:13px;color:var(--fg)}
-.ln{font-size:13px;color:var(--muted);line-height:1.55;margin:2px 0}
-.ln b{color:var(--fg)}
-.ln a{color:var(--accent);word-break:break-all}
-.ln.li{padding-left:2px}
-.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:600px){
-  h1 span#updated{display:none}
-  #theme{min-height:32px}
-  main{padding:12px 14px 40px}
-  header{padding:10px 14px 0}
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .chip{flex:none}
-  #list.grid{grid-template-columns:1fr}
-  .toolbar{display:block}
-  #search{width:100%;margin-bottom:8px}
-  .agenda .item{grid-template-columns:48px 1fr}
-  .agenda .dl{grid-column:2;justify-self:start}
+.brief .body{padding:0 16px 14px;border-top:1px solid var(--border-hairline)}
+.ed+.ed{margin-top:18px;padding-top:6px;border-top:1px dashed var(--border-strong)}
+.edh{margin:12px 0 0;font-size:10.5px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em}
+.ed h3:not(.edh),.ed h4{margin:14px 0 4px;font-size:13px;font-weight:600;color:var(--ink-primary)}
+.ln{font-size:13px;color:var(--ink-secondary);line-height:1.55;margin:2px 0}
+.ln b{color:var(--ink-primary)}
+.ln a{word-break:break-all}
+.empty{padding:34px 10px;text-align:center;color:var(--ink-muted);font-size:13.5px}
+
+/* Command palette */
+#palette{width:min(600px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 80px));margin:12vh auto auto;padding:0;border-radius:16px;color:var(--ink-primary);overflow:hidden}
+#palette::backdrop{background:var(--bg-overlay);backdrop-filter:blur(3px)}
+.pal-in{position:relative;border-bottom:1px solid var(--border-hairline)}
+.pal-in .ico{position:absolute;left:16px;top:50%;margin-top:-8px;color:var(--ink-muted)}
+#pal-input{width:100%;height:50px;padding:0 16px 0 42px;background:transparent;border:0;color:var(--ink-primary);font-size:14px}
+#pal-input:focus{outline:none}
+#pal-input:focus-visible{outline:2px solid var(--accent-primary);outline-offset:-2px;border-radius:14px 14px 0 0}
+#pal-list{margin:0;padding:6px;list-style:none;overflow-y:auto;max-height:340px}
+.pal-grp{padding:8px 10px 4px}
+.pal-opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--ink-secondary)}
+.pal-opt .ico{color:var(--ink-muted)}
+.pal-opt small{margin-left:auto;color:var(--ink-muted);font-size:11.5px;white-space:nowrap}
+.pal-opt[aria-selected="true"]{background:var(--bg-active);color:var(--ink-primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-primary) 25%,var(--border-hairline))}
+.pal-empty{padding:22px 12px;text-align:center;color:var(--ink-muted)}
+.pal-foot{display:flex;gap:14px;padding:8px 14px;border-top:1px solid var(--border-hairline);font-size:11.5px;color:var(--ink-muted)}
+
+/* Responsive: rail at tablet width, drawer on phones */
+.rail-hide{}
+@media(min-width:640px){
+  html[data-sidebar=collapsed] .sidebar{width:68px}
+  html[data-sidebar=collapsed] .rail-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html[data-sidebar=collapsed] .nav-item,html[data-sidebar=collapsed] .brand{justify-content:center;padding:0}
+  html[data-sidebar=collapsed] .nav-group-label{height:1px;margin:0 auto 4px;width:24px;padding:0;background:var(--border-hairline);overflow:hidden;font-size:0}
 }
-@media(max-height:500px){header{position:static}}
-@media(forced-colors:active){.tab[aria-current],.chip[aria-pressed="true"]{outline:2px solid CanvasText}}
+@media(min-width:640px) and (max-width:1023px){
+  .sidebar{width:68px}
+  .rail-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav-item,.brand{justify-content:center;padding:0}
+  .nav-group-label{height:1px;margin:0 auto 4px;width:24px;padding:0;background:var(--border-hairline);overflow:hidden;font-size:0}
+  #collapse{display:none}
+}
+@media(max-width:639px){
+  .only-mobile{display:inline-flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:272px;transform:translateX(-102%);visibility:hidden;transition:transform 200ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 200ms;background:var(--bg-glass-elevated)}
+  html[data-nav=open] .sidebar{transform:none;visibility:visible;transition:transform 200ms cubic-bezier(.2,.8,.2,1)}
+  #collapse{display:none}
+  .topbar{padding:0 12px}
+  .updated{display:none}
+  main{padding:16px 14px 48px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}
+  .chip{flex:none}
+  .toolbar{display:block}
+  .search{margin-bottom:8px}
+  #list.grid{grid-template-columns:1fr}
+  .agenda .item{grid-template-columns:44px 1fr}
+  .agenda .dl{grid-column:2;justify-self:start}
+  .pal-label,.kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.btn:hover,.btn:active,.glass-hover:hover{transform:none}}
+@media(forced-colors:active){.nav-item[aria-current],.chip[aria-pressed="true"]{outline:2px solid CanvasText}}
 </style>
-<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script></head><body>
-<header><h1>Reece AI Radar Vault <span id="updated">updated 2026-12-10</span><button id="theme" type="button"></button></h1>
-<nav id="tabs" aria-label="Sections"></nav></header>
-<main>
+<script>(function(){var t=null,s=null;try{t=localStorage.getItem('theme');s=localStorage.getItem('sidebar')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(s==='collapsed')document.documentElement.dataset.sidebar='collapsed'})()</script></head><body>
+<button class="skip btn btn-primary" id="skip" type="button">Skip to content</button>
+<div class="app">
+<aside class="sidebar" id="sidebar" aria-label="Navigation">
+<div class="brand"><span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/></svg></span><span class="brand-text rail-hide">Reece AI<small>Radar Vault</small></span>
+<button class="btn btn-ghost btn-icon btn-sm only-mobile" id="navclose" type="button" aria-label="Close navigation" style="margin-left:auto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<nav id="tabs" aria-label="Sections"></nav>
+<div class="side-foot"><button class="btn btn-ghost btn-sm" id="collapse" type="button" aria-label="Collapse sidebar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span class="rail-hide" id="collapse-text">Collapse</span></button></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="col-main" id="colmain">
+<header class="topbar">
+<button class="btn btn-ghost btn-icon only-mobile" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="crumb">Radar Vault / <b id="crumb">Overview</b></div>
+<span class="spacer"></span>
+<span class="updated tabular" id="updated">updated 2026-12-10</span>
+<button class="btn btn-sm" id="palbtn" type="button" aria-haspopup="dialog" aria-label="Search and jump to"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="pal-label">Jump to</span><span class="kbd" id="kbd">Ctrl K</span></button>
+<button class="btn btn-sm btn-icon" id="theme" type="button"></button>
+</header>
+<main id="main" tabindex="-1">
+<div class="pagehead"><h1 id="viewtitle" tabindex="-1"></h1><p class="subtitle" id="subtitle"></p></div>
 <div class="toolbar">
-<label class="sr" for="search">Search items, links and notes</label>
-<input id="search" type="search" placeholder="Search items, links, why-it-matters..." autocomplete="off">
+<div class="search"><label class="sr" for="search">Search items, links and notes</label><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input id="search" type="search" placeholder="Filter items, links, notes..." autocomplete="off"></div>
 <div class="chips" id="chips" role="group" aria-label="Filter by tag"></div>
 </div>
 <div class="countrow" id="countrow"><span id="count" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div>
-<h2 id="viewtitle" class="sr" tabindex="-1"></h2>
+<h2 id="listlabel" class="sr">Results</h2>
 <div id="list"></div>
 </main>
+</div>
+</div>
+<dialog id="palette" class="glass-elevated" aria-label="Jump to a section or item">
+<div class="pal-in"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Jump to a section or item" placeholder="Jump to a section or item..." autocomplete="off" spellcheck="false"></div>
+<ul id="pal-list" role="listbox" aria-label="Results"></ul>
+<div class="pal-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> move</span><span><span class="kbd">Enter</span> open</span><span><span class="kbd">Esc</span> close</span></div>
+</dialog>
 <script>
 const themeBtn = document.getElementById('theme');
-const paintTheme = () => { const light = document.documentElement.dataset.theme === 'light'; themeBtn.textContent = light ? '\u263E Dark' : '\u2600 Light'; themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); };
+const paintTheme = () => { const light = document.documentElement.dataset.theme === 'light'; themeBtn.innerHTML = ico(light ? 'moon' : 'sun'); themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); themeBtn.title = light ? 'Switch to dark theme' : 'Switch to light theme'; };
 themeBtn.onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} paintTheme(); };
-paintTheme();
 const DATA = {"entries": [{"name": "Google Nano Banana 3 image model (Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Egonex-AI/Understand-Anything", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.", "why": "", "link": "https://github.com/Egonex-AI/Understand-Anything", "days": ["2026-12-10"]}, {"name": "tt-a1i/archify", "tag": "Try", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.", "why": "", "link": "https://github.com/tt-a1i/archify", "days": ["2026-12-10"]}, {"name": "Grok Build multiplayer agents (Dec 2)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "Google Nano Banana 3 in Gemini (Dec 8)", "tag": "Try", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "hindsightai/hindsight", "tag": "Top pick", "category": "Top pick", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.", "link": "https://github.com/hindsightai/hindsight", "days": ["2026-12-10"]}, {"name": "AI Summit London, Jun 9-10 2027, Tobacco Dock", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "Deadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.", "link": "https://london.theaisummit.com/", "days": ["2026-12-10"]}, {"name": "Amazon Ergo open-weight 1.1T model", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "Amazon released Ergo, an open-weight reasoning model for software engineering and enterprise agent workflows, on Bedrock.", "why": "another self-hostable option when data control or cost matters for our deployments.", "link": "https://ai-news.ikangai.com/briefs/2026-12-10/", "days": ["2026-12-10"]}, {"name": "Civo Navigate London, Sep 27 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "Deadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.", "link": "https://www.civo.com/navigate/london/2027", "days": ["2026-12-10"]}, {"name": "mvanhorn/last30days-skill", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.", "why": "instant fan-sentiment scans around match weeks.", "link": "https://github.com/mvanhorn/last30days-skill", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "magnitudedev/magnitude", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "local inference engine spreading models across GPU/RAM/SSD.", "why": "cheap on-device models for internal automation pilots.", "link": "https://github.com/magnitudedev/magnitude", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "mksglu/context-mode", "tag": "Try", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.", "why": "", "link": "https://github.com/mksglu/context-mode", "days": ["2026-12-10"]}, {"name": "cursor/plugins", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.", "why": "", "link": "https://github.com/cursor/plugins", "days": ["2026-12-10"]}, {"name": "NYT sues Musk's SpaceXSI over Grok", "tag": "Discuss", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.", "why": "copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.", "link": "https://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/", "days": ["2026-12-10"]}, {"name": "Advances in AI Conference, Apr 6-7 2027, Manchester", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-10", "what": "", "why": "local, cheap (£150 early bird) applied-AI scouting.", "link": "https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "Microsoft seeks US release-halt powers", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "8 Dec policy paper reportedly asks Congress for AI safety law incl. power to halt dangerous frontier releases.", "why": "a major vendor pushing governance - early signal of compliance duties that will reach enterprise AI teams.", "link": "https://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor", "days": ["2026-12-10"]}, {"name": "Asymptote-Labs/agent-beacon", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.", "why": "", "link": "https://github.com/Asymptote-Labs/agent-beacon", "days": ["2026-12-10"]}, {"name": "EveryInc/compound-engineering-plugin", "tag": "Watch", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.", "why": "", "link": "https://github.com/EveryInc/compound-engineering-plugin", "days": ["2026-12-10"]}, {"name": "Gemini agent for work, worldwide rollout (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "", "why": "", "link": "", "days": ["2026-12-10"]}, {"name": "microsoft/FreeHand", "tag": "Top pick", "category": "Top pick", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.", "link": "https://github.com/microsoft/FreeHand", "days": ["2026-12-09"]}, {"name": "stablyai/orca", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-09", "what": "run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.", "why": "", "link": "https://github.com/stablyai/orca", "days": ["2026-12-08", "2026-12-09"]}, {"name": "jackwener/OpenCLI", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-09", "what": "", "why": "turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.", "link": "https://github.com/jackwener/OpenCLI", "days": ["2026-12-08", "2026-12-09"]}, {"name": "Meta Muse agent live across all 27 EU countries (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "Canva Cora agent (Dec 8)", "tag": "Ignore", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "glassray/good-mcp-server", "tag": "Watch", "category": "Skills", "first": "2026-12-09", "last": "2026-12-09", "what": "skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.", "why": "", "link": "https://github.com/glassray/good-mcp-server", "days": ["2026-12-09"]}, {"name": "openai/mcpfs", "tag": "Watch", "category": "GitHub", "first": "2026-12-09", "last": "2026-12-09", "what": "official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.", "why": "", "link": "https://github.com/openai/mcpfs", "days": ["2026-12-09"]}, {"name": "Transport AI 2027, Jan 28, Birmingham", "tag": "Ignore", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "https://agentconfs.com/topics/ai-general", "days": ["2026-12-09"]}, {"name": "Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "AI Safety & Trust Summit, Feb 24-25 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "Deadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.", "link": "https://agentconfs.com/cfp", "days": ["2026-12-09"]}, {"name": "Copilot Fusion GA (GitHub, Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "", "why": "", "link": "", "days": ["2026-12-09"]}, {"name": "European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "agentic chatbot patterns map straight onto fan-facing bots.", "link": "https://agentconfs.com/ai-conferences/united-kingdom", "days": ["2026-12-08"]}, {"name": "magicX \"Intent Model\" real-time assistants (Dec 4)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "HKUDS/Game-Anything", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.", "link": "https://github.com/HKUDS/Game-Anything", "days": ["2026-12-08"]}, {"name": "Meta Muse agent live across the EU (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "MTVA-Bench open multi-turn voice agent benchmark (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}, {"name": "AI in Production, Jun 10-11 2027, Newcastle", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "Deadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.", "link": "https://ai-in-production.jumpingrivers.com/", "days": ["2026-12-08"]}, {"name": "VoltAgent/awesome-design-md", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.", "why": "", "link": "https://github.com/VoltAgent/awesome-design-md", "days": ["2026-12-08"]}, {"name": "NVlabs/nanolize", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "shrinks any repo to ~half the code while preserving chosen behaviours.", "why": "candidate for trimming legacy code before AI tooling onboards it.", "link": "https://github.com/NVlabs/nanolize", "days": ["2026-12-08"]}, {"name": "AI Engineer Europe, Feb 17-19 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "Deadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.", "link": "https://ai.engineer/europe/2027", "days": ["2026-12-08"]}, {"name": "ScaleDown single-task small models, free all December", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "", "why": "", "link": "", "days": ["2026-12-08"]}], "briefings": [{"date": "2026-12-10", "kind": "Radar", "text": "AI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n2. cursor/plugins - Watch\nWhat: official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.\nhttps://github.com/cursor/plugins\n3. Asymptote-Labs/agent-beacon - Watch\nWhat: cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.\nhttps://github.com/Asymptote-Labs/agent-beacon\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. EveryInc/compound-engineering-plugin - Watch\nWhat: 35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.\nhttps://github.com/EveryInc/compound-engineering-plugin\n\nX tools (web-aggregated; no free X trending feed)\n1. Grok Build multiplayer agents (Dec 2) - Watch; default-multiplayer agent building worth tracking (unverified).\n2. Google Nano Banana 3 image model (Dec 8) - Watch; next-gen image gen for editorial/social assets (unverified).\n\nUK events\n1. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.\nhttps://www.civo.com/navigate/london/2027\n2. AI Summit London, Jun 9-10 2027, Tobacco Dock - Discuss\nDeadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.\nhttps://london.theaisummit.com/\n\nLiveScore experiment\nRun archify on LiveScore's live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding/docs you can show editorial and engineering.\n\n---\n\nAI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on everyday machines. Why for you: cheap local model serving for internal prototypes.\nhttps://github.com/magnitudedev/magnitude\n2. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of coding agents' context via SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n3. Egonex-AI/Understand-Anything - Watch\nWhat: turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.\nhttps://github.com/Egonex-AI/Understand-Anything\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning codebases/plans into interactive diagrams. Why for you: quick architecture docs for stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. mvanhorn/last30days-skill - Watch\nWhat: agent skill searching Reddit, X, YouTube, TikTok etc. on any topic. Why for you: cheap fan-sentiment research for sports content.\nhttps://github.com/mvanhorn/last30days-skill\n\nX tools (web-aggregated; no free X feed)\n1. Google Nano Banana 3 in Gemini (Dec 8) - Try (15 minutes); free image gen with layers and transparent backgrounds; useful for editorial/social assets.\n2. Gemini agent for work, worldwide rollout (Dec 7) - Watch; agents inside Gmail/Docs, watch for adoption patterns (unverified).\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP closes today 10 Dec, early bird to Jan 15 (£150). Why for you: local academic AI event, easy poster/talk slot.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes.\nhttps://www.civo.com/navigate/london/2027\n\nLiveScore experiment\nPoint archify or Understand-Anything at the live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding and docs."}, {"date": "2026-12-10", "kind": "News", "text": "AI news - 2026-12-10\n\n1. NYT sues Musk's SpaceXSI over Grok - Discuss\nWhat: NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.\nWhy for you: copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.\nhttps://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/\n\n2. Microsoft seeks US release-halt powers - Watch (unverified)\nWhat: 8 Dec policy paper reportedly asks Congress for AI safety law incl. power to halt dangerous frontier releases.\nWhy for you: a major vendor pushing governance - early signal of compliance duties that will reach enterprise AI teams.\nhttps://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor\n\n3. Amazon Ergo open-weight 1.1T model - Watch\nWhat: Amazon released Ergo, an open-weight reasoning model for software engineering and enterprise agent workflows, on Bedrock.\nWhy for you: another self-hostable option when data control or cost matters for our deployments.\nhttps://ai-news.ikangai.com/briefs/2026-12-10/"}, {"date": "2026-12-09", "kind": "Radar", "text": "AI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. openai/mcpfs - Watch\nWhat: official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.\nhttps://github.com/openai/mcpfs\n2. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill that searches Reddit, X, YouTube, TikTok, HN and 15+ sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n3. jackwener/OpenCLI - Watch\nWhat: turns any website into a CLI for agents via your logged-in Chrome, 170+ site adapters. Why for you: automation over sites with no public API.\nhttps://github.com/jackwener/OpenCLI\n\nX tools (web-aggregated; no free X trending feed)\n1. Meta Muse agent live across all 27 EU countries (Dec 7) - Watch; consumer-agent habits that fan apps will need to match.\n2. Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7) - Watch; cheap local transcription for voice scores/updates. (unverified)\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP for posters/spotlight talks closes TOMORROW, 10 Dec, 11pm. Why for you: University of Manchester AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Transport AI 2027, Jan 28, Birmingham - Ignore (unless ops-data angle arises); near you but sector-specific.\nhttps://agentconfs.com/topics/ai-general\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube to hand editorial as a matchday-content pilot.\n\n---\n\nAI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (200-word prompt, one bash tool, model manages its own context, ~9k stars in 3 weeks); lean harnesses beating heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on ordinary machines. Why for you: run mid-size models on existing hardware for cheap internal pilots.\nhttps://github.com/magnitudedev/magnitude\n2. stablyai/orca - Watch\nWhat: run a fleet of agent bots (Claude Code, Codex) under your own subscription, desktop/mobile. Why for you: pattern for parallel agent workers on live ops tasks.\nhttps://github.com/stablyai/orca\n\nSkills\n1. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill searching Reddit, X, YouTube, TikTok, HN, Polymarket +15 sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n2. glassray/good-mcp-server - Watch\nWhat: skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.\nhttps://github.com/glassray/good-mcp-server\n\nX tools (web-aggregated; no free X trending feed)\n1. Copilot Fusion GA (GitHub, Dec 8) - Watch; new Copilot plumbing worth tracking for MS-shop automation.\n2. Canva Cora agent (Dec 8) - Ignore; consumer design agent, sets expectation bar for agentic UX.\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: poster/spotlight CFP closes TOMORROW, 10 Dec, 11pm GMT. Why for you: UoM AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. AI Safety & Trust Summit, Feb 24-25 2027, London - Discuss\nDeadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.\nhttps://agentconfs.com/cfp\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube as a matchday-content pilot for editorial."}, {"date": "2026-12-08", "kind": "Radar", "text": "AI DAILY - Tue 8 Dec 2026\nTOP PICK: stablyai/orca (+15k stars/wk) - parallel coding-agent fleet across git worktrees; a cheap way to scale AI-assisted dev for LiveScore's eng teams.\nGITHUB:\n- microsoft/Freehand - minimal agent harness (one bash tool, model-managed context); evidence simpler agent design beats complex workflows.\n- openai/mcpfs - mounts MCP servers as a filesystem; neat pattern for plugging agents into live sports data feeds.\n- HKUDS/Game-Anything (+1.3k/day) - open interactive-simulation engine; potential fan-engagement playbook.\nX TRENDS:\n- GitHub Copilot Fusion GA - agentic coding going mainstream; benchmark for internal dev-tool adoption.\n- opencode + Gemini 4 Neon - teams publicly switching from Claude Code; model-agnostic harnesses de-risk vendor lock-in.\n- Grok Bot automation - bot-building on X accelerating; relevant to social fan interaction. (web-aggregated, not X-native: xurl unavailable)\nUK EVENTS:\n- East London AI Summit, Dec 12, London - local, low-cost scouting of applied AI.\n- Peak of Data and AI, Mar 9-11, QEII Centre London - data-integration focus matches sports-data ops.\n- AI Summit London, Jun 9-10, Tobacco Dock - flagship enterprise AI; vendor/partner landscape.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: jackwener/OpenCLI - turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.\n\nGitHub\n1. NVlabs/nanolize - Watch\n  What: shrinks any repo to ~half the code while preserving chosen behaviours.\n  Why for you: candidate for trimming legacy code before AI tooling onboards it.\n  https://github.com/NVlabs/nanolize\n2. mvanhorn/last30days-skill - Try (15 minutes)\n  What: agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.\n  Why for you: instant fan-sentiment scans around match weeks.\n  https://github.com/mvanhorn/last30days-skill\n3. magnitudedev/magnitude - Watch\n  What: local inference engine spreading models across GPU/RAM/SSD.\n  Why for you: cheap on-device models for internal automation pilots.\n  https://github.com/magnitudedev/magnitude\nX tools\n1. Meta Muse agent live across the EU (Dec 7) - Watch; consumer agents at scale in our regulatory zone.\n2. magicX \"Intent Model\" real-time assistants (Dec 4) - Watch; real-time assistant pattern fits live-scores UX. (web-aggregated, not X-native)\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\n  Deadline: poster/spotlight CFP closes 10 Dec 2026 - two days away.\n  Why for you: local, cheap (£150 early bird) applied-AI scouting.\n  https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh - Discuss\n  Deadline: none published yet.\n  Why for you: agentic chatbot patterns map straight onto fan-facing bots.\n  https://agentconfs.com/ai-conferences/united-kingdom\nLiveScore experiment\nInstall last30days-skill (or point your agent at Reddit/X via OpenCLI), run \"LiveScore vs FlashScore vs Sofascore fan sentiment, last 30 days\". ~15 min. Success: a one-page digest of top praise/complaints per brand to share with product.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: HKUDS/Game-Anything - agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.\nhttps://github.com/HKUDS/Game-Anything\n\nGitHub\n1. VoltAgent/awesome-design-md - Try (15 minutes)\nWhat: brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.\nhttps://github.com/VoltAgent/awesome-design-md\n2. stablyai/orca - Watch\nWhat: run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.\nhttps://github.com/stablyai/orca\n\nX tools (web-aggregated; no free X trending feed)\n1. ScaleDown single-task small models, free all December - Watch; cheaper constrained outputs for high-volume automation.\n2. MTVA-Bench open multi-turn voice agent benchmark (Dec 7) - Watch; baseline for live-scores voice UX. (unverified)\n\nUK events\n1. AI Engineer Europe, Feb 17-19 2027, London - Discuss\nDeadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.\nhttps://ai.engineer/europe/2027\n2. AI in Production, Jun 10-11 2027, Newcastle - Discuss\nDeadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.\nhttps://ai-in-production.jumpingrivers.com/\n\nLiveScore experiment\nInstall Game-Anything, prompt: \"build a matchday prediction game from this week's fixtures and odds\". ~15 min. Success: a playable browser quiz to hand product as a fan-engagement prototype."}]};
 const CATS = ['Overview','All','Top pick','GitHub','Skills','X tools','Conferences','News','Briefings'];
 const CATKEY = {'Top pick':'Top pick','GitHub':'GitHub','Skills':'Skills','X tools':'X tools','Conferences':'UK events','News':'News'};
@@ -138,6 +287,38 @@ const TAGS = ['Top pick','Try','Discuss','Watch','Ignore'];
 const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 const DAY = 864e5;
 const state = {view:'Overview', q:'', tags:new Set()};
+
+// ---- icons (lucide-style strokes, inline so the page stays one static file)
+const ICONS = {
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  branch:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/>',
+  zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  radio:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  news:'<path d="M4 4h13a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M18 8h3v11a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  sparkle:'<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
+};
+const ico = (n, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+paintTheme();
+
+// ---- navigation model: view key -> label, icon, hint
+const NAV = [
+  {id:'workspace', label:'Workspace', items:[['Overview','Overview','grid','What needs attention today across the radar.'],['All','All items','list','Every tracked item, grouped by type.'],['Briefings','Briefings','file','Full text of each daily briefing, newest first.']]},
+  {id:'signals', label:'Signals', items:[['Top pick','Top picks','star','The strongest signal from each daily radar.'],['GitHub','GitHub','branch','Repositories and tools worth knowing about.'],['Skills','Skills','zap','Agent skills and plugins.'],['X tools','X tools','radio','Launches and tools spotted on X and the web.'],['News','News','news','AI news that affects our work.']]},
+  {id:'planning', label:'Planning', items:[['Conferences','Conferences','calendar','UK events, sorted by nearest deadline.']]}
+];
+const VIEWMETA = Object.fromEntries(NAV.flatMap(s => s.items).map(([v, label, icon, hint]) => [v, {label, icon, hint}]));
+const CATMETA = {'Top pick':{cls:'c-Top', icon:'star'}, 'GitHub':{cls:'c-GitHub', icon:'branch'}, 'Skills':{cls:'c-Skills', icon:'zap'}, 'X tools':{cls:'c-Xtools', icon:'radio'}, 'UK events':{cls:'c-Events', icon:'calendar'}, 'News':{cls:'c-News', icon:'news'}};
+const catCls = c => (CATMETA[c] || {cls:''}).cls;
+const viewForCategory = c => Object.keys(CATKEY).find(k => CATKEY[k] === c) || 'All';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const URL_RE = /https?:\/\/[^\s<]*[^\s<.,;:)!?]/g;
@@ -207,7 +388,8 @@ function normalise(e) {
   const dm = /^Deadline:\s*([\s\S]*?)(?:\s*Why for you:\s*([\s\S]*))?$/i.exec(why);
   if (dm) { dtext = dm[1].replace(/[.\s]+$/, ''); why = (dm[2] || '').trim(); }
   if (!dtext && e.category === 'UK events') dtext = deadlineFromBriefings(e.name);
-  return Object.assign({}, e, {what, why, deadline: deadlineFrom(dtext), isNew: e.first === LATEST});
+  const unverified = /\bunverified\b/i.test([e.name, what, why].join(' '));
+  return Object.assign({}, e, {what, why, unverified, deadline: deadlineFrom(dtext), isNew: e.first === LATEST});
 }
 const ENTRIES = DATA.entries.map(normalise);
 
@@ -232,6 +414,7 @@ const href = view => '#view=' + encodeURIComponent(view);
 
 // ---- cards
 const host = link => { try { const u = new URL(link); const p = u.pathname.replace(/\/$/, ''); const s = u.hostname.replace(/^www\./, '') + p; return s.length > 60 ? s.slice(0, 57) + '…' : s; } catch (_) { return link; } };
+const catTag = c => { const m = CATMETA[c]; return m ? `<span class="cat-tag ${m.cls}">${ico(m.icon)}${esc(c === 'UK events' ? 'Conferences' : c)}</span>` : ''; };
 function card(e, ctx) {
   ctx = ctx || {};
   const sparse = !e.what && !e.why && !e.link && !e.deadline;
@@ -239,17 +422,18 @@ function card(e, ctx) {
   const dl = e.deadline;
   const times = e.days.length;
   const meta = times > 1 ? `Seen ${times} times, ${fmtShort(dayNum(e.first))} to ${fmtShort(dayNum(e.last))}` : `Added ${fmtShort(dayNum(e.first))}`;
-  return `<article class="item t-${tagClass(e.tag).slice(4)}${sparse ? ' sparse' : ''}${dl && dl.cls === 'past' ? ' past' : ''}">
+  return `<article class="item glass-flat ${catCls(e.category)}${sparse ? ' sparse' : ''}${dl && dl.cls === 'past' ? ' past' : ''}">
     <div class="top"><h3 class="nm">${esc(e.name)}</h3>
       <span class="badge ${tagClass(e.tag)}"${e.tag !== tagLabel(e.tag) ? ` title="${esc(e.tag)}"` : ''}>${esc(tagLabel(e.tag))}</span>
       ${e.isNew ? '<span class="badge new">New</span>' : ''}
-      ${showCat ? `<span class="badge cat">${esc(e.category)}</span>` : ''}
+      ${e.unverified ? '<span class="badge unv" title="The radar flagged this item as unverified">Unverified</span>' : ''}
+      ${showCat ? catTag(e.category) : ''}
       ${dl && dl.label ? `<span class="dl ${dl.cls}">${esc(dl.label)}</span>` : ''}</div>
     ${e.what ? `<p><span class="lbl">What:</span> ${esc(e.what)}</p>` : ''}
     ${e.why ? `<p><span class="lbl">Why it matters:</span> ${esc(e.why)}</p>` : ''}
     ${dl && dl.text ? `<p><span class="lbl">Deadline:</span> ${esc(dl.text)}</p>` : ''}
     ${e.link ? `<div class="act"><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(host(e.link))}<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
-    <div class="meta">${meta}</div></article>`;
+    <div class="meta tabular">${meta}</div></article>`;
 }
 function deadlineOrder(a, b) {
   const rank = e => !e.deadline || e.deadline.t == null ? 1 : e.deadline.days >= 0 ? 0 : 2;
@@ -263,7 +447,7 @@ function deadlineOrder(a, b) {
 function agendaRow(e) {
   const d = e.deadline, iso = new Date(d.t).toISOString().slice(0, 10);
   const name = e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(e.name)}<span class="sr"> (opens in a new tab)</span></a>` : esc(e.name);
-  return `<article class="item row t-${tagClass(e.tag).slice(4)}"><time class="when" datetime="${iso}"><b>${new Date(d.t).getUTCDate()}</b><span>${fmtDay(d.t, {month:'short'})}</span></time>
+  return `<article class="item glass-flat ${catCls(e.category)} row"><time class="when" datetime="${iso}"><b>${new Date(d.t).getUTCDate()}</b><span>${fmtDay(d.t, {month:'short'})}</span></time>
     <div><h3 class="nm">${name}</h3><div class="sub">${esc(d.text)}</div></div><span class="dl ${d.cls}">${esc(d.label)}</span></article>`;
 }
 
@@ -292,8 +476,8 @@ function briefHeadline(b) {
 function brief(b, i) {
   const eds = b.text.split(/\n\s*---\s*\n/);
   const body = eds.map((t, k) => `<section class="ed">${eds.length > 1 ? `<h3 class="edh">Edition ${k + 1} of ${eds.length}</h3>` : ''}${t.split('\n').map(l => briefLine(l, eds.length > 1 ? 4 : 3)).join('')}</section>`).join('');
-  return `<details class="brief"${i === 0 ? ' open' : ''}><summary>
-    <span class="bd">${esc(fmtDay(dayNum(b.date), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}</span>
+  return `<details class="brief glass"${i === 0 ? ' open' : ''}><summary>
+    <span class="bd tabular">${esc(fmtDay(dayNum(b.date), {weekday:'short', day:'numeric', month:'short', year:'numeric'}))}</span>
     <span class="badge${b.kind === 'News' ? ' tag-Discuss' : ''}">${esc(b.kind)}</span>
     <span class="hl">${esc(briefHeadline(b))}</span></summary><div class="body">${body}</div></details>`;
 }
@@ -309,40 +493,46 @@ function chrome() {
   const nCat = {All: ENTRIES.length};
   Object.entries(CATKEY).forEach(([k, v]) => nCat[k] = ENTRIES.filter(e => e.category === v).length);
   const tabs = document.getElementById('tabs');
-  tabs.innerHTML = CATS.map(t => {
-    const n = t === 'Overview' ? '' : t === 'Briefings' ? DATA.briefings.length : nCat[t];
-    return `<button type="button" class="tab" data-view="${esc(t)}"${state.view === t ? ' aria-current="page"' : ''}>${esc(t)}${n === '' ? '' : ' (' + n + ')'}</button>`;
-  }).join('');
-  const cur = tabs.querySelector('[aria-current]');
-  if (cur && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = cur.offsetLeft - (tabs.clientWidth - cur.offsetWidth) / 2;
-  document.getElementById('chips').innerHTML = TAGS.map(t => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('');
+  tabs.innerHTML = NAV.map(sec => `<div role="group" aria-labelledby="nav-${sec.id}"><div class="micro-label nav-group-label" id="nav-${sec.id}"><span class="rail-hide">${esc(sec.label)}</span></div><div class="nav-list">${sec.items.map(([v, label, icon]) => {
+    const n = v === 'Overview' ? '' : v === 'Briefings' ? DATA.briefings.length : nCat[v];
+    return `<button type="button" class="nav-item" data-view="${esc(v)}" title="${esc(label)}"${state.view === v ? ' aria-current="page"' : ''}>${ico(icon)}<span class="nav-label rail-hide">${esc(label)}</span>${n === '' ? '' : `<span class="nav-count tabular rail-hide">${n}</span>`}</button>`;
+  }).join('')}</div></div>`).join('');
+  document.getElementById('chips').innerHTML = TAGS.map(t => `<button type="button" class="btn btn-sm chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('');
   document.getElementById('chips').hidden = state.view === 'Briefings';
   const s = document.getElementById('search');
   if (s.value !== state.q) s.value = state.q;
-  document.title = (state.view === 'Overview' ? '' : state.view + ' – ') + 'Reece AI Radar Vault';
-  document.getElementById('viewtitle').textContent = state.view;
+  const meta = VIEWMETA[state.view];
+  document.title = (state.view === 'Overview' ? '' : meta.label + ' – ') + 'Reece AI Radar Vault';
+  document.getElementById('viewtitle').textContent = meta.label;
+  document.getElementById('crumb').textContent = meta.label;
+  document.getElementById('subtitle').textContent = meta.hint;
   const upd = document.getElementById('updated');
   if (LATEST) upd.textContent = 'updated ' + fmtDay(dayNum(LATEST), {day:'numeric', month:'short', year:'numeric'});
+  const collapsed = document.documentElement.dataset.sidebar === 'collapsed';
+  const cb = document.getElementById('collapse');
+  cb.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+  document.getElementById('collapse-text').textContent = collapsed ? 'Expand' : 'Collapse';
 }
 function overview(list) {
   const seen = new Set();
   const take = (arr, limit) => { const out = arr.filter(e => !seen.has(e.name)).slice(0, limit || arr.length); out.forEach(e => seen.add(e.name)); return out; };
   const upcoming = ENTRIES.filter(e => e.deadline && e.deadline.days != null && e.deadline.days >= 0).sort(deadlineOrder);
-  const panel = (label, arr, more, total) => arr.length ? `<section class="panel"><div class="sec"><h2 style="margin:0;font:inherit">${label}</h2><small>${total != null ? total : arr.length}</small></div>${arr.map(e => card(e, {cat:true})).join('')}${more ? `<a class="more" href="${href(more[0])}">${more[1]} →</a>` : ''}</section>` : '';
-  const glance = (v, l, view) => `<a href="${href(view)}"><b>${v}</b> ${l}</a>`;
-  let h = `<nav class="glance" style="grid-column:1/-1" aria-label="Quick links">${glance(ENTRIES.length, 'items', 'All')}${glance(ENTRIES.filter(e => e.category === 'Top pick').length, 'top picks', 'Top pick')}${glance(upcoming.length, 'open deadlines', 'Conferences')}${glance(DATA.briefings.length, 'briefings', 'Briefings')}</nav>`;
+  const panel = (label, arr, opt) => {
+    opt = opt || {};
+    if (!arr.length) return '';
+    return `<section class="panel glass cat-glow" style="--cat:${opt.color || 'var(--accent-primary)'}"><div class="sec"><h2><span class="ptile">${ico(opt.icon || 'star')}</span>${label}</h2><small>${opt.total != null ? opt.total : arr.length}</small></div>${arr.map(e => card(e, {cat:true})).join('')}${opt.more ? `<a class="more" href="${href(opt.more[0])}">${opt.more[1]} →</a>` : ''}</section>`;
+  };
+  const kpi = (v, l, view) => `<a class="kpi glass-flat glass-hover" href="${href(view)}"><span class="micro-label">${l}</span><b>${v}</b></a>`;
+  let h = `<nav class="kpis" aria-label="Quick links">${kpi(ENTRIES.length, 'Items tracked', 'All')}${kpi(ENTRIES.filter(e => e.category === 'Top pick').length, 'Top picks', 'Top pick')}${kpi(upcoming.length, 'Open deadlines', 'Conferences')}${kpi(DATA.briefings.length, 'Briefings', 'Briefings')}</nav>`;
   const dl = take(upcoming, 6);
-  if (dl.length) h += `<section class="panel agenda"><div class="sec"><h2 style="margin:0;font:inherit">Deadlines coming up</h2><small>${upcoming.length}</small></div>${dl.map(agendaRow).join('')}<a class="more" href="${href('Conferences')}">All conferences →</a></section>`;
-  const tops = take(ENTRIES.filter(e => e.category === 'Top pick'));
-  h += panel('Top picks', tops, ['Top pick', 'All top picks']);
-  const tries = take(ENTRIES.filter(e => e.tag.startsWith('Try')));
-  h += panel('Worth trying', tries);
-  const news = take(ENTRIES.filter(e => e.category === 'News'), 3);
-  h += panel('Latest news', news, ['News', 'All news'], ENTRIES.filter(e => e.category === 'News').length);
-  const rep = take(ENTRIES.filter(e => e.days.length > 1).sort((a, b) => b.days.length - a.days.length));
-  h += panel('Keeps coming up', rep);
+  if (dl.length) h += `<section class="panel agenda glass cat-glow" style="--cat:var(--cat-sports)"><div class="sec"><h2><span class="ptile">${ico('calendar')}</span>Deadlines coming up</h2><small>${upcoming.length}</small></div>${dl.map(agendaRow).join('')}<a class="more" href="${href('Conferences')}">All conferences →</a></section>`;
+  h += panel('Top picks', take(ENTRIES.filter(e => e.category === 'Top pick')), {icon:'star', color:'var(--accent-primary)', more:['Top pick', 'All top picks']});
+  h += panel('Worth trying', take(ENTRIES.filter(e => e.tag.startsWith('Try'))), {icon:'zap', color:'var(--status-verified)'});
+  const newsAll = ENTRIES.filter(e => e.category === 'News');
+  h += panel('Latest news', take(newsAll, 3), {icon:'news', color:'var(--cat-competitor)', total:newsAll.length, more:['News', 'All news']});
+  h += panel('Keeps coming up', take(ENTRIES.filter(e => e.days.length > 1).sort((a, b) => b.days.length - a.days.length)), {icon:'repeat', color:'var(--cat-trend)'});
   const fresh = ENTRIES.filter(e => e.isNew && !seen.has(e.name));
-  h += panel('New today', take(fresh, 6), ['All', 'See everything'], fresh.length);
+  h += panel('New today', take(fresh, 6), {icon:'sparkle', color:'var(--accent-primary)', total:fresh.length, more:['All', 'See everything']});
   list.innerHTML = h;
 }
 function render() {
@@ -355,6 +545,7 @@ function render() {
   list.className = state.view === 'Overview' ? 'grid' : '';
   count.textContent = '';
   row.hidden = state.view === 'Overview' && !filtered;
+  document.getElementById('listlabel').hidden = state.view === 'Overview';
   if (state.view === 'Overview') return overview(list);
   const q = state.q.toLowerCase();
   if (state.view === 'Briefings') {
@@ -374,13 +565,41 @@ function render() {
       let sub = es.filter(e => e.category === key);
       if (!sub.length) return '';
       if (key === 'UK events') sub = ordered(sub);
-      return `<h2 class="sec">${label}<small>${sub.length}</small></h2>` + sub.map(e => card(e, {cat:true})).join('');
+      return `<h2 class="sec ${catCls(key)}"><span style="display:flex;align-items:center"><span class="ptile">${ico(CATMETA[key].icon)}</span>${label}</span><small>${sub.length}</small></h2>` + sub.map(e => card(e, {cat:false})).join('');
     }).join('');
   } else {
     if (state.view === 'Conferences') es = ordered(es);
     list.innerHTML = es.map(e => card(e)).join('');
   }
 }
+
+// ---- navigation drawer (phones) + sidebar collapse
+const root = document.documentElement;
+const mq = matchMedia('(max-width: 639px)');
+function setNav(open) {
+  root.dataset.nav = open ? 'open' : '';
+  document.getElementById('scrim').hidden = !open;
+  document.getElementById('colmain').inert = open;
+  document.getElementById('menu').setAttribute('aria-expanded', String(open));
+  if (open) document.getElementById('navclose').focus();
+}
+function closeNav(focusTarget) {
+  if (root.dataset.nav !== 'open') return;
+  setNav(false);
+  (focusTarget || document.getElementById('menu')).focus({preventScroll:true});
+}
+document.getElementById('menu').addEventListener('click', () => setNav(true));
+document.getElementById('navclose').addEventListener('click', () => closeNav());
+document.getElementById('scrim').addEventListener('click', () => closeNav());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.nav === 'open' && !document.getElementById('palette').open) closeNav(); });
+mq.addEventListener('change', () => { if (!mq.matches) setNav(false); });
+document.getElementById('collapse').addEventListener('click', () => {
+  const next = root.dataset.sidebar === 'collapsed' ? '' : 'collapsed';
+  if (next) root.dataset.sidebar = next; else delete root.dataset.sidebar;
+  try { localStorage.setItem('sidebar', next || 'expanded'); } catch (e) {}
+  chrome();
+});
+document.getElementById('skip').addEventListener('click', () => document.getElementById('main').focus());
 
 // ---- events
 function keepFocus() {
@@ -390,7 +609,9 @@ function keepFocus() {
 function go(view, scroll) { state.view = view; writeHash(false); render(); if (scroll) window.scrollTo(0, 0); }
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-view]'); if (!b) return;
+  const wasOpen = root.dataset.nav === 'open';
   go(b.dataset.view, true);
+  if (wasOpen) { setNav(false); document.getElementById('viewtitle').focus({preventScroll:true}); return; }
   const cur = document.querySelector('#tabs [aria-current]'); if (cur) cur.focus({preventScroll:true});
 });
 document.getElementById('chips').addEventListener('click', e => {
@@ -409,5 +630,53 @@ document.getElementById('clear').addEventListener('click', () => {
   state.q = ''; state.tags.clear(); writeHash(false); render(); document.getElementById('search').focus();
 });
 window.addEventListener('hashchange', () => { readHash(); render(); keepFocus(); });
+
+// ---- command palette (Ctrl/Cmd+K): jump to a section or an item
+const pal = {dlg:document.getElementById('palette'), input:document.getElementById('pal-input'), list:document.getElementById('pal-list'), opts:[], idx:0, opener:null};
+if (/Mac|iPhone|iPad/.test(navigator.platform || '')) document.getElementById('kbd').textContent = '⌘K';
+function palOptions(q) {
+  q = q.trim().toLowerCase();
+  const views = NAV.flatMap(s => s.items).filter(([v, label]) => !q || label.toLowerCase().includes(q)).map(([v, label, icon]) => ({kind:'view', view:v, label, icon, hint:'Section'}));
+  const items = ENTRIES.filter(e => q && [e.name, e.what, e.why, e.category].join(' ').toLowerCase().includes(q)).slice(0, 12).map(e => ({kind:'item', entry:e, label:e.name, icon:(CATMETA[e.category] || {icon:'list'}).icon, hint:e.category === 'UK events' ? 'Conferences' : e.category}));
+  return {views, items};
+}
+function palRender() {
+  const {views, items} = palOptions(pal.input.value);
+  pal.opts = [...views, ...items];
+  pal.idx = Math.min(pal.idx, Math.max(0, pal.opts.length - 1));
+  let n = 0;
+  const grp = (label, arr) => arr.length ? `<li role="presentation" class="pal-grp micro-label">${label}</li>` + arr.map(o => { const i = n++; return `<li role="option" class="pal-opt" id="pal-opt-${i}" data-i="${i}" aria-selected="${i === pal.idx}">${ico(o.icon)}<span>${esc(o.label)}</span><small>${esc(o.hint)}</small></li>`; }).join('') : '';
+  pal.list.innerHTML = grp('Go to', views) + grp('Items', items) || '<li role="presentation" class="pal-empty">Nothing matches that.</li>';
+  pal.input.setAttribute('aria-activedescendant', pal.opts.length ? 'pal-opt-' + pal.idx : '');
+  const cur = document.getElementById('pal-opt-' + pal.idx); if (cur) cur.scrollIntoView({block:'nearest'});
+}
+function palOpen() {
+  if (pal.dlg.open) return;
+  pal.opener = document.activeElement; pal.input.value = ''; pal.idx = 0;
+  pal.dlg.showModal(); palRender(); pal.input.focus();
+}
+function palClose(restore) {
+  if (pal.dlg.open) pal.dlg.close();
+  if (restore !== false && pal.opener && document.body.contains(pal.opener)) pal.opener.focus({preventScroll:true});
+}
+function palChoose(o) {
+  if (!o) return;
+  if (o.kind === 'view') { state.view = o.view; state.q = ''; state.tags.clear(); }
+  else { state.view = viewForCategory(o.entry.category); state.q = o.entry.name; state.tags.clear(); }
+  writeHash(false); render(); palClose(false);
+  document.getElementById('viewtitle').focus({preventScroll:true}); window.scrollTo(0, 0);
+}
+document.getElementById('palbtn').addEventListener('click', palOpen);
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.dlg.open ? palClose() : palOpen(); } });
+pal.input.addEventListener('input', () => { pal.idx = 0; palRender(); });
+pal.input.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); pal.idx = (pal.idx + 1) % Math.max(1, pal.opts.length); palRender(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); pal.idx = (pal.idx - 1 + pal.opts.length) % Math.max(1, pal.opts.length); palRender(); }
+  else if (e.key === 'Enter') { e.preventDefault(); palChoose(pal.opts[pal.idx]); }
+});
+pal.list.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) palChoose(pal.opts[+li.dataset.i]); });
+pal.dlg.addEventListener('click', e => { if (e.target === pal.dlg) palClose(); });
+pal.dlg.addEventListener('close', () => { if (pal.opener && document.body.contains(pal.opener) && document.activeElement === document.body) pal.opener.focus({preventScroll:true}); });
+
 readHash(); render();
 </script></body></html>
