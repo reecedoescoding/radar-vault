@@ -263,7 +263,8 @@ const dataLine = (s) => s.split('\n').find((l) => l.startsWith('const DATA = '))
   await h.click('#collapse');
   await h.waitForTimeout(300);
   const w2 = await h.$eval('#sidebar', (s) => s.getBoundingClientRect().width);
-  await h.reload();
+  await h.reload({ waitUntil: 'domcontentloaded' });
+  await h.waitForSelector('#tabs .nav-item');
   const kept = await h.evaluate(() => document.documentElement.dataset.sidebar);
   const navNamed = await h.$$eval('.nav-item', (b) => b.map((x) => (x.textContent || '').trim()).filter(Boolean).length);
   check('HUB', 'sidebar collapses 248px -> 68px and persists', Math.round(w1) === 248 && Math.round(w2) === 68 && kept === 'collapsed', JSON.stringify([w1, w2, kept]));
