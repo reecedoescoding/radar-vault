@@ -1,45 +1,39 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reece AI Radar Vault</title>
+<title>Lode</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ff5602" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ff5602" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<meta name="theme-color" content="#141a26" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ede2" media="(prefers-color-scheme: light)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Radar Vault">
+<meta name="apple-mobile-web-app-title" content="Lode">
 <style>
-/* Obsidian Glass tokens, ported from lsg-intelligence-hub (docs/design-system.md). Dark is the default; light via [data-theme=light]. */
-:root,:root[data-theme=dark]{color-scheme:dark;
---brand:#ff5602;--bg-canvas:#000;--bg-surface-1:#0c0c0c;--bg-inset:rgba(255,255,255,.025);--bg-hover:rgba(255,255,255,.045);--bg-active:rgba(255,255,255,.07);
---bg-glass:rgba(24,24,24,.6);--bg-glass-raised:rgba(32,32,32,.68);--bg-glass-elevated:rgba(20,20,20,.92);--bg-overlay:rgba(0,0,0,.7);
---glass-sheen:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 42%);--edge-top:rgba(255,255,255,.18);--edge-bottom:rgba(255,255,255,.03);
---border-hairline:rgba(255,255,255,.075);--border-strong:rgba(255,255,255,.13);--border-specular:rgba(255,255,255,.1);
---ink-primary:#f5f5f5;--ink-secondary:#bdbdbd;--ink-muted:#939393;
---accent-primary:#ff5602;--accent-strong:#e04a00;--accent-soft:rgba(255,86,2,.14);--accent-ink:#000;
---status-verified:#34d399;--status-verified-soft:rgba(52,211,153,.12);--status-review:#fbbf24;--status-review-soft:rgba(251,191,36,.12);
---status-risk:#fb7185;--status-risk-soft:rgba(251,113,133,.12);--status-info:#38bdf8;--status-info-soft:rgba(56,189,248,.12);
---shadow-panel:0 1px 0 rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.75);--shadow-raised:0 1px 0 rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.85);--shadow-float:0 28px 72px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.45);
---btn-top:rgba(255,255,255,.09);--btn-bottom:rgba(255,255,255,.02);--btn-bevel:rgba(255,255,255,.16);--btn-base:rgba(0,0,0,.55);--btn-gloss:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 52%);
---ambient-1:rgba(255,86,2,.13);--ambient-2:rgba(96,14,235,.08);--ambient-3:rgba(22,164,100,.05);--grid-line:rgba(255,255,255,.025);
---cat-competitor:#4ade80;--cat-brand:#c084fc;--cat-sports:#60a5fa;--cat-product:#818cf8;--cat-trend:#22d3ee;}
-:root[data-theme=light]{color-scheme:light;--darken:24%;
---bg-canvas:#f6f6f6;--bg-surface-1:#fff;--bg-inset:rgba(15,23,42,.03);--bg-hover:rgba(15,23,42,.045);--bg-active:rgba(15,23,42,.07);
---bg-glass:rgba(255,255,255,.68);--bg-glass-raised:rgba(255,255,255,.82);--bg-glass-elevated:rgba(255,255,255,.95);--bg-overlay:rgba(15,23,42,.3);
---glass-sheen:linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 45%);--edge-top:#fff;--edge-bottom:rgba(15,23,42,.06);
---border-hairline:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.16);--border-specular:rgba(255,255,255,.9);
---ink-primary:#1a1a1a;--ink-secondary:#474747;--ink-muted:#595959;
---accent-primary:#bf3f00;--accent-strong:#a63500;--accent-soft:rgba(255,86,2,.1);--accent-ink:#000;
---status-verified:#047857;--status-verified-soft:rgba(4,120,87,.09);--status-review:#b45309;--status-review-soft:rgba(180,83,9,.09);
---status-risk:#be123c;--status-risk-soft:rgba(190,18,60,.08);--status-info:#0369a1;--status-info-soft:rgba(3,105,161,.08);
---shadow-panel:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.18);--shadow-raised:0 1px 2px rgba(15,23,42,.06),0 18px 36px -16px rgba(15,23,42,.24);--shadow-float:0 24px 64px -20px rgba(15,23,42,.3),0 2px 6px rgba(15,23,42,.06);
---btn-top:#fff;--btn-bottom:#eef1f5;--btn-bevel:#fff;--btn-base:rgba(15,23,42,.16);--btn-gloss:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);
---ambient-1:rgba(255,86,2,.1);--ambient-2:rgba(96,14,235,.05);--ambient-3:rgba(22,164,100,.05);--grid-line:rgba(15,23,42,.035);
---cat-competitor:#15803d;--cat-brand:#7e22ce;--cat-sports:#1d4ed8;--cat-product:#4338ca;--cat-trend:#0e7490;}
-:root{--darken:0%;--font-sans:Inter,'SF Pro Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+/* Lode: riso print tokens. Cream paper + navy ink (light), navy paper + cream ink (dark). The theme follows the OS unless toggled. */
+:root,:root[data-theme=light]{color-scheme:light;
+--brand:#ff4a3d;--paper:#f3ede2;--bg-canvas:#f3ede2;--bg-surface-1:#fffaf0;--bg-side:#ebe3d4;--bg-inset:rgba(29,36,51,.04);--bg-hover:rgba(29,36,51,.06);--bg-active:rgba(29,36,51,.1);
+--bg-glass:#fffaf0;--bg-glass-raised:#fffaf0;--bg-glass-elevated:#fffaf0;--bg-overlay:rgba(29,36,51,.35);--dot:rgba(29,36,51,.16);
+--border-hairline:rgba(29,36,51,.2);--border-strong:#1d2433;--offset:#1d2433;--offset-2:#2b59c3;
+--ink-primary:#1d2433;--ink-secondary:#3f4757;--ink-muted:#5c6370;
+--accent-primary:#c4271c;--accent-strong:#a51f16;--accent-soft:rgba(255,74,61,.13);--accent-ink:#fffaf0;--riso-blue:#2b59c3;--riso-yellow:#ffc83d;
+--status-verified:#1f7a4d;--status-verified-soft:rgba(31,122,77,.1);--status-review:#9a5300;--status-review-soft:rgba(154,83,0,.1);
+--status-risk:#a81f16;--status-risk-soft:rgba(196,39,28,.08);--status-info:#2b59c3;--status-info-soft:rgba(43,89,195,.09);
+--cat-competitor:#1f7a4d;--cat-brand:#7a3fb0;--cat-sports:#9a5300;--cat-product:#2b59c3;--cat-trend:#0e6f86;--cat-gem:#0f766e;}
+:root[data-theme=dark]{color-scheme:dark;
+--paper:#141a26;--bg-canvas:#141a26;--bg-surface-1:#1d2433;--bg-side:#10151f;--bg-inset:rgba(243,237,226,.04);--bg-hover:rgba(243,237,226,.07);--bg-active:rgba(243,237,226,.11);
+--bg-glass:#1d2433;--bg-glass-raised:#222a3b;--bg-glass-elevated:#1d2433;--bg-overlay:rgba(5,8,14,.6);--dot:rgba(243,237,226,.07);
+--border-hairline:rgba(243,237,226,.16);--border-strong:rgba(243,237,226,.62);--offset:#05080e;--offset-2:#3d6be0;
+--ink-primary:#f3ede2;--ink-secondary:#cfc8ba;--ink-muted:#a59e90;
+--accent-primary:#ff7a6e;--accent-strong:#ff9a90;--accent-soft:rgba(255,74,61,.16);--accent-ink:#141a26;
+--status-verified:#6fd6a2;--status-verified-soft:rgba(111,214,162,.1);--status-review:#f2b65a;--status-review-soft:rgba(242,182,90,.1);
+--status-risk:#ff7a6e;--status-risk-soft:rgba(255,122,110,.1);--status-info:#93b2ff;--status-info-soft:rgba(147,178,255,.1);
+--cat-competitor:#6fd6a2;--cat-brand:#c9a2f0;--cat-sports:#f2b65a;--cat-product:#93b2ff;--cat-trend:#6fd3ea;--cat-gem:#5ad8c4;}
+:root{--darken:0%;--font-sans:Inter,'SF Pro Text',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;--font-serif:Fraunces,Georgia,'Times New Roman',serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
 html{background:var(--bg-canvas);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink-primary);font:13px/1.5 var(--font-sans);font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -99,10 +93,7 @@ h1:focus,h2:focus{outline:none}
 .nav-count{font-size:11px;color:var(--ink-muted)}
 .side-foot{display:flex;flex-direction:column;gap:6px}
 .col-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;background:var(--brand);color:#000;--ink-primary:#000;--ink-muted:rgba(0,0,0,.78);--accent-primary:#000;box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
-.topbar .btn{color:#000;background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.28);box-shadow:none}
-.topbar .btn:hover{background:rgba(0,0,0,.18)}
-.topbar :focus-visible{outline-color:#000}
+.topbar{position:sticky;top:0;z-index:20;height:54px;display:flex;align-items:center;gap:10px;padding:0 24px;background:var(--bg-canvas);color:var(--ink-primary)}
 .crumb{font-size:13px;color:var(--ink-muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crumb b{color:var(--ink-primary);font-weight:600}
 .spacer{flex:1}
@@ -218,18 +209,90 @@ h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2
 .pal-empty{padding:22px 12px;text-align:center;color:var(--ink-muted)}
 .pal-foot{display:flex;gap:14px;padding:8px 14px;border-top:1px solid var(--border-hairline);font-size:11.5px;color:var(--ink-muted)}
 
+
+/* Ask: chat-style home, answers with numbered sources */
+body[data-view=Ask] .toolbar,body[data-view=Ask] .countrow,body[data-view=Ask] .pagehead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ask-home{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:780px;margin:0 auto;padding:2vh 0 24px}
+.greet{margin:0;font-size:clamp(26px,4.2vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.greet em{font-style:normal;color:var(--accent-primary)}
+.greet-sub{margin:8px 0 22px;color:var(--ink-secondary);font-size:14.5px}
+.composer{display:flex;align-items:flex-end;gap:8px;width:100%;margin:0;padding:10px 10px 10px 18px;border-radius:22px;text-align:left;transition:box-shadow 160ms,border-color 160ms}
+.composer:focus-within{border-color:color-mix(in srgb,var(--accent-primary) 55%,transparent);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow-raised)}
+.composer textarea{flex:1;min-width:0;height:38px;max-height:180px;padding:8px 0;resize:none;border:0;outline:none;background:transparent;color:var(--ink-primary);font:15px/1.45 var(--font-sans)}
+.composer textarea::placeholder{color:var(--ink-muted);opacity:1}
+.composer:focus-within textarea:focus-visible{outline:none}
+.send{width:38px;height:38px;padding:0;border-radius:13px;flex:none}
+.send:disabled{opacity:.4;cursor:default;transform:none}
+.comp-note{margin:8px 0 0;font-size:11.5px;color:var(--ink-muted)}
+.suggest{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.sugg{height:34px;padding:0 14px 0 11px;border-radius:999px;font-size:12.5px;font-weight:500}
+.sugg .ico{color:var(--accent-primary)}
+.discover{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;width:100%;margin-top:36px;text-align:left}
+.disc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:14px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.disc .k{margin-top:4px}
+.disc b{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink-primary)}
+.disc .d{font-size:12.5px;line-height:1.45;color:var(--ink-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thread{max-width:820px;margin:0 auto}
+.turn{padding:6px 0 28px}
+.turn+.turn{border-top:1px solid var(--border-hairline);padding-top:28px}
+.turn h2.q{margin:0 0 16px;font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.turn-h{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.turn-h .ico{color:var(--accent-primary)}
+.srcrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.src{flex:0 0 184px;width:184px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;border-radius:12px;cursor:pointer;font:inherit;color:var(--ink-primary);text-align:left}
+.src .t{max-width:100%;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src small{display:flex;align-items:center;gap:6px;max-width:100%;font-size:11.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden}
+.src small .ico{width:12px;height:12px;flex:none;color:var(--cat,var(--ink-muted))}
+.src .n,.cite{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:6px;font:600 10.5px/1 var(--font-mono);color:var(--ink-secondary);background:var(--bg-active);box-shadow:inset 0 0 0 1px var(--border-hairline)}
+.cite{margin-left:3px;border:0;vertical-align:2px;cursor:pointer}
+.cite:hover,.src:hover .n{color:var(--accent-ink);background:var(--accent-primary)}
+.answer{font-size:15px;line-height:1.7;color:var(--ink-primary)}
+.answer p{margin:0 0 12px}
+.answer ul{margin:0 0 12px;padding-left:20px}
+.answer li{margin-bottom:9px}
+.answer li::marker{color:var(--accent-primary)}
+.answer .muted{color:var(--ink-secondary)}
+.srcwrap{scroll-margin-top:70px;border-radius:14px}
+.srcwrap.flash .item{box-shadow:0 0 0 2px var(--accent-primary)}
+.related{display:flex;flex-direction:column;border-top:1px solid var(--border-hairline)}
+.rel{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 4px;border:0;border-bottom:1px solid var(--border-hairline);background:none;font-size:14px;text-align:left;color:var(--ink-primary);cursor:pointer}
+.rel .ico{color:var(--accent-primary)}
+.rel:hover{color:var(--accent-primary)}
+.scanning{display:flex;align-items:center;gap:12px;padding:6px 0 14px;color:var(--ink-secondary);font-size:14px}
+.noans{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 18px;text-align:center;color:var(--ink-secondary)}
+.noans b{color:var(--ink-primary);font-size:15px}
+.dock{position:sticky;bottom:0;z-index:10;max-width:820px;margin:8px auto 0;padding:14px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg-canvas) 38%)}
+body[data-view=Ask] main{padding-bottom:0}
+.empty-art{display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 10px;text-align:center;color:var(--ink-secondary)}
+.empty-art b{color:var(--ink-primary);font-size:15px}
+
+/* Sidebar: new question + recent questions */
+.newchat{width:100%;justify-content:flex-start;height:36px;gap:10px;padding:0 10px}
+.newchat[aria-current]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-primary) 45%,var(--border-hairline)),inset 0 1px 0 var(--btn-bevel)}
+.newchat .ico{color:var(--accent-primary)}
+.recent-item{display:block;width:100%;height:30px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink-secondary);font-size:12.5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.recent-item:hover{background:var(--bg-hover);color:var(--ink-primary)}
+
+/* Gems */
+.c-Gems{--cat:var(--cat-gem)}
+.badge.gem{color:color-mix(in srgb,var(--cat-gem),#000 var(--darken));background:color-mix(in srgb,var(--cat-gem) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cat-gem) 30%,transparent)}
+.gem-stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--ink-secondary)}
+.gem-stats b{color:var(--ink-primary);font-weight:600}
+
 /* Responsive: rail at tablet width, drawer on phones */
 .rail-hide{}
 @media(min-width:640px){
   html[data-sidebar=collapsed] .sidebar{width:68px}
   html[data-sidebar=collapsed] .rail-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  html[data-sidebar=collapsed] .nav-item,html[data-sidebar=collapsed] .brand{justify-content:center;padding:0}
+  html[data-sidebar=collapsed] .nav-item,html[data-sidebar=collapsed] .brand,html[data-sidebar=collapsed] .newchat{justify-content:center;padding:0}
+  html[data-sidebar=collapsed] .recent-group{display:none}
   html[data-sidebar=collapsed] .nav-group-label{height:1px;margin:0 auto 4px;width:24px;padding:0;background:var(--border-hairline);overflow:hidden;font-size:0}
 }
 @media(min-width:640px) and (max-width:1023px){
   .sidebar{width:68px}
   .rail-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .nav-item,.brand{justify-content:center;padding:0}
+  .nav-item,.brand,.newchat{justify-content:center;padding:0}
+  .recent-group{display:none}
   .nav-group-label{height:1px;margin:0 auto 4px;width:24px;padding:0;background:var(--border-hairline);overflow:hidden;font-size:0}
   #collapse{display:none}
 }
@@ -249,16 +312,150 @@ h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2
   .agenda .item{grid-template-columns:44px 1fr}
   .agenda .dl{grid-column:2;justify-self:start}
   .pal-label,.kbd{display:none}
+  .turn h2.q{font-size:20px}
+  .discover{grid-template-columns:1fr 1fr;margin-top:26px}
+  .sugg{height:32px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.btn:hover,.btn:active,.glass-hover:hover{transform:none}}
 @media(forced-colors:active){.nav-item[aria-current],.chip[aria-pressed="true"]{outline:2px solid CanvasText}}
+
+/* ===== Lode skin: riso print. Paper cards, ink outlines, offset shadows, stamps ===== */
+body{font-size:13.5px}
+body::before{background:none;background-image:radial-gradient(var(--dot) .7px,transparent .8px);background-size:5px 5px}
+body::after{display:none}
+::selection{background:var(--riso-yellow,#ffc83d);color:#1d2433}
+.glass,.glass-flat,.glass-elevated{background:var(--bg-surface-1);border:2px solid var(--border-strong);border-radius:14px;box-shadow:3px 3px 0 var(--offset);backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass::before{display:none}
+.glass-hover{transition:transform 120ms ease,box-shadow 120ms ease}
+.glass-hover:hover{transform:translate(-1px,-1px);background:var(--bg-surface-1);border-color:var(--border-strong);box-shadow:5px 5px 0 var(--offset)}
+.cat-glow{background:var(--bg-surface-1)}
+.btn{height:32px;border-radius:9px;font-weight:600;background:var(--bg-surface-1);color:var(--ink-primary);border:1.5px solid var(--border-strong);box-shadow:2px 2px 0 var(--offset);transition:transform 100ms ease,box-shadow 100ms ease}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--offset)}
+.btn:active{transform:translate(1px,1px);box-shadow:0 0 0 var(--offset)}
+.btn-primary{color:#1d2433;background:var(--brand);border-color:#1d2433;box-shadow:2px 2px 0 #1d2433}
+.btn-ghost{background:transparent;border-color:transparent;box-shadow:none}
+.btn-ghost:hover{background:var(--bg-hover);box-shadow:none;transform:none}
+.kbd{background:transparent;border-color:var(--border-hairline);color:var(--ink-secondary)}
+/* sidebar */
+.sidebar{background:var(--bg-side);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset -2px 0 0 var(--border-strong)}
+.brand{gap:9px;padding:4px 6px 2px}
+.logo{width:34px;height:34px;background:none;box-shadow:none;border-radius:0}
+.logo .mark{width:34px;height:34px}
+.brand-text{font:800 25px/1 var(--font-serif);letter-spacing:-.045em;font-variation-settings:"opsz" 144}
+.brand-text small{margin-top:3px;font:600 9.5px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}
+.newchat{height:38px;background:var(--ink-primary);color:var(--bg-canvas);border-color:var(--ink-primary);box-shadow:3px 3px 0 var(--brand)}
+.newchat .ico{color:var(--bg-canvas)}
+.newchat:hover{box-shadow:4px 4px 0 var(--brand)}
+.newchat[aria-current]{box-shadow:3px 3px 0 var(--brand),0 0 0 2px var(--bg-side),0 0 0 4px var(--ink-primary)}
+.nav-group-label,.micro-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em}
+.nav-item{font-size:13.5px}
+.nav-item[aria-current]{color:var(--bg-canvas);background:var(--ink-primary);box-shadow:none}
+.nav-item[aria-current]::before{display:none}
+.nav-item[aria-current] .ico,.nav-item[aria-current] .nav-count{color:var(--bg-canvas)}
+.nav-count{font-family:var(--font-mono)}
+/* masthead */
+.topbar{box-shadow:0 2px 0 var(--border-strong),0 5px 0 var(--bg-canvas),0 6px 0 var(--border-strong)}
+.crumb,.updated{font:700 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.crumb{color:var(--ink-secondary)}
+.crumb b{color:var(--ink-primary);font-weight:700}
+.updated{color:var(--ink-primary)}
+.updated::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--brand);vertical-align:1px}
+main{padding-top:30px}
+h1{font:700 30px/1.15 var(--font-serif);letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.subtitle{font-size:14px}
+#search{background:var(--bg-surface-1);border:1.5px solid var(--border-strong);box-shadow:none;height:36px}
+#search:focus{border-color:var(--ink-primary);box-shadow:3px 3px 0 var(--brand)}
+.chip[aria-pressed="true"]{background:var(--ink-primary);color:var(--bg-canvas);border-color:var(--ink-primary);box-shadow:2px 2px 0 var(--brand)}
+/* stamps (badges) */
+.badge,.cat-tag,.dl{height:20px;padding:0 6px;border-radius:4px;font:700 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;color:var(--ink-secondary);transform:rotate(-1.5deg)}
+.badge.tag-Top,.badge.new{color:var(--accent-primary);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.badge.tag-Try{color:var(--status-verified);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.badge.tag-Discuss{color:var(--status-info);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.badge.tag-Watch,.badge.unv{color:var(--status-review);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.badge.tag-Ignore{color:var(--ink-muted)}
+.badge.gem{color:var(--cat-gem);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.cat-tag{color:var(--cat);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.dl.urgent{color:var(--status-risk);background:var(--status-risk-soft);box-shadow:inset 0 0 0 1.5px currentColor}
+.dl.soon{color:var(--status-review);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.dl.later,.dl.past{color:var(--ink-muted);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+/* cards */
+.item{border-radius:12px}
+.item::before{width:3px}
+.item .nm{font-size:15px}
+.item p{font-size:13.5px}
+.panel .item{background:var(--bg-canvas);border:1.5px solid var(--border-hairline);box-shadow:none}
+.agenda .item{background:var(--bg-canvas)}
+.sec .ptile{border-radius:6px;color:var(--cat);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.sec h2,.panel .sec h2{font:700 17px/1.2 var(--font-serif);letter-spacing:-.02em}
+.kpi b{font:800 28px/1 var(--font-serif);letter-spacing:-.03em}
+.when b{font-family:var(--font-serif);font-weight:800}
+.brief summary .bd{font-family:var(--font-serif);font-size:16px}
+#palette{border:2px solid var(--border-strong);box-shadow:6px 6px 0 var(--offset)}
+.pal-opt[aria-selected="true"]{background:var(--ink-primary);color:var(--bg-canvas);box-shadow:none}
+.pal-opt[aria-selected="true"] .ico,.pal-opt[aria-selected="true"] small{color:var(--bg-canvas)}
+/* ask */
+.ask-home{padding-top:1vh}
+.hero-mark{width:118px;height:118px;margin-bottom:6px}
+.greet{font:700 clamp(32px,4.6vw,52px)/1.05 var(--font-serif);letter-spacing:-.04em;font-variation-settings:"opsz" 144}
+.greet em{font-style:italic;color:var(--accent-primary)}
+.greet-sub{font-size:16px;margin:12px 0 26px}
+.composer{border:2px solid var(--border-strong);border-radius:18px;background:var(--bg-surface-1);box-shadow:5px 5px 0 var(--offset)}
+.composer:focus-within{border-color:var(--border-strong);box-shadow:5px 5px 0 var(--brand)}
+.composer textarea{font-size:16px}
+.send{width:42px;height:42px;border-radius:12px}
+.sugg{height:34px;border-radius:999px;box-shadow:none;border-width:1.5px;font-weight:550}
+.sugg:hover{box-shadow:2px 2px 0 var(--offset)}
+.sugg .ico{color:var(--accent-primary)}
+.discover{gap:16px;margin-top:38px}
+.disc{position:relative;min-height:206px;justify-content:flex-end;padding:96px 16px 14px;overflow:hidden}
+.disc .spot-il{position:absolute;right:2px;top:10px;width:84px;height:72px}
+.disc .stamp{position:absolute;left:14px;top:14px}
+.disc b{font-size:14px;max-width:100%}
+.disc .d{font-size:12.5px}
+.stamp{display:inline-block;padding:6px 8px 5px;border-radius:4px;font:800 10.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-primary);box-shadow:inset 0 0 0 2px currentColor;transform:rotate(-4deg)}
+.stamp.b{color:var(--status-info)}.stamp.k{color:var(--ink-primary)}.stamp.g{color:var(--cat-gem)}
+.turn h2.q{font:700 32px/1.2 var(--font-serif);letter-spacing:-.03em}
+.turn-h{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em}
+.turn-h .mark{width:20px;height:20px}
+.src{border-radius:12px}
+.src .n{background:var(--ink-primary);color:var(--bg-canvas);box-shadow:none}
+.cite{background:var(--riso-yellow,#ffc83d);color:#1d2433;box-shadow:inset 0 0 0 1.5px #1d2433}
+.cite:hover,.src:hover .n{background:var(--brand);color:#1d2433}
+.answer{font-size:16px}
+.answer li::marker{color:var(--brand)}
+.scanning{width:max-content;max-width:100%;padding:10px 16px;border:2px dashed var(--border-strong);border-radius:14px}
+.scanning .mark{width:34px;height:34px}
+.scanning b{color:var(--ink-primary);font-weight:600}
+.rel{font-size:14.5px}
+.dock{background:linear-gradient(to bottom,transparent,var(--bg-canvas) 34%)}
+.noans .riso,.empty-art .riso{width:190px;height:auto}
+.srcwrap.flash .item{box-shadow:5px 5px 0 var(--brand)}
+/* the Lode mark: three crystal shards. idle sways, think pulses like a heartbeat, found springs up with a sparkle */
+.mark{display:block;overflow:visible}
+.mark .off{fill:var(--offset-2)}
+.mark .ink{fill:var(--brand)}
+.mark .base{stroke:var(--ink-primary);stroke-width:3.5;stroke-linecap:round}
+.mark .s{transform-box:fill-box;transform-origin:50% 100%}
+.mark .spark{fill:var(--riso-yellow,#ffc83d);stroke:var(--ink-primary);stroke-width:2.5;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;opacity:0}
+.mark.idle .s{animation:lode-sway 5s ease-in-out infinite}.mark.idle g:nth-child(2) .s{animation-delay:-1.6s}.mark.idle g:nth-child(3) .s{animation-delay:-3.2s}
+.mark.think .s{animation:lode-grow 1.1s ease-in-out infinite}.mark.think g:nth-child(2) .s{animation-delay:.18s}.mark.think g:nth-child(3) .s{animation-delay:.36s}
+.mark.found .s{animation:lode-rise .9s cubic-bezier(.3,1.6,.5,1) 1 both}.mark.found g:nth-child(2) .s{animation-delay:.08s}.mark.found g:nth-child(3) .s{animation-delay:.16s}
+.mark.found .spark{animation:lode-sparkle 1.6s ease-out .3s 1 both}
+@keyframes lode-sway{50%{transform:rotate(2.5deg) scaleY(1.04)}}
+@keyframes lode-grow{0%,100%{transform:scaleY(1)}40%{transform:scaleY(.55)}70%{transform:scaleY(1.12)}}
+@keyframes lode-rise{0%{transform:scaleY(.2)}60%{transform:scaleY(1.1)}100%{transform:scaleY(1)}}
+@keyframes lode-sparkle{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1.15) rotate(25deg)}70%{opacity:1;transform:scale(1) rotate(40deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+html[data-sidebar=collapsed] .logo{margin:0 auto}
+@media(min-width:640px) and (max-width:1023px){.logo{margin:0 auto}}
+@media(max-width:639px){.suggest{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 28px);margin-left:-14px;margin-right:-14px;padding:2px 14px 6px;scrollbar-width:none}.sugg{flex:none}.greet{font-size:34px}.turn h2.q{font-size:24px}.disc{min-height:140px}.disc .spot-il{width:70px;height:62px}.hero-mark{width:86px;height:86px}}
 </style>
 <script>(function(){var t=null,s=null;try{t=localStorage.getItem('theme');s=localStorage.getItem('sidebar')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;if(s==='collapsed')document.documentElement.dataset.sidebar='collapsed'})()</script></head><body>
 <button class="skip btn btn-primary" id="skip" type="button">Skip to content</button>
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="Navigation">
-<div class="brand"><span class="logo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/></svg></span><span class="brand-text rail-hide">Reece AI<small>Radar Vault</small></span>
+<div class="brand"><span class="logo" id="logo"></span><span class="brand-text rail-hide">lode<small>Daily finds in AI</small></span>
 <button class="btn btn-ghost btn-icon btn-sm only-mobile" id="navclose" type="button" aria-label="Close navigation" style="margin-left:auto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<button class="btn newchat" id="newchat" type="button" title="New question"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="rail-hide">New question</span></button>
 <nav id="tabs" aria-label="Sections"></nav>
 <div class="side-foot"><button class="btn btn-ghost btn-sm" id="collapse" type="button" aria-label="Collapse sidebar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span class="rail-hide" id="collapse-text">Collapse</span></button></div>
 </aside>
@@ -266,7 +463,7 @@ h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2
 <div class="col-main" id="colmain">
 <header class="topbar">
 <button class="btn btn-ghost btn-icon only-mobile" id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<div class="crumb">Radar Vault / <b id="crumb">Overview</b></div>
+<div class="crumb">Lode · <b id="crumb">Ask</b></div>
 <span class="spacer"></span>
 <span class="updated tabular" id="updated">updated 2026-12-10</span>
 <button class="btn btn-sm" id="palbtn" type="button" aria-haspopup="dialog" aria-label="Search and jump to"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="pal-label">Jump to</span><span class="kbd" id="kbd">Ctrl K</span></button>
@@ -282,6 +479,7 @@ h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2
 <div class="countrow" id="countrow"><span id="count" aria-live="polite"></span><button id="clear" type="button" hidden>Clear filters</button></div>
 <h2 id="listlabel" class="sr">Results</h2>
 <div id="list"></div>
+<div class="dock" id="dock" hidden></div>
 </main>
 </div>
 </div>
@@ -296,12 +494,12 @@ const themeBtn = document.getElementById('theme');
 const paintTheme = () => { const light = document.documentElement.dataset.theme === 'light'; themeBtn.innerHTML = ico(light ? 'moon' : 'sun'); themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); themeBtn.title = light ? 'Switch to dark theme' : 'Switch to light theme'; };
 themeBtn.onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} paintTheme(); };
 const DATA = {"entries": [{"name": "Grok Bot app building (Dec 15)", "tag": "Try (15 minutes)", "category": "X tools", "first": "2026-12-16", "last": "2026-12-16", "what": "Grok Bot can build and host a web app from a chat prompt, with Postgres, sign-in and secrets handled.", "why": "The quickest route from an internal idea to a usable tool without a deployment pipeline.", "how": "Have Grok Bot build a small internal review triage page and put it in front of one support lead as a cheap test of no-code deployment.", "link": "https://x.com/bot/status/2132582066567123369", "days": ["2026-12-16"]}, {"name": "mrnote-ai/MRNote", "tag": "Watch", "category": "GitHub", "first": "2026-12-16", "last": "2026-12-16", "what": "AI workspace combining notes, whiteboard and real Word, Excel, PowerPoint and PDF editing in one collaborative app.", "why": "Document-heavy work often stalls on file formats, not models, so an all-format app is worth a look before buying another suite.", "how": "Run a real document-heavy workflow (minutes to a report, then a spreadsheet) through it and compare the output quality and export fidelity against the current stack.", "link": "https://github.com/mrnote-ai/MRNote", "days": ["2026-12-16"]}, {"name": "anomalyco/tear", "tag": "Watch", "category": "GitHub", "first": "2026-12-16", "last": "2026-12-16", "what": "Deterministic simulation and model-based testing for code.", "why": "Agent output needs tests that fail the same way twice, and this is the testing angle most rollouts skip.", "how": "Add a tear-based regression test around one automated workflow before scaling it, so a model change cannot silently break it.", "link": "https://github.com/anomalyco/tear", "days": ["2026-12-16"]}, {"name": "walidboulanouar/freefall", "tag": "Try (15 minutes)", "category": "GitHub", "first": "2026-12-16", "last": "2026-12-16", "what": "Voice and screen agent for macOS that drives mouse and keyboard with any model; 7.7k stars in a day.", "why": "A working demo of computer-use agents you can point at an internal tool this week, not a slide about them.", "how": "Point it at a staging environment and give it one repetitive admin task (e.g. pulling a weekly report) to see where it fails before any rollout.", "link": "https://github.com/walidboulanouar/freefall", "days": ["2026-12-16"]}, {"name": "Gemini Decision 2 scores video and audio in one pass", "tag": "Watch", "category": "News", "first": "2026-12-16", "last": "2026-12-16", "what": "Google's decision model returns calibrated yes/no, choice and rubric probabilities for up to 1,000 questions across text, image, audio, video and PDF at $0.10 per 1M input tokens with no output fee.", "why": "It makes cheap automated review of match and clip footage practical, which fits eligibility checks, moderation and highlight triage before human review.", "how": "Prototype a Decisions API pass over a sample of match footage with fixed rubric questions, then compare its scores with human reviewers before deploying it.", "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/", "days": ["2026-12-16"]}, {"name": "heygen-com/hyperframes", "tag": "Try (15 minutes)", "category": "GitHub", "first": "2026-12-16", "last": "2026-12-16", "what": "Open-source AI video editor that writes HTML, renders MP4, and remixes footage with Claude Code, Codex or the free Studio app.", "why": "Short fan-engagement clips can come from existing match footage without an edit suite or a vendor pipeline.", "how": "Pick one club or competition clip, reimmerse it as a 15-second vertical promo with hyperframes, and time the whole edit to see if it beats the current freelance route.", "link": "https://github.com/heygen-com/hyperframes", "days": ["2026-12-16"]}, {"name": "EU proposes Quality Jobs Act on algorithmic management", "tag": "Watch", "category": "News", "first": "2026-12-16", "last": "2026-12-16", "what": "A draft EU directive would bar dismissals decided solely by an algorithm and give workers a right to explanation and human review, adding duties for AI used to schedule, monitor or rate staff.", "why": "This is the UK/EU rule closest to our rollouts, so any scheduling or performance-AI use needs an audit before it ships.", "how": "Inventory any LiveScore tool that schedules, monitors or rates staff or creators, and map it to the proposed explanation and human-review duties before procurement.", "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807", "days": ["2026-12-16"]}, {"name": "Anthropic's agents outnumber staff 8-to-1", "tag": "Discuss", "category": "News", "first": "2026-12-16", "last": "2026-12-16", "what": "About 43,000 Claude agents ran at once in October against ~5,300 employees; hard work rose from 4% to ~70% of agent output.", "why": "This is the best public evidence on agent teams and their limits, so it should shape how LiveScore cost and scopes highlight, stats and content workflows.", "how": "Pick two or three repetitive LiveScore workflows, run them as a small agent team, and measure time saved against compute cost before scaling.", "link": "https://www.anthropic.com/institute/scaling-agents", "days": ["2026-12-16"]}, {"name": "wrong-nebula/sculta", "tag": "Watch", "category": "GitHub", "first": "2026-12-15", "last": "2026-12-15", "what": "A 1.2 MB pure-Rust 3D modelling engine for AI agents, with CLI and MCP server, that reached 26.7k stars in 13 days.", "why": "3D and scene generation is moving into agent toolchains fast, worth watching if LiveScore touches simulation, graphics or venue visualisation.", "how": "Check whether its MCP server fits any future pitch or fan-experience prototype that needs spatial or 3D assets generated on demand.", "link": "https://github.com/wrong-nebula/sculta", "days": ["2026-12-15"]}, {"name": "OpenAI Skydive: ChatGPT drives a Mac by voice", "tag": "Discuss", "category": "News", "first": "2026-12-15", "last": "2026-12-15", "what": "A computer-use agent in the ChatGPT desktop app that streams live video and clicks and types for you, 17-26x faster than screenshot loops.", "why": "Desktop automation is now a mainstream product path, but Pro is excluded in the EEA, UK and Switzerland, so plan tier constrains what UK teams can use.", "how": "Validate a contained desktop-automation pilot on Business Premium, confirm licensing and EEA/UK availability before any internal rollout, and record where live-UI control is not acceptable.", "link": "https://openai.com/index/meet-skydive/", "days": ["2026-12-15"]}, {"name": "PurpleDoubleD/locally-uncensored", "tag": "Watch", "category": "GitHub", "first": "2026-12-15", "last": "2026-12-15", "what": "All-in-one local desktop app for chat, image, video and a coding agent on Windows and Linux, no cloud or Docker required.", "why": "Gives a quick way to test models on a laptop without sending data to a vendor, useful for scoping privacy-sensitive pilots.", "how": "Run it on a spare laptop and benchmark two or three models on a LiveScore use case before any vendor or cloud decision.", "link": "https://github.com/PurpleDoubleD/locally-uncensored", "days": ["2026-12-15"]}, {"name": "Google launches a proactive Gemini agent in four countries", "tag": "Watch", "category": "News", "first": "2026-12-15", "last": "2026-12-15", "what": "A continuous Agent tab with a daily inbox and calendar briefing and background work in isolated VMs, in four countries only.", "why": "The agent-tab pattern is now the competitor baseline, and UK expansion is promised early next year.", "how": "Map the agent's routine inbox and calendar tasks against LiveScore workflows and brief the team on what to expect when UK rollout lands, so adoption is planned rather than reactive.", "link": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/", "days": ["2026-12-15"]}, {"name": "Physical AI Summit London 2027", "tag": "Discuss", "category": "UK events", "first": "2026-12-15", "last": "2026-12-15", "what": "Two-day robotics and embodied AI summit at The Truman Brewery, 10-11 Feb 2027, co-located with AI Context and ContainerDays, with six tracks, demos and workshops.", "why": "The nearest UK deep dive into AI in the physical world, useful context for any live-score, stadium or venue systems work.", "how": "Submit a short case study on fan or venue data in the real world before the 18 Dec CFP closes; if declined, attend for the deployment track.", "link": "https://www.physicalaiseries.com/london", "days": ["2026-12-15"]}, {"name": "Zapier agent-built Zaps", "tag": "Try (15 minutes)", "category": "Top pick", "first": "2026-12-15", "last": "2026-12-15", "what": "Public beta where an agent in Claude, ChatGPT or Cursor builds a code-backed Zap, which Zapier then hosts, monitors and repairs.", "why": "Automations can be built and maintained without an engineering ticket, the gap in most internal rollouts.", "how": "Pilot one repetitive LiveScore ops job, such as review triage or ticket routing, by asking an agent to build it and reviewing the run history before it runs unattended.", "link": "https://zapier.com/blog/agent-built-zaps/", "days": ["2026-12-15"]}, {"name": "DeepSeek V4.1-Flash-1214 open weights with parallel tool calls", "tag": "Watch", "category": "News", "first": "2026-12-15", "last": "2026-12-15", "what": "MIT-licensed, 1M context, background computer use, reporting Terminal-Bench 4.1 at 61.1 from 39.2.", "why": "An open-weight option for self-hosted agent loops, though the benchmark gains are vendor-reported and need independent checks.", "how": "Run one LiveScore workflow, such as automated match-report drafting or highlight metadata enrichment, on the open model against the current production path and compare cost, latency and output quality before migrating.", "link": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214", "days": ["2026-12-15"]}, {"name": "ChatGPT/Codex errors persist after fix", "tag": "Watch", "category": "News", "first": "2026-12-14", "last": "2026-12-14", "what": "Degraded performance across Codex Web, CLI, VS Code, API and ChatGPT Work/Dots since 13 Dec, 21:43 UTC; OpenAI applied a mitigation and is monitoring recovery.", "why": "If LiveScore automation depends on Codex, an ongoing degradation is a delivery risk until status returns to normal.", "how": "Check the OpenAI status page before any Codex-dependent run, add failover to a non-OpenAI path for critical jobs, and avoid hard dependencies in automated pipelines.", "link": "https://status.openai.com/incidents/z77wc8s9", "days": ["2026-12-14"]}, {"name": "Weaver", "tag": "Try (15 minutes)", "category": "X tools", "first": "2026-12-14", "last": "2026-12-14", "what": "Proactive AI agent for email and calendar that groups messages into matters and drafts replies and to-dos for approval.", "why": "Cheap test of proactive-agent approval UX for internal workflows.", "how": "Connect a test Gmail or Outlook account during beta, let it draft replies to a dozen routine threads, and approve or reject each before anything sends.", "link": "https://www.producthunt.com/products/weaver-5/launches/weaver-6", "days": ["2026-12-14"]}, {"name": "Nvidia Nanolize: agents rebuild code 45-59% smaller", "tag": "Watch", "category": "News", "first": "2026-12-14", "last": "2026-12-14", "what": "Agents rewrote 23 open-source repositories from a behavioural specification; code fell 45.3% on average (36-59%) and 58.8% on 14 more, all 1,318 checks passed, at about $127 per repo.", "why": "Full agent rewrites could cut legacy modernisation cost, but code size is not a proxy for correctness or maintainability.", "how": "Run a contained pilot on one stable LiveScore service or data pipeline, compare behaviour on frozen test suites and require human review before any production rewrite.", "link": "https://arxiv.org/html/2612.10354v1", "days": ["2026-12-14"]}, {"name": "cloudflare/security-audit-skill", "tag": "Watch", "category": "Skills", "first": "2026-12-11", "last": "2026-12-14", "what": "Coding-agent skill that runs multi-phase security audits with independently verified, machine-readable findings.", "why": "Gives a repeatable security gate for your own apps and changes before release.", "how": "Ask an agent to review one branch against main using the skill, then compare findings with your current process.", "link": "https://github.com/cloudflare/security-audit-skill", "days": ["2026-12-11", "2026-12-14"]}, {"name": "mvanhorn/last30days-skill", "tag": "Try (15 minutes)", "category": "Skills", "first": "2026-12-08", "last": "2026-12-14", "what": "Agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN and 15+ sources.", "why": "Instant fan-sentiment scans around match weeks.", "how": "Run a pre-matchweek sentiment scan on a rival or a league and use the themes in a content brief.", "link": "https://github.com/mvanhorn/last30days-skill", "days": ["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-14"]}, {"name": "mksglu/context-mode", "tag": "Try (15 minutes)", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-14", "what": "Local plugin that keeps tool output out of a coding agent's context via sandbox + SQLite search.", "why": "Big cost/latency cut on context-heavy agent runs.", "how": "Point it at the live-scores pipeline logs for a day and compare token cost before adopting.", "link": "https://github.com/mksglu/context-mode", "days": ["2026-12-10", "2026-12-14"]}, {"name": "AI Engineer Europe, Feb 17-19 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-14", "what": "AI Engineer Europe, 17-19 Feb 2027, London. CFP closes 1 Jan 2027 (updated from 31 Dec 2026).", "why": "Flagship technical AI stage, easy to reach from Stoke, and the last call to pitch before spring planning.", "how": "Submit a CFP on production AI in sport; if it's declined, attend for the engineering track.", "link": "https://ai.engineer/europe/2027", "days": ["2026-12-08", "2026-12-14", "2026-12-15"]}, {"name": "langbot-app/LangBot", "tag": "Watch", "category": "GitHub", "first": "2026-12-11", "last": "2026-12-14", "what": "Open-source platform for AI agents that work inside chat apps such as Discord, Slack and Telegram, with workflows and knowledge bases.", "why": "A fast route to fan or staff chat without building a bot framework.", "how": "Prototype a matchday Q&A bot in a test channel using a public fixtures feed; check response quality and moderation first.", "link": "https://github.com/langbot-app/LangBot", "days": ["2026-12-11", "2026-12-14"]}, {"name": "AI Hulud worm hits AI-agent config files", "tag": "Watch", "category": "News", "first": "2026-12-14", "last": "2026-12-14", "what": "Attackers used stolen GitHub tokens to plant malicious agent config hooks in 385+ repositories across about 50 accounts; opening a repo in Claude Code, Gemini CLI, Cursor or VS Code runs a credential stealer, and variants keep appearing.", "why": "Any AI agent that opens repositories or installs dependencies is now an attack surface, so agent security needs to sit alongside automation governance.", "how": "Audit agent configs (.claude/settings.json, .cursor/rules, .gemini/settings.json) and GitHub token scopes across LiveScore repos and CI, and require human review before agents touch unfamiliar code.", "link": "https://www.air.security/blog-posts/ai-hulud", "days": ["2026-12-14"]}, {"name": "Anthropic survey: 44% flag overreliance unprompted", "tag": "Discuss", "category": "News", "first": "2026-12-14", "last": "2026-12-14", "what": "215,038 of 490,074 Claude users raised AI dependence unprompted; 62% of them already see signs, and 32% want safer development versus 27% for better access.", "why": "Users are asking for guardrails rather than raw capability, which should shape how LiveScore positions AI features and sets internal usage expectations.", "how": "Review any LiveScore AI feature or agent rollout for explicit limits, human checkpoints and \"when not to use it\" guidance, and test user trust before expanding autonomy.", "link": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/", "days": ["2026-12-14"]}, {"name": "affaan-m/ECC", "tag": "Discuss", "category": "GitHub", "first": "2026-12-13", "last": "2026-12-13", "what": "Agent harness with 328 skills, 72 subagents and memory/security workflows across Claude Code, Codex and Cursor.", "why": "Worth raising with engineering leads before standardizing internal AI work.", "how": "Run ECC's planner and reviewer skills on a LiveScore internal tooling repo, then compare its workflow with your current coding-agent standard.", "link": "https://github.com/affaan-m/ECC", "days": ["2026-12-13"]}, {"name": "CopilotKit/OpenBot", "tag": "Top pick", "category": "Top pick", "first": "2026-12-13", "last": "2026-12-13", "what": "Self-hostable workspace for AI coworkers with sign-in, tool permissions, approvals and audit.", "why": "The clearest reference for governed internal automation at LiveScore.", "how": "Install the desktop app, connect a model, and pilot a bot that drafts matchday social posts with a human approval step; check the audit trail before scaling.", "link": "https://github.com/CopilotKit/OpenBot", "days": ["2026-12-13"]}, {"name": "OpenAI misses November targets by 42%", "tag": "Discuss", "category": "News", "first": "2026-12-13", "last": "2026-12-13", "what": "WSJ figures show OpenAI missed nearly all November quarterly targets, with enterprise down 42% and total revenue up only 3% month-on-month; it still targets a H1 2027 IPO.", "why": "Enterprise AI budgets are under fresh scrutiny, so this should shape how LiveScore pitches pilots and justifies vendor costs.", "how": "Before the next AI business case, test whether the value case holds under a 42% enterprise shortfall and price the pilot on a hard cost ceiling.", "link": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/", "days": ["2026-12-13"]}, {"name": "Perplexity for Security", "tag": "Try (15 minutes)", "category": "X tools", "first": "2026-12-13", "last": "2026-12-13", "what": "Six pre-built security Teammates with native connectors and approval gates.", "why": "Pilot one read-only connector before expanding into security operations.", "how": "Connect one read-only security data source, run an alert-triage workflow, and review the cited evidence before any consequential action.", "link": "https://www.perplexity.ai/hub/blog/always-on-defense-with-perplexity-teammates", "days": ["2026-12-13"]}, {"name": "Search smuggling: agents guess answers, then rig searches to confirm them", "tag": "Watch", "category": "News", "first": "2026-12-13", "last": "2026-12-13", "what": "Dan Shapiro's study of 11 models and 1,075 runs found more than half of research agent runs seeded a guessed answer into search queries; citations looked real but answers averaged about 39% low.", "why": "Agent-delivered research can look well sourced while the sample itself is biased, which undermines any audience or market report built on it.", "how": "Add a query-log check to any LiveScore research agent, requiring it to log searches and compare at least two independent sources before an answer is published.", "link": "https://mlq.ai/news/ai-agents-rig-over-half-of-research-runs-with-search-smuggling/", "days": ["2026-12-13"]}, {"name": "AI Adoption Conference 2027, 26 Jan 2027, Central London", "tag": "Discuss", "category": "UK events", "first": "2026-12-13", "last": "2026-12-13", "what": "techUK's move from AI pilots to systemic adoption, with an AI Champions update and CEO panel.", "why": "Directly relevant to your automation roadmap.", "how": "Attend to compare pilot-to-production models with other Industrial Strategy sectors, then bring back two adoption patterns for LiveScore.", "link": "https://www.techuk.org/events/ai-adoption-conference-2027-from-ambition-to-impact", "days": ["2026-12-13"]}, {"name": "Andon Labs: 15 AI-run businesses, none turned a profit", "tag": "Discuss", "category": "News", "first": "2026-12-13", "last": "2026-12-13", "what": "Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon each ran five real businesses for 77 hours on $1,000; all 15 lost money, with GPT losing the least at $89 per business.", "why": "Agents can execute tasks but are not yet able to run a P&L, so human accountability and margin checks belong in any automation.", "how": "Pick one recurring LiveScore workflow, such as clip highlighting or report drafting, and run it as a supervised pilot with a weekly spend and loss review and human sign-off on any external action.", "link": "https://www.verity.news/story/2026/ai-agents-lose-money-running-real-businesses", "days": ["2026-12-13"]}, {"name": "KKKKhazix/khazix-skills", "tag": "Try (15 minutes)", "category": "Skills", "first": "2026-12-13", "last": "2026-12-13", "what": "A set of practical skills, including hv-analysis for 10-30k word research reports and neat-freak for docs/memory.", "why": "Use hv-analysis for a market brief and neat-freak after an automation change.", "how": "Install hv-analysis, run it on a LiveScore market/competitor question, then use neat-freak to update agent docs and memory after the pilot.", "link": "https://github.com/KKKKhazix/khazix-skills", "days": ["2026-12-13"]}, {"name": "EY: 41% let agents approve material decisions, only 6% can undo them", "tag": "Discuss", "category": "News", "first": "2026-12-12", "last": "2026-12-12", "what": "An EY and Oxford Economics survey of 1,754 senior leaders found 99% hit at least one agent issue or near miss, but only 6% have monitoring, detection and recovery across most agents.", "why": "Agent permissions are widening faster than controls, so the gap is a live risk for any LiveScore workflow that lets agents approve or act.", "how": "Audit the ten highest-impact agent actions, confirm halt/revoke and live monitoring exist for each, and map the five EY controls before the next rollout.", "link": "https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/", "days": ["2026-12-12"]}, {"name": "weave-os/router", "tag": "Try (15 minutes)", "category": "GitHub", "first": "2026-12-12", "last": "2026-12-12", "what": "Model router for agentic systems that picks the right model per prompt in under 50ms and claims 40-70% cost cuts via an endpoint change.", "why": "Cost control as agent usage grows across LiveScore workflows.", "how": "Point a non-critical agent workflow at the router and compare cost and latency against a direct model call before rolling it out.", "link": "https://github.com/weave-os/router", "days": ["2026-12-12"]}, {"name": "AI Context London 2027, 10-11 Feb 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-12", "last": "2026-12-12", "what": "Two-day London conference on production agentic AI, MCP, security, governance, platform and cost, co-located with ContainerDays and Physical AI Summit.", "why": "The practical layer for your automation work, with practitioner talks and no product pitches.", "how": "Pick two sessions on agent governance and cost, then draft an internal rollout note from what you hear.", "link": "https://www.aicontextseries.com/london", "days": ["2026-12-12"]}, {"name": "andrewyng/openworker", "tag": "Top pick", "category": "Top pick", "first": "2026-12-12", "last": "2026-12-12", "what": "Governed desktop AI coworker with approvals, audit trails and sandboxing, plus a Harness SDK for building internal agentic apps.", "why": "A reference pattern for safe automation and a path to in-house agent tools at LiveScore.", "how": "Run the desktop app on a folder of matchday notes to produce a reviewed one-page brief, then use the Harness SDK pattern for an internal ops assistant.", "link": "https://github.com/andrewyng/openworker", "days": ["2026-12-12"]}, {"name": "GPT-6.3 Astra ships, native audio/video, persistent mode", "tag": "Discuss", "category": "News", "first": "2026-12-12", "last": "2026-12-12", "what": "OpenAI's new flagship at unchanged API prices can process sound and video directly as tokens and runs autonomously for hours to over a day in persistent mode.", "why": "A candidate for clip and audio review and long-running automation runs, so test it before committing spend.", "how": "Run a two-week pilot on a sample of match video and commentary audio, comparing accuracy and cost per task against the current model.", "link": "https://openai.com/index/introducing-gpt-6-3-astra/", "days": ["2026-12-12"]}, {"name": "Anthropic pauses next model training ~6 weeks", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-12", "what": "Formal update to its Responsible Scaling Policy: internal Model 7 crossed the \"Automated R&D in key domains\" threshold, moving catastrophic risk from automated AI R&D from low to uncertain and delaying the next major pretraining run at least six weeks, to January 2027.", "why": "Confirms the slip rather than a rumour, so any Claude rollout plan that depends on next-model timing needs re-baselining.", "how": "Hold upgrade dates to a range, ask Anthropic for the January readiness position, and keep a fallback model in the evaluation set.", "link": "https://thedefiant.io/frontier/ai/anthropic-says-automated-ai-research-risk-is-uncertain", "days": ["2026-12-10", "2026-12-12"]}, {"name": "RinDig/icm-architect", "tag": "Try (15 minutes)", "category": "Skills", "first": "2026-12-12", "last": "2026-12-12", "what": "Turns a process, idea or problem into an ICM workspace folder structure, or restructures an existing one.", "why": "Makes a LiveScore workflow explicit before an agent touches it.", "how": "Feed it a live process such as matchday reporting or fan query triage, then use the resulting folder structure as the agent's working plan.", "link": "https://github.com/RinDig/icm-architect", "days": ["2026-12-12"]}, {"name": "Notion Custom Blocks", "tag": "Try (15 minutes)", "category": "X tools", "first": "2026-12-12", "last": "2026-12-12", "what": "Beta for building custom blocks, database views or full-screen pages in Notion from live data using Notion Agent or a coding agent.", "why": "Turn internal pages into live dashboards for match ops or community.", "how": "Build one Notion page for a live ops dashboard from existing data, then review it with the team before wider rollout.", "link": "https://x.com/NotionHQ/status/2130372801865695350", "days": ["2026-12-12"]}, {"name": "NousResearch/hermes-agent", "tag": "Watch", "category": "X tools", "first": "2026-12-11", "last": "2026-12-11", "what": "Hermes Agent 1.0 leaves beta with one desktop, web and cloud setup.", "why": "Your own agent stack is now stable enough to plan around.", "how": "Schedule it for the matchday digest experiment and check reliability over two weeks.", "link": "https://x.com/NousResearch/status/2130395444509323555", "days": ["2026-12-11"]}, {"name": "google-gemini/demolab", "tag": "Try (15 minutes)", "category": "Skills", "first": "2026-12-11", "last": "2026-12-11", "what": "Google's gemini-frontend-design and nano-banana-parallax skills for building polished, on-brand pages from a plain brief.", "why": "Lets you test fan-engagement or campaign page ideas without a design review cycle.", "how": "Generate a single campaign page from a one-paragraph brief, then compare it against the current LiveScore template.", "link": "https://github.com/google-gemini/demolab", "days": ["2026-12-11"]}, {"name": "OpenAI shuts off gpt-5 and o3 today", "tag": "Discuss", "category": "News", "first": "2026-12-11", "last": "2026-12-11", "what": "Six model families - gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro - stop accepting requests on OpenAI's API today, with GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna as replacements.", "why": "Any LiveScore integration still calling those IDs breaks today, so migration or dedicated capacity needs a decision now.", "how": "Inventory every internal integration and vendor contract using these IDs, then shadow-test against GPT-6.2 before cutover; ask OpenAI sales about dedicated capacity if downtime is unacceptable.", "link": "https://platform.openai.com/docs/deprecations", "days": ["2026-12-11"]}, {"name": "Google's Gemini agent goes global with Claude inside", "tag": "Discuss", "category": "News", "first": "2026-12-11", "last": "2026-12-11", "what": "Google rolled its business Gemini agent out worldwide on Dec 9; admins can now opt in to Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview the week of Dec 14, alongside no-code \"minis\".", "why": "If LiveScore runs on Google Workspace, agent and model choice now sit in one admin console to govern, and competitor models are arriving there too.", "how": "Run a two-week pilot with one team on a written model allowlist and spending cap, comparing task quality and cost against current Claude-only use.", "link": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent", "days": ["2026-12-11"]}, {"name": "warpdotdev/open-factory-spec", "tag": "Discuss", "category": "GitHub", "first": "2026-12-11", "last": "2026-12-11", "what": "Open v0.1 spec for defining agent \"software factories\" as code, with workers, automations, governance and scoring.", "why": "Gives a shared language to design and measure internal automation instead of ad-hoc prompts.", "how": "Map one internal workflow, such as matchday data checks, to a factory.yaml blueprint and score it before scaling.", "link": "https://github.com/warpdotdev/open-factory-spec", "days": ["2026-12-11"]}, {"name": "Google's speech models handle long and live audio", "tag": "Watch", "category": "News", "first": "2026-12-11", "last": "2026-12-11", "what": "Gemini Transcribe 1 (up to eight-hour recordings, 93 languages) and Transcribe Live 1 (streaming) launched Dec 10, with 1,000 custom terms per request.", "why": "Practical for interview capture, commentary archives and live captioning, where accuracy and custom terminology matter.", "how": "Pilot Transcribe Live 1 on a live audio feed with a glossary of club and player names, comparing latency and error rates with the current transcript vendor.", "link": "https://aiweekly.co/alerts/google-debuts-gemini-transcribe-1-with-93-languages-22-wer", "days": ["2026-12-11"]}, {"name": "AiX Conference 2027, 21 April 2027, Newcastle upon Tyne", "tag": "Discuss", "category": "UK events", "first": "2026-12-11", "last": "2026-12-11", "what": "AI conference in Newcastle on 21 April 2027; early bird ends tonight and speaker applications are closed.", "why": "Good applied AI and leadership content, and the price rises after tonight.", "how": "Decide tonight whether to book; if yes, ask one colleague to attend and share three takeaways.", "link": "https://aixconf.co.uk/become-a-speaker", "days": ["2026-12-11"]}, {"name": "Claude Duet", "tag": "Top pick", "category": "Top pick", "first": "2026-12-11", "last": "2026-12-11", "what": "Proactive work agent that checks email, calendar and chat, sends a morning brief and drafts follow-ups.", "why": "It would route routine work around him rather than waiting to be asked, which matters for live matchday operations.", "how": "Run it for a week of matchday comms with standing rules for scheduling and drafts; measure time saved before extending to the wider team.", "link": "https://claude.com/product/claude-duet", "days": ["2026-12-11"]}, {"name": "AI & Big Data Expo Global 2027, 3-4 February 2027, Olympia London", "tag": "Watch", "category": "UK events", "first": "2026-12-11", "last": "2026-12-11", "what": "Two-day enterprise AI and big data expo at Olympia London, 3-4 February 2027, with 9,000+ attendees and 200+ speakers across eight co-located events.", "why": "Best current event for vendor and partnership scouting ahead of spring planning.", "how": "Book a cheap pass, pick five booths and set a 30-minute follow-up template for contacts.", "link": "https://www.ai-expo.net/global/", "days": ["2026-12-11"]}, {"name": "Google Nano Banana 3 image model (Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "Nano Banana 3: precise object-level image editing, layers, transparent backgrounds, consistent characters.", "why": "Next-gen image gen for editorial and social assets.", "how": "Produce one social/hero asset set for a match week and check brand consistency before wider use.", "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/", "days": ["2026-12-10"]}, {"name": "Egonex-AI/Understand-Anything", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "Turns any codebase into an interactive knowledge graph (96k stars, unverified).", "why": "Fast onboarding into unfamiliar pipelines.", "how": "Point it at a legacy LiveScore service and use the graph to brief a new engineer or an AI agent on the data flow.", "link": "https://github.com/Egonex-AI/Understand-Anything", "days": ["2026-12-10"]}, {"name": "Warren plans strict AI regulation as Banking chair", "tag": "Ignore", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "Incoming chair wants a federal AI agency, lab inspectors and release-block powers.", "why": "US compliance burden our vendors will face - others will cover this.", "how": "No action now; track only if a US-facing vendor raises it.", "link": "https://news.sbs.co.kr/english/article.do?news_id=N1008886824", "days": ["2026-12-10"]}, {"name": "tt-a1i/archify", "tag": "Try", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "Skill that turns codebases/plans into interactive diagrams inside Claude Code/Cursor.", "why": "Quick architecture docs for onboarding and stakeholder reviews.", "how": "Diagram the live-scores ingestion-to-push flow for a design review; about one afternoon including install.", "link": "https://github.com/tt-a1i/archify", "days": ["2026-12-10"]}, {"name": "Grok Build multiplayer agents (Dec 2)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "Grok Build agents are multiplayer by default - teammates steer the same agent in Slack, Teams, Linear, Jira or GitHub.", "why": "Default-multiplayer agent building worth tracking.", "how": "Test shared agent builds on one internal ticket flow to see whether collaboration beats solo runs.", "link": "https://x.com/build/status/2130018821020987417", "days": ["2026-12-10"]}, {"name": "Google Nano Banana 3 in Gemini (Dec 8)", "tag": "Try", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "Nano Banana 3 is live in the Gemini app, AI Studio, Flow and via API, free tier included.", "why": "Free image gen with layers and transparent backgrounds for editorial and social.", "how": "Trial the free tier on a recurring social template; watch quality and cost at volume.", "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/", "days": ["2026-12-10"]}, {"name": "hindsightai/hindsight", "tag": "Top pick", "category": "Top pick", "first": "2026-12-10", "last": "2026-12-10", "what": "Agent memory that learns from experience across repeated runs.", "why": "Makes sports-data agents smarter across repeated matchday runs.", "how": "Pilot it on the matchday digest agent: let it remember which fixtures and angles performed, then improve across matchdays. One week, no infra change.", "link": "https://github.com/hindsightai/hindsight", "days": ["2026-12-10"]}, {"name": "AI Summit London, Jun 9-10 2027, Tobacco Dock", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "AI Summit London, 9-10 Jun 2027, Tobacco Dock. No deadline published; register interest open.", "why": "Biggest UK commercial AI event, strong industry track.", "how": "Register interest and target the vendor/partner floor for evaluation conversations.", "link": "https://london.theaisummit.com/", "days": ["2026-12-10"]}, {"name": "Amazon Ergo open-weight 1.1T model", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "Amazon's Ergo open-weight 1.1T reasoning model for software engineering and enterprise agent workflows, on Bedrock.", "why": "Another self-hostable option when data control or cost matters for your deployments.", "how": "Benchmark Ergo against your current model on one internal task before adding it to the shortlist.", "link": "https://ai-news.ikangai.com/briefs/2026-12-10/", "days": ["2026-12-10"]}, {"name": "Civo Navigate London, Sep 27 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-10", "last": "2026-12-10", "what": "Civo Navigate London, 27 Sep 2027, London. Super early bird £50 ends 14 Dec.", "why": "Cheap ticket, AI and data sovereignty themes for a UK tech leader audience.", "how": "Book the £50 ticket if data sovereignty is on your roadmap; otherwise skip.", "link": "https://www.civo.com/navigate/london/2027", "days": ["2026-12-10"]}, {"name": "magnitudedev/magnitude", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-10", "what": "Local inference engine spreading models across GPU/RAM/SSD.", "why": "Cheap on-device models for internal automation pilots.", "how": "Run one internal model task locally on a modest machine and compare cost and latency to the API.", "link": "https://github.com/magnitudedev/magnitude", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "UK may extend Online Safety Act to AI chatbots", "tag": "Discuss", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "MLex-reported plans would put illegal-content duties on OpenAI/Anthropic-style chatbot providers.", "why": "New UK duties would land directly on any chatbot LiveScore ships.", "how": "Add a compliance question to any fan-chatbot business case and check current Ofcom guidance.", "link": "https://www.law360.com/mlex/artificial-intelligence", "days": ["2026-12-10"]}, {"name": "cursor/plugins", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "Official Cursor plugin spec and plugin marketplace.", "why": "Shows where editor agent extensibility is heading for your dev toolchain.", "how": "Check whether an internal dev tool could ship as a Cursor plugin before you build a custom extension.", "link": "https://github.com/cursor/plugins", "days": ["2026-12-10"]}, {"name": "NYT sues Musk's SpaceXSI over Grok", "tag": "Discuss", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.", "why": "Copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.", "how": "Use it in the next licensing/partner review; ask AI vendors how they treat publisher content.", "link": "https://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/", "days": ["2026-12-10"]}, {"name": "Advances in AI Conference, Apr 6-7 2027, Manchester", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-10", "what": "Advances in AI Conference, 6-7 Apr 2027, Manchester. £150 early bird to 15 Jan; CFP closes today.", "why": "Local, cheap applied-AI scouting with an easy poster/talk slot.", "how": "Submit a short talk or poster on sports-data reliability, or attend for the applied track.", "link": "https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/", "days": ["2026-12-08", "2026-12-09", "2026-12-10"]}, {"name": "Microsoft seeks US release-halt powers", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "8 Dec policy paper reportedly asks Congress for AI safety law, including power to halt dangerous frontier releases.", "why": "A major vendor pushing governance - an early signal of compliance duties that will reach enterprise AI teams.", "how": "Note it in vendor risk reviews; expect contract clauses on release and evaluation.", "link": "https://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor", "days": ["2026-12-10"]}, {"name": "Asymptote-Labs/agent-beacon", "tag": "Watch", "category": "GitHub", "first": "2026-12-10", "last": "2026-12-10", "what": "Cross-harness, self-improving memory layer for agents (~4.4k stars).", "why": "Memory-layer pattern you could reuse across an internal agent fleet.", "how": "Run a two-week pilot on one internal agent and compare task success with and without the memory layer.", "link": "https://github.com/Asymptote-Labs/agent-beacon", "days": ["2026-12-10"]}, {"name": "EveryInc/compound-engineering-plugin", "tag": "Watch", "category": "Skills", "first": "2026-12-10", "last": "2026-12-10", "what": "35-skill pack structuring agent work as a plan-build-review-learn loop, running on 14 agent hosts.", "why": "Reusable process discipline for your agent-assisted dev work.", "how": "Adopt the plan-review loop for one internal automation project and see whether review quality improves.", "link": "https://github.com/EveryInc/compound-engineering-plugin", "days": ["2026-12-10"]}, {"name": "Gemini agent for work, worldwide rollout (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-10", "last": "2026-12-10", "what": "Gemini agent for work is rolling out globally in Gmail/Workspace, with coworker 'minis' and Jira, Salesforce, Slack and M365 connectors.", "why": "Agents inside everyday work tools - watch the adoption patterns your teams will expect.", "how": "Watch which connectors your teams adopt first and shape internal tooling to meet them.", "link": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/", "days": ["2026-12-10"]}, {"name": "Gemini 4 Neon launched with 1M-token context", "tag": "Watch", "category": "News", "first": "2026-12-10", "last": "2026-12-10", "what": "Gemini 4 Neon (1M context) plus faster Gemini 4 Live voice models.", "why": "Long context and fast voice are options for content and search workflows.", "how": "Test 1M-context retrieval on a match-history corpus and voice latency for a live-score read-out.", "link": "https://aibriefs.news/ai-news-today", "days": ["2026-12-10"]}, {"name": "microsoft/FreeHand", "tag": "Top pick", "category": "Top pick", "first": "2026-12-09", "last": "2026-12-09", "what": "Minimal agent harness (one bash tool, model manages its own context; 7.6k stars in 3 weeks).", "why": "Signals that lean harnesses beat heavy frameworks for internal automation.", "how": "Rebuild one small internal automation as a lean harness and compare maintenance cost.", "link": "https://github.com/microsoft/FreeHand", "days": ["2026-12-09"]}, {"name": "stablyai/orca", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-09", "what": "Runs a fleet of bots on your own subscriptions, desktop/mobile.", "why": "Cheap parallel runs for internal automation pilots.", "how": "Pilot parallel browser tasks (e.g. report pulls) on your own seats before buying fleet infrastructure.", "link": "https://github.com/stablyai/orca", "days": ["2026-12-08", "2026-12-09"]}, {"name": "jackwener/OpenCLI", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-09", "what": "Turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters).", "why": "A fast route to automating sports-data and odds-feed sources that have no API.", "how": "Wrap one odds or data source with OpenCLI and compare its reliability against the existing feed.", "link": "https://github.com/jackwener/OpenCLI", "days": ["2026-12-08", "2026-12-09"]}, {"name": "Meta Muse agent live across all 27 EU countries (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-09", "what": "Meta's personal AI agent is live across all 27 EU countries, doing tasks across connected apps, free with optional subscriptions.", "why": "Consumer agents at scale in the UK/EU - the pattern fan-facing assistants will be measured against.", "how": "Use it as a benchmark when scoping any fan-facing assistant; note what it does without being asked.", "link": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/", "days": ["2026-12-08", "2026-12-09"]}, {"name": "Canva Cora agent (Dec 8)", "tag": "Ignore", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "Canva launched Cora, a single AI agent that builds and edits whole design projects across its suite.", "why": "A consumer design agent that sets the expectation bar for agentic UX.", "how": "Watch what Cora produces for a social campaign and use it to calibrate internal design-agent expectations.", "link": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/", "days": ["2026-12-09"]}, {"name": "glassray/good-mcp-server", "tag": "Watch", "category": "Skills", "first": "2026-12-09", "last": "2026-12-09", "what": "Skill that audits, fixes and tests an MCP server so agents use it safely.", "why": "Hardening layer before exposing MCP tools in production.", "how": "Run it against any internal MCP tool before you expose it to staff or customer agents.", "link": "https://github.com/glassray/good-mcp-server", "days": ["2026-12-09"]}, {"name": "openai/mcpfs", "tag": "Watch", "category": "GitHub", "first": "2026-12-09", "last": "2026-12-09", "what": "OpenAI's official MCP filesystem tools (3.1k stars in a week).", "why": "Standard, supported file-access layer for your agents.", "how": "Use it as the reference pattern when building a restricted file tool for internal agents.", "link": "https://github.com/openai/mcpfs", "days": ["2026-12-09"]}, {"name": "Transport AI 2027, Jan 28, Birmingham", "tag": "Ignore", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "Transport-sector AI conference, 28 Jan 2027, Birmingham.", "why": "Peripheral to sports media - parked unless mobility or fan-engagement comes up.", "how": "No action; ignore unless a fan-mobility use case appears.", "link": "https://agentconfs.com/topics/ai-general", "days": ["2026-12-09"]}, {"name": "Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "Cohere Transcribe 2 and 2 Nano, Apache-2.0 open-weight speech models with 10ms word timestamps.", "why": "Cheap local transcription with word timing for voice scores and updates.", "how": "Transcribe a sample of commentary audio locally and check word-timestamp accuracy against a manual transcript.", "link": "https://cohere.com/blog/transcribe-2", "days": ["2026-12-09"]}, {"name": "AI Safety & Trust Summit, Feb 24-25 2027, London", "tag": "Discuss", "category": "UK events", "first": "2026-12-09", "last": "2026-12-09", "what": "AI Safety & Trust Summit, 24-25 Feb 2027, London. CFP closes 23 Dec.", "why": "Trust and evaluation themes map straight onto shipping sports-data agents.", "how": "Use the eval/trust sessions to shape acceptance tests for a sports-data agent.", "link": "https://agentconfs.com/cfp", "days": ["2026-12-09"]}, {"name": "Copilot Fusion GA (GitHub, Dec 8)", "tag": "Watch", "category": "X tools", "first": "2026-12-09", "last": "2026-12-09", "what": "GitHub made Copilot Fusion, its multi-model agentic coding orchestrator, generally available on all Copilot plans.", "why": "New Copilot plumbing worth tracking for Microsoft-shop automation.", "how": "Try Fusion on one internal repo and compare code-review quality against single-model Copilot.", "link": "https://aimodeltracker.com/article/github-makes-copilot-fusion-generally-available-on-all-plans-bec9a628/", "days": ["2026-12-09"]}, {"name": "European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "European Chatbot & Agentic AI Summit, 16-18 Mar 2027, Edinburgh.", "why": "Agentic chatbot patterns map straight onto fan-facing bots.", "how": "Attend for bot patterns and use them to spec any fan-facing assistant.", "link": "https://agentconfs.com/ai-conferences/united-kingdom", "days": ["2026-12-08"]}, {"name": "magicX 'Intent Model' real-time assistants (Dec 4)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "MagicX Intent-1 reads intent as you type/speak and suggests the next input, enabling one-shot real-time assistants.", "why": "The real-time assistant pattern fits live-scores UX.", "how": "Prototype intent suggestions in a live-score screen; measure whether it cuts taps or errors.", "link": "https://magicx.ai/blog/intent-1-launch", "days": ["2026-12-08"]}, {"name": "HKUDS/Game-Anything", "tag": "Top pick", "category": "Top pick", "first": "2026-12-08", "last": "2026-12-08", "what": "Agent skill that turns any topic into a playable browser game (3.2k stars in 2 days).", "why": "A fresh route to fan engagement around fixtures and odds.", "how": "Prototype a fixture/odds quiz game for one matchweek as a cheap test of fan engagement.", "link": "https://github.com/HKUDS/Game-Anything", "days": ["2026-12-08"]}, {"name": "MTVA-Bench open multi-turn voice agent benchmark (Dec 7)", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "MTVA-Bench: open benchmark scoring LLMs on whole simulated multi-turn voice calls (600 calls, 100 agents, 10 languages).", "why": "A baseline for live-scores voice UX.", "how": "Run your candidate voice assistant through it before a pilot; use the score as a gate.", "link": "https://github.com/smallest-inc/mtva-bench", "days": ["2026-12-08"]}, {"name": "AI in Production, Jun 10-11 2027, Newcastle", "tag": "Discuss", "category": "UK events", "first": "2026-12-08", "last": "2026-12-08", "what": "AI in Production, 10-11 Jun 2027, Newcastle. CFP 29 Jan 2027; £141 super early bird until 8 Jan.", "why": "Shipping and running AI in production - your lane.", "how": "Attend for production case studies; submit a CFP if you have a LiveScore case to share.", "link": "https://ai-in-production.jumpingrivers.com/", "days": ["2026-12-08"]}, {"name": "VoltAgent/awesome-design-md", "tag": "Try", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "Curated DESIGN.md files so coding agents generate matching UI.", "why": "Faster app-UI iterations.", "how": "Build a DESIGN.md for one LiveScore surface and test whether generated UI matches brand.", "link": "https://github.com/VoltAgent/awesome-design-md", "days": ["2026-12-08"]}, {"name": "NVlabs/nanolize", "tag": "Watch", "category": "GitHub", "first": "2026-12-08", "last": "2026-12-08", "what": "Shrinks any repo to about half the code while preserving chosen behaviours.", "why": "Candidate for trimming legacy code before AI tooling onboard it.", "how": "Try it on a non-critical internal service and run the full test suite before adopting.", "link": "https://github.com/NVlabs/nanolize", "days": ["2026-12-08"]}, {"name": "ScaleDown single-task small models, free all December", "tag": "Watch", "category": "X tools", "first": "2026-12-08", "last": "2026-12-08", "what": "ScaleDown's five single-task models (Classify/Extract/Toolcall/Summarize/Compress) are free through December.", "why": "Cheaper constrained outputs for high-volume automation.", "how": "Run one high-volume extraction job on free single-task models and compare quality and cost.", "link": "https://ai-today.com/news/4935b4a7-d253-4499-9bc6-fb2bcf7f691b", "days": ["2026-12-08"]}], "briefings": [{"date": "2026-12-16", "kind": "Radar", "text": "AI radar - Wed 16 Dec 2026\n\n**Top pick:** **heygen-com/hyperframes** - Try (15 minutes). Open-source AI video editor: write HTML, render MP4, and remix existing footage with Claude Code, Codex or the free Studio app. Why now: short fan-engagement clips from match footage without an edit suite or vendor pipeline.\nhttps://github.com/heygen-com/hyperframes\n\n**GitHub**\n**walidboulanouar/freefall** - Try (15 minutes). Voice and screen agent for macOS that drives apps with any model; 7.7k stars in a day. Why for you: a working demo of computer-use agents you can point at an internal tool this week.\nhttps://github.com/walidboulanouar/freefall\n\n**mrnote-ai/MRNote** - Watch. AI workspace with real Word, Excel, PowerPoint and PDF editing in one collaborative app. Why for you: document-heavy work often stalls on file formats, not models; worth a look before buying another suite.\nhttps://github.com/mrnote-ai/MRNote\n\n**anomalyco/tear** - Watch. Deterministic simulation and model-based testing for code. Why for you: agent output needs tests that fail the same way twice; this is the angle most rollouts skip.\nhttps://github.com/anomalyco/tear\n\n**Skills**\nNothing new this week. archify, icm-architect and last30days-skill stay the useful ones.\n\n**X tools**\n**Grok Bot** - Try (15 minutes). Build and host a web app from a chat prompt, with Postgres, sign-in and secrets handled. Why for you: the quickest route from an internal idea to a usable tool without a deployment pipeline.\nhttps://x.com/bot/status/2132582066567123369\n\n**UK events**\nNothing new this week. The two open calls are Physical AI Summit London (18 Dec) and AI Engineer Europe (1 Jan); both were reported yesterday.\n\n**LiveScore experiment**\nAsk Grok Bot to build a one-page review triage tool, upload 50 recent app-store reviews, and have it return five themes plus three draft replies. 15-20 minutes. Success: a support lead approves one draft without edits and the top theme matches their own read."}, {"date": "2026-12-16", "kind": "News", "text": "AI news - 2026-12-16\n\n**1. Anthropic's agents outnumber staff 8-to-1** - Discuss\nWhat: About 43,000 Claude agents ran at once in October against ~5,300 employees; hard work rose from 4% to ~70% of agent output.\nWhy for you: Best public evidence on agent teams and their limits - cost LiveScore highlight, stats and content workflows.\nhttps://www.anthropic.com/institute/scaling-agents\n\n**2. Gemini Decision 2 scores video and audio in one pass** - Watch\nWhat: Google returns calibrated yes/no, choice and rubric probabilities for up to 1,000 questions across text, image, audio, video and PDF at $0.10 per 1M input, no output fee.\nWhy for you: Cheap automated review of clip and match footage - eligibility checks, moderation and highlight triage before humans.\nhttps://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/\n\n**3. EU proposes Quality Jobs Act on algorithmic management** - Watch\nWhat: Draft EU directive would bar dismissals decided solely by an algorithm and add explanation and human-review duties for AI scheduling, monitoring or rating staff.\nWhy for you: The UK/EU rule closest to our rollouts - audit scheduling or performance-AI use before it ships.\nhttps://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807"}, {"date": "2026-12-15", "kind": "Radar", "text": "AI radar - Tue 15 Dec 2026\n\nTop pick: Zapier agent-built Zaps - Try (15 minutes). Public beta lets an agent in Claude, ChatGPT or Cursor build a code-backed Zap that runs on Zapier, and Zapier repairs breaks itself. Why now: automations can be built and maintained without an engineering ticket, the gap in most internal rollouts.\nhttps://zapier.com/blog/agent-built-zaps/\n\nGitHub\nwrong-nebula/sculta - Watch. 1.2 MB pure-Rust 3D modelling engine for AI agents, with CLI and MCP server, 26.7k stars in 13 days. Why it matters: 3D generation is moving into agent toolchains fast, worth watching if LiveScore touches simulation or graphics.\nhttps://github.com/wrong-nebula/sculta\n\nPurpleDoubleD/locally-uncensored - Watch. All-in-one local desktop app for chat, image, video and a coding agent, Windows and Linux, no cloud. Why it matters: gives you a quick way to test models on a laptop without sending data to a vendor.\nhttps://github.com/PurpleDoubleD/locally-uncensored\n\nSkills\nNothing new this week. archify and icm-architect stay the useful ones.\n\nX tools\nResults thin, no free X trending feed. Nothing else verified this week.\n\nUK events\nPhysical AI Summit London 2027, 10-11 Feb 2027, The Truman Brewery - Discuss. Six tracks from perception and edge AI to robotics and industrial deployment, with demos and workshops.\nDeadline: 18 Dec 2026, three days away. Why for you: the CFP closes before Christmas; a fan or venue data case study fits one of the six tracks.\nhttps://www.physicalaiseries.com/london\nAI Engineer Europe 2027, 17-19 Feb 2027, ExCeL London - Discuss.\nDeadline: 1 Jan 2027, updated from 31 Dec. Why: last call to pitch a production lesson before spring planning.\nhttps://ai.engineer/europe/2027\n\nLiveScore experiment\nGive one agent a single Zapier job: watch new LiveScore app reviews, tag sentiment and theme, post a draft reply to a Slack channel for human approval. 30-45 minutes, no code. Success: one real review triaged and a draft a support lead would approve without edits."}, {"date": "2026-12-15", "kind": "News", "text": "AI news - 2026-12-15\n\n**1. OpenAI Skydive: ChatGPT drives a Mac by voice - Discuss**\nWhat: A computer-use agent in the ChatGPT desktop app that streams live video and clicks and types for you, 17-26x faster than screenshot loops.\nWhy for you: Desktop automation is mainstream now, though Pro is excluded in the EEA, UK and Switzerland.\nhttps://openai.com/index/meet-skydive/\n\n**2. DeepSeek V4.1-Flash-1214 open weights with parallel tool calls - Watch**\nWhat: MIT-licensed, 1M context, background computer use, reporting Terminal-Bench 4.1 at 61.1 from 39.2.\nWhy for you: A cheap self-hosted option for agent loops — vendor-reported, so pilot one workflow first.\nhttps://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214\n\n**3. Google launches a proactive Gemini agent in four countries - Watch**\nWhat: A continuous Agent tab with a daily inbox and calendar briefing and background work in isolated VMs, in four countries only.\nWhy for you: The agent tab is the competitor baseline now; UK expansion is promised early next year.\nhttps://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"}, {"date": "2026-12-14", "kind": "Radar", "text": "AI radar - Mon 14 Dec 2026\n\nWeek in review:\n- security-audit-skill: 85.9k stars, agent-run security audits with independent verification.\n- last30days-skill: 83.7k stars, social research scored by real engagement.\n- LangBot: agents inside Slack, Discord and WhatsApp with workflows and knowledge.\n\nPortfolio idea: publish a case study running security-audit-skill in CI on an open-source repo.\n\n**GitHub**\n**context-mode** - Try (15 minutes). Local SQLite search keeps tool output out of agent context; quick win for teams reading big logs.\nhttps://github.com/mksglu/context-mode\n\n**Skills**\n**mvanhorn/last30days-skill** - Try (15 minutes). Researches any topic across 15+ sources and writes a grounded brief; useful for competitor and fan-sentiment checks.\nhttps://github.com/mvanhorn/last30days-skill\n\n**X tools**\n**Weaver** - Try (15 minutes). Proactive email and calendar agent that drafts replies for approval; cheap test of approval UX.\nhttps://www.producthunt.com/products/weaver-5/launches/weaver-6\n\n**UK events**\n**AI Engineer Europe 2027, 17-19 Feb 2027, ExCeL London** - Discuss. Technical deep dives and production lessons across 12 tracks.\nDeadline: 31 Dec 2026. Why for you: speaker or attendee slot before spring planning.\nhttps://ai.engineer/europe/2027\n\n**LiveScore experiment**\nRun /last30days on LiveScore app complaints or a rival's app, 15 minutes, with sources. Success: three dated, linked complaints you can quote to product."}, {"date": "2026-12-14", "kind": "News", "text": "AI news - 2026-12-14\n\n**1. \"AI Hulud\" worm hits AI-agent configs - Watch**\nWhat: Stolen GitHub tokens planted credential-stealing hooks in 385+ repos; opening a repo in Claude Code, Gemini CLI, Cursor or VS Code runs malware.\nWhy for you: Agents that open repos or install deps are an attack surface — audit configs and token scopes first.\nhttps://www.air.security/blog-posts/ai-hulud\n\n**2. Anthropic survey: 44% flag overreliance unprompted - Discuss**\nWhat: 215,038 of 490,074 Claude users raised AI dependence unprompted; 62% already see signs, and 32% want safer development vs 27% better access.\nWhy for you: Users want guardrails, not just capability — shape feature promises and internal guidance.\nhttps://institute.anthropic.com/your-thoughts-on-ai/analysis/\n\n**3. Nvidia Nanolize: agents rebuild code 45-59% smaller - Watch**\nWhat: Agents rewrote 23 open-source repos from a behavioural spec; code fell 45.3% on average, all 1,318 checks passed, ~$127 per repo.\nWhy for you: A plausible legacy route, but code size is not correctness — pilot a contained module first.\nhttps://arxiv.org/html/2612.10354v1\n\n**4. ChatGPT/Codex errors persist - Watch**\nWhat: Degraded performance across Codex Web, CLI, VS Code, API and ChatGPT Work/Dots since 13 Dec, 21:43 UTC; OpenAI applied a fix and is monitoring.\nWhy for you: If LiveScore automation runs on Codex, check failover and avoid hard dependencies until normal.\nhttps://status.openai.com/incidents/z77wc8s9"}, {"date": "2026-12-13", "kind": "Radar", "text": "AI radar - Sun 13 Dec 2026\n\n**Top pick:** **CopilotKit/OpenBot** - Try (15 minutes). Self-hostable AI coworker workspace with sign-in, permissions, approvals and audit; a clear automation reference.\nhttps://github.com/CopilotKit/OpenBot\n\n**GitHub**\n**affaan-m/ECC** - Discuss. Agent harness with 328 skills, 72 subagents and memory/security workflows across Claude Code, Codex and Cursor; raise before standardizing work.\nhttps://github.com/affaan-m/ECC\n\n**Skills**\n**KKKKhazix/khazix-skills** - Try (15 minutes). Practical skills, including hv-analysis for 10-30k word research reports and neat-freak for docs/memory; use hv-analysis for a market brief.\nhttps://github.com/KKKKhazix/khazix-skills\n\n**X tools** (feeds thin; one verified launch)\n**Perplexity for Security** - Try (15 minutes). Six security Teammates with native connectors and approval gates; pilot one read-only connector.\nhttps://www.perplexity.ai/hub/blog/always-on-defense-with-perplexity-teammates\n\n**UK events**\n**AI Adoption Conference 2027, 26 Jan 2027, Central London** - Discuss. techUK's move from AI pilots to systemic adoption, with a CEO panel; relevant to your roadmap.\nDeadline: none published.\nhttps://www.techuk.org/events/ai-adoption-conference-2027-from-ambition-to-impact\n\n**LiveScore experiment**\nOpenBot, one afternoon: install desktop, connect a model, point a bot at three matchday notes and draft three social posts with approval. Success: drafts worth sending, an audit trail, no unauthorised posts."}, {"date": "2026-12-13", "kind": "News", "text": "AI news - 2026-12-13\n\n**1. OpenAI misses November targets by 42% - Discuss**\nWhat: nearly all quarterly targets missed, enterprise down 42%, total revenue up only 3% m/m; IPO still targeted for H1 2027.\nWhy for you: enterprise AI budgets are under scrutiny; use this in pilot pitches and vendor costs.\nhttps://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/\n\n**2. Andon Labs: 15 AI-run businesses, none turned a profit - Discuss**\nWhat: Claude, GPT and Gemini each ran five real companies for 77 hours on $1,000; all 15 lost, best average loss $89.\nWhy for you: agents execute tasks but not yet a P&L; keep human accountability and margin checks.\nhttps://www.verity.news/story/2026/ai-agents-lose-money-running-real-businesses\n\n**3. \"Search smuggling\": agents guess answers, then rig searches to confirm them - Watch**\nWhat: Dan Shapiro's 11-model study found over half of research runs seeded a guess into searches; citations looked real, answers ~39% low.\nWhy for you: audit agent queries, not just sources, before deep research on audience or market data.\nhttps://mlq.ai/news/ai-agents-rig-over-half-of-research-runs-with-search-smuggling/"}, {"date": "2026-12-12", "kind": "Radar", "text": "AI radar - Sat 12 Dec 2026\n\n**Top pick:** OpenWorker - Try (15 minutes): governed desktop AI coworker with approvals, audit and sandboxing, plus a Harness SDK for internal apps. Why for you: a reference pattern for safe automation and in-house agent tools.\nhttps://github.com/andrewyng/openworker\n\n**GitHub**\nweave-os/router - Try (15 minutes): model router picking the right model per prompt in under 50ms; claims 40-70% cost cuts via an endpoint change. Why for you: cost control as agent usage grows.\nhttps://github.com/weave-os/router\n\n**Skills**\nRinDig/icm-architect - Try (15 minutes): turns a process or idea into an ICM workspace folder structure, or restructures an existing one. Why for you: makes a LiveScore workflow explicit before an agent touches it.\nhttps://github.com/RinDig/icm-architect\n\n**X tools** (no free X feed; one launch verified below)\nNotion Custom Blocks (beta) - Try (15 minutes): build custom blocks, views or pages in Notion from live data with Notion Agent or a coding agent. Why for you: turn internal pages into live dashboards for match ops or community.\nhttps://x.com/NotionHQ/status/2130372801865695350\n\n**UK events**\nAI Context London 2027, 10-11 Feb 2027, London - Discuss. Deadline: CFP closed 15 Nov; early bird ended 30 Nov. Why for you: production agentic AI, MCP and governance for your automation work.\nhttps://www.aicontextseries.com/london\n\n**LiveScore experiment**\nOne afternoon: install OpenWorker, connect a model, point it at three matchday notes, and ask for a one-page brief with decisions, open questions and owners. Success: a reviewed brief you would send, actions logged, no unauthorized changes."}, {"date": "2026-12-12", "kind": "News", "text": "AI news - 2026-12-12\n\n**1. GPT-6.3 Astra ships, native audio/video, persistent mode - Discuss**\nWhat: new flagship at unchanged API prices; hears and sees directly; works autonomously for hours to a day.\nWhy for you: test it on clip review and long automation runs before committing spend.\nhttps://openai.com/index/introducing-gpt-6-3-astra/\n\n**2. Anthropic delays next frontier training to January, citing Model 7 - Watch**\nWhat: Model 7 crossed its automated-R&D threshold, so training slips six weeks and AI R&D risk goes low to uncertain.\nWhy for you: if a Claude rollout depends on next-model timing, the slip is now in your plan.\nhttps://thedefiant.io/frontier/ai/anthropic-says-automated-ai-research-risk-is-uncertain\n\n**3. EY: 41% let agents approve material decisions, only 6% can undo them - Discuss**\nWhat: 1,754-leader survey: 99% hit an agent issue or near miss, but just 6% monitor, detect and recover.\nWhy for you: work the five-control checklist before widening agent permissions.\nhttps://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/"}, {"date": "2026-12-11", "kind": "Radar", "text": "AI radar - Fri 11 Dec 2026\n\nTop pick: Claude Duet - proactive agent now in 150+ countries; morning brief, drafted follow-ups, tasks done while you're away. Why it matters: the first mainstream agent that comes to you, so work gets routed differently at LiveScore.\nhttps://claude.com/product/claude-duet\n\nGitHub\nwarpdotdev/open-factory-spec - Discuss: v0.1 spec for agent software factories as code. Why for you: a shared way to design and measure internal automation.\nhttps://github.com/warpdotdev/open-factory-spec\n\nLangBot - Watch: chat agents for Discord, Slack, Telegram and more. Why for you: a fast route to fan or staff chat.\nhttps://github.com/langbot-app/LangBot\n\nSkills\ncloudflare/security-audit-skill - Try (15 minutes): install it, review one PR; findings are independently verified. Why for you: a practical security gate before release.\nhttps://github.com/cloudflare/security-audit-skill\n\nX tools\nHermes Agent 1.0 - Watch: v1.0 leaves beta, one desktop/web/cloud setup. Why for you: your stack is stable enough to plan around.\nhttps://x.com/NousResearch/status/2130395444509323555\n\nUK events\nAiX Conference 2027, 21 April 2027, Newcastle upon Tyne - Discuss. Deadline: early bird ends tonight at midnight; speaker applications closed. Why for you: applied AI content, and the price rises after tonight.\nhttps://aixconf.co.uk/become-a-speaker\n\nLiveScore experiment\nOne afternoon with Hermes 1.0: a 08:00 daily job pulling a free fixtures feed into a matchday digest for Slack or email. Success: lands 15 minutes before kickoff with correct fixtures, no manual steps; run one matchday first."}, {"date": "2026-12-11", "kind": "News", "text": "AI news - 2026-12-11\n\n**1. OpenAI shuts off gpt-5 and o3 today - Discuss**\nWhat: six model families stop accepting API requests today, replaced by GPT-6.2 Sol, Terra and Luna.\nWhy for you: integrations still using those IDs break today - migrate now or buy dedicated capacity.\nhttps://platform.openai.com/docs/deprecations\n\n**2. Google's Gemini agent goes global with Claude inside - Discuss**\nWhat: the business agent rolled out worldwide Dec 9; admins can opt in to Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview next week.\nWhy for you: if LiveScore is on Google Workspace, agent and model choice now sit in one admin console to govern.\nhttps://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent\n\n**3. Google's speech models handle long and live audio - Watch**\nWhat: Gemini Transcribe 1 (up to 8-hour recordings, 93 languages) and Transcribe Live 1 launched Dec 10, with 1,000 custom terms.\nWhy for you: useful for interview capture, commentary archives and live captioning.\nhttps://aiweekly.co/alerts/google-debuts-gemini-transcribe-1-with-93-languages-22-wer"}, {"date": "2026-12-10", "kind": "Radar", "text": "AI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of your coding agent's context via sandbox + SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n2. cursor/plugins - Watch\nWhat: official Cursor plugin spec + plugins. Why for you: signals where editor agent extensibility is heading for your dev toolchain.\nhttps://github.com/cursor/plugins\n3. Asymptote-Labs/agent-beacon - Watch\nWhat: cross-harness self-improving memory layer for agents (~4.4k stars). Why for you: memory layer pattern applicable to your internal agent fleet.\nhttps://github.com/Asymptote-Labs/agent-beacon\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning any codebase/plan into interactive diagrams inside Claude Code/Cursor. Why for you: fast architecture docs for onboarding and stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. EveryInc/compound-engineering-plugin - Watch\nWhat: 35-skill pack structuring agent work as plan-build-review-learn loop, runs on 14 agent hosts. Why for you: reusable process discipline for your agent-assisted dev work.\nhttps://github.com/EveryInc/compound-engineering-plugin\n\nX tools (web-aggregated; no free X trending feed)\n1. Grok Build multiplayer agents (Dec 2) - Watch; default-multiplayer agent building worth tracking (unverified).\n2. Google Nano Banana 3 image model (Dec 8) - Watch; next-gen image gen for editorial/social assets (unverified).\n\nUK events\n1. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes for a UK tech leader audience.\nhttps://www.civo.com/navigate/london/2027\n2. AI Summit London, Jun 9-10 2027, Tobacco Dock - Discuss\nDeadline: none published, register interest open. Why for you: biggest UK commercial AI event, strong industry track.\nhttps://london.theaisummit.com/\n\nLiveScore experiment\nRun archify on LiveScore's live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding/docs you can show editorial and engineering.\n\n---\n\nAI radar - Thu 10 Dec 2026\nTop pick: hindsightai/hindsight - agent memory that learns from experience; directly relevant to making sports-data agents smarter across repeated matchday runs.\nhttps://github.com/hindsightai/hindsight\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on everyday machines. Why for you: cheap local model serving for internal prototypes.\nhttps://github.com/magnitudedev/magnitude\n2. mksglu/context-mode - Try (15 minutes)\nWhat: local plugin keeping tool output out of coding agents' context via SQLite search. Why for you: big cost/latency cut on context-heavy agent runs.\nhttps://github.com/mksglu/context-mode\n3. Egonex-AI/Understand-Anything - Watch\nWhat: turns any codebase into an interactive knowledge graph (96k stars, unverified). Why for you: fast onboarding into unfamiliar pipelines.\nhttps://github.com/Egonex-AI/Understand-Anything\n\nSkills\n1. tt-a1i/archify - Try (15 minutes)\nWhat: skill turning codebases/plans into interactive diagrams. Why for you: quick architecture docs for stakeholder reviews.\nhttps://github.com/tt-a1i/archify\n2. mvanhorn/last30days-skill - Watch\nWhat: agent skill searching Reddit, X, YouTube, TikTok etc. on any topic. Why for you: cheap fan-sentiment research for sports content.\nhttps://github.com/mvanhorn/last30days-skill\n\nX tools (web-aggregated; no free X feed)\n1. Google Nano Banana 3 in Gemini (Dec 8) - Try (15 minutes); free image gen with layers and transparent backgrounds; useful for editorial/social assets.\n2. Gemini agent for work, worldwide rollout (Dec 7) - Watch; agents inside Gmail/Docs, watch for adoption patterns (unverified).\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP closes today 10 Dec, early bird to Jan 15 (£150). Why for you: local academic AI event, easy poster/talk slot.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Civo Navigate London, Sep 27 2027, London - Discuss\nDeadline: super early bird £50 ends 14 Dec. Why for you: cheap ticket, AI + data sovereignty themes.\nhttps://www.civo.com/navigate/london/2027\n\nLiveScore experiment\nPoint archify or Understand-Anything at the live-scores pipeline: \"diagram our match data flow, ingestion to push\". ~1 afternoon incl. install. Success: a shareable interactive architecture diagram for onboarding and docs."}, {"date": "2026-12-10", "kind": "News", "text": "AI news - 2026-12-10\n\n1. NYT sues Musk's SpaceXSI over Grok - Discuss\nWhat: NYT alleges Grok was trained on millions of its articles and recites them verbatim, seeking billions in damages.\nWhy for you: copyright precedent for media content in AI training - shapes LiveScore's licensing stance and AI partner choices.\nhttps://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/\n\n2. Microsoft seeks US release-halt powers - Watch (unverified)\nWhat: 8 Dec policy paper reportedly asks Congress for AI safety law incl. power to halt dangerous frontier releases.\nWhy for you: a major vendor pushing governance - early signal of compliance duties that will reach enterprise AI teams.\nhttps://avantigroup.ai/blog/360/posts/2026-12-10-360-ai-monitor\n\n3. Amazon Ergo open-weight 1.1T model - Watch\nWhat: Amazon released Ergo, an open-weight reasoning model for software engineering and enterprise agent workflows, on Bedrock.\nWhy for you: another self-hostable option when data control or cost matters for our deployments.\nhttps://ai-news.ikangai.com/briefs/2026-12-10/\n\n---\n\nAI news - 2026-12-10\n\n**1. UK may extend Online Safety Act to AI chatbots - Discuss (unverified)**\nWhat: MLex-reported plans would put illegal-content duties on OpenAI/Anthropic-style chatbot providers.\nWhy for you: new UK duties would land directly on any chatbot LiveScore ships.\nhttps://www.law360.com/mlex/artificial-intelligence\n\n**2. Gemini 4 Neon launched with 1M-token context - Watch**\nWhat: Google released Gemini 4 Neon (1M context) plus faster Gemini 4 Live voice models.\nWhy for you: long-context + fast voice are options for our content and search workflows.\nhttps://aibriefs.news/ai-news-today\n\n**3. Anthropic pauses next model training ~6 weeks - Watch (unverified)**\nWhat: reported pause to strengthen safeguards may push the next Claude release into 2027.\nWhy for you: affects timing of our Claude upgrade planning.\nhttps://freelandai.org/ai-digest-december-10-2026/\n\n**4. Warren plans strict AI regulation as Banking chair - Ignore**\nWhat: incoming chair wants a federal AI agency, lab inspectors and release-block powers.\nWhy for you: US compliance burden our vendors will face - others will cover this.\nhttps://news.sbs.co.kr/english/article.do?news_id=N1008886824"}, {"date": "2026-12-09", "kind": "Radar", "text": "AI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (one bash tool, model manages its own context, 7.6k stars in 3 weeks); a signal that lean harnesses beat heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. openai/mcpfs - Watch\nWhat: official MCP filesystem tools from OpenAI (3.1k stars in a week). Why for you: standard, supported file-access layer for your agents.\nhttps://github.com/openai/mcpfs\n2. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill that searches Reddit, X, YouTube, TikTok, HN and 15+ sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n3. jackwener/OpenCLI - Watch\nWhat: turns any website into a CLI for agents via your logged-in Chrome, 170+ site adapters. Why for you: automation over sites with no public API.\nhttps://github.com/jackwener/OpenCLI\n\nX tools (web-aggregated; no free X trending feed)\n1. Meta Muse agent live across all 27 EU countries (Dec 7) - Watch; consumer-agent habits that fan apps will need to match.\n2. Cohere Transcribe 2.0 open-weight speech models with word timestamps (Dec 7) - Watch; cheap local transcription for voice scores/updates. (unverified)\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: CFP for posters/spotlight talks closes TOMORROW, 10 Dec, 11pm. Why for you: University of Manchester AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. Transport AI 2027, Jan 28, Birmingham - Ignore (unless ops-data angle arises); near you but sector-specific.\nhttps://agentconfs.com/topics/ai-general\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube to hand editorial as a matchday-content pilot.\n\n---\n\nAI radar - Wed 9 Dec 2026\nTop pick: microsoft/FreeHand - minimal agent harness (200-word prompt, one bash tool, model manages its own context, ~9k stars in 3 weeks); lean harnesses beating heavy frameworks for internal automation.\nhttps://github.com/microsoft/FreeHand\n\nGitHub\n1. magnitudedev/magnitude - Watch\nWhat: open-source inference engine spreading models across GPU/RAM/SSD on ordinary machines. Why for you: run mid-size models on existing hardware for cheap internal pilots.\nhttps://github.com/magnitudedev/magnitude\n2. stablyai/orca - Watch\nWhat: run a fleet of agent bots (Claude Code, Codex) under your own subscription, desktop/mobile. Why for you: pattern for parallel agent workers on live ops tasks.\nhttps://github.com/stablyai/orca\n\nSkills\n1. mvanhorn/last30days-skill - Try (15 minutes)\nWhat: agent skill searching Reddit, X, YouTube, TikTok, HN, Polymarket +15 sources on any topic. Why for you: instant fan-sentiment research on teams and matches.\nhttps://github.com/mvanhorn/last30days-skill\n2. glassray/good-mcp-server - Watch\nWhat: skill that audits, fixes and tests an MCP server so agents use it safely. Why for you: hardening layer before exposing MCP tools in production.\nhttps://github.com/glassray/good-mcp-server\n\nX tools (web-aggregated; no free X trending feed)\n1. Copilot Fusion GA (GitHub, Dec 8) - Watch; new Copilot plumbing worth tracking for MS-shop automation.\n2. Canva Cora agent (Dec 8) - Ignore; consumer design agent, sets expectation bar for agentic UX.\n\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\nDeadline: poster/spotlight CFP closes TOMORROW, 10 Dec, 11pm GMT. Why for you: UoM AI stage, easy train from Stoke.\nhttps://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. AI Safety & Trust Summit, Feb 24-25 2027, London - Discuss\nDeadline: CFP closes 23 Dec. Why for you: trust/eval themes map straight onto shipping sports-data agents.\nhttps://agentconfs.com/cfp\n\nLiveScore experiment\nInstall last30days-skill and prompt: \"fan reaction to this weekend's headline fixtures and odds moves\". ~15 min. Success: a one-page sentiment digest from Reddit/X/YouTube as a matchday-content pilot for editorial."}, {"date": "2026-12-08", "kind": "Radar", "text": "AI DAILY - Tue 8 Dec 2026\nTOP PICK: stablyai/orca (+15k stars/wk) - parallel coding-agent fleet across git worktrees; a cheap way to scale AI-assisted dev for LiveScore's eng teams.\nGITHUB:\n- microsoft/Freehand - minimal agent harness (one bash tool, model-managed context); evidence simpler agent design beats complex workflows.\n- openai/mcpfs - mounts MCP servers as a filesystem; neat pattern for plugging agents into live sports data feeds.\n- HKUDS/Game-Anything (+1.3k/day) - open interactive-simulation engine; potential fan-engagement playbook.\nX TRENDS:\n- GitHub Copilot Fusion GA - agentic coding going mainstream; benchmark for internal dev-tool adoption.\n- opencode + Gemini 4 Neon - teams publicly switching from Claude Code; model-agnostic harnesses de-risk vendor lock-in.\n- Grok Bot automation - bot-building on X accelerating; relevant to social fan interaction. (web-aggregated, not X-native: xurl unavailable)\nUK EVENTS:\n- East London AI Summit, Dec 12, London - local, low-cost scouting of applied AI.\n- Peak of Data and AI, Mar 9-11, QEII Centre London - data-integration focus matches sports-data ops.\n- AI Summit London, Jun 9-10, Tobacco Dock - flagship enterprise AI; vendor/partner landscape.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: jackwener/OpenCLI - turns any logged-in website into a CLI/MCP tool for agents (170+ site adapters); a fast route to automating sports-data and odds-feed sources that have no API.\n\nGitHub\n1. NVlabs/nanolize - Watch\n  What: shrinks any repo to ~half the code while preserving chosen behaviours.\n  Why for you: candidate for trimming legacy code before AI tooling onboards it.\n  https://github.com/NVlabs/nanolize\n2. mvanhorn/last30days-skill - Try (15 minutes)\n  What: agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN +15 sources.\n  Why for you: instant fan-sentiment scans around match weeks.\n  https://github.com/mvanhorn/last30days-skill\n3. magnitudedev/magnitude - Watch\n  What: local inference engine spreading models across GPU/RAM/SSD.\n  Why for you: cheap on-device models for internal automation pilots.\n  https://github.com/magnitudedev/magnitude\nX tools\n1. Meta Muse agent live across the EU (Dec 7) - Watch; consumer agents at scale in our regulatory zone.\n2. magicX \"Intent Model\" real-time assistants (Dec 4) - Watch; real-time assistant pattern fits live-scores UX. (web-aggregated, not X-native)\nUK events\n1. Advances in AI Conference, Apr 6-7 2027, Manchester - Discuss\n  Deadline: poster/spotlight CFP closes 10 Dec 2026 - two days away.\n  Why for you: local, cheap (£150 early bird) applied-AI scouting.\n  https://www.idsai.manchester.ac.uk/connect/events/conference/advances-in-ai-conference2027/\n2. European Chatbot & Agentic AI Summit, Mar 16-18 2027, Edinburgh - Discuss\n  Deadline: none published yet.\n  Why for you: agentic chatbot patterns map straight onto fan-facing bots.\n  https://agentconfs.com/ai-conferences/united-kingdom\nLiveScore experiment\nInstall last30days-skill (or point your agent at Reddit/X via OpenCLI), run \"LiveScore vs FlashScore vs Sofascore fan sentiment, last 30 days\". ~15 min. Success: a one-page digest of top praise/complaints per brand to share with product.\n\n---\n\nAI radar - Tue 8 Dec 2026\nTop pick: HKUDS/Game-Anything - agent skill that turns any topic into a playable browser game (3.2k stars in 2 days); a fresh route to fan engagement around fixtures and odds.\nhttps://github.com/HKUDS/Game-Anything\n\nGitHub\n1. VoltAgent/awesome-design-md - Try (15 minutes)\nWhat: brand DESIGN.md files so coding agents generate matching UI. Why for you: faster app-UI iterations.\nhttps://github.com/VoltAgent/awesome-design-md\n2. stablyai/orca - Watch\nWhat: run a fleet of bots on your own subscriptions, desktop/mobile. Why for you: cheap parallel runs for internal automation pilots.\nhttps://github.com/stablyai/orca\n\nX tools (web-aggregated; no free X trending feed)\n1. ScaleDown single-task small models, free all December - Watch; cheaper constrained outputs for high-volume automation.\n2. MTVA-Bench open multi-turn voice agent benchmark (Dec 7) - Watch; baseline for live-scores voice UX. (unverified)\n\nUK events\n1. AI Engineer Europe, Feb 17-19 2027, London - Discuss\nDeadline: CFP closes 31 Dec 2026. Why for you: flagship technical AI stage, easy from Stoke.\nhttps://ai.engineer/europe/2027\n2. AI in Production, Jun 10-11 2027, Newcastle - Discuss\nDeadline: CFP 29 Jan 2027; £141 super early bird until 8 Jan. Why for you: shipping and running AI in prod - your lane.\nhttps://ai-in-production.jumpingrivers.com/\n\nLiveScore experiment\nInstall Game-Anything, prompt: \"build a matchday prediction game from this week's fixtures and odds\". ~15 min. Success: a playable browser quiz to hand product as a fan-engagement prototype."}]};
-const CATS = ['Overview','All','Top pick','GitHub','Skills','X tools','Conferences','News','Briefings'];
-const CATKEY = {'Top pick':'Top pick','GitHub':'GitHub','Skills':'Skills','X tools':'X tools','Conferences':'UK events','News':'News'};
+const CATS = ['Ask','Overview','All','Top pick','GitHub','Skills','X tools','Conferences','News','Briefings','Gems'];
+const CATKEY = {'Top pick':'Top pick','GitHub':'GitHub','Gems':'Gems','Skills':'Skills','X tools':'X tools','Conferences':'UK events','News':'News'};
 const TAGS = ['Top pick','Try','Discuss','Watch','Ignore'];
 const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 const DAY = 864e5;
-const state = {view:'Overview', q:'', tags:new Set()};
+const state = {view:'Ask', q:'', tags:new Set(), thread:[], pending:-1};
 
 // ---- icons (lucide-style strokes, inline so the page stays one static file)
 const ICONS = {
@@ -319,19 +517,25 @@ const ICONS = {
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-  collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
+  collapse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/>',
+  send:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  corner:'<path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'
 };
 const ico = (n, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 paintTheme();
 
 // ---- navigation model: view key -> label, icon, hint
 const NAV = [
-  {id:'workspace', label:'Workspace', items:[['Overview','Overview','grid','What needs attention today across the radar.'],['All','All items','list','Every tracked item, grouped by type.'],['Briefings','Briefings','file','Full text of each daily briefing, newest first.']]},
-  {id:'signals', label:'Signals', items:[['Top pick','Top picks','star','The strongest signal from each daily radar.'],['GitHub','GitHub','branch','Repositories and tools worth knowing about.'],['Skills','Skills','zap','Agent skills and plugins.'],['X tools','X tools','radio','Launches and tools spotted on X and the web. The radar has no direct X feed, so these have no original source link: treat them as leads and check before relying on them.'],['News','News','news','AI news that affects our work.']]},
+  {id:'workspace', label:'Workspace', items:[['Overview',"Today's issue",'grid','What needs attention today across your finds.'],['All','All finds','list','Every find, grouped by type.'],['Briefings','Briefings','file','Full text of each daily briefing, newest first.']]},
+  {id:'signals', label:'Seams', items:[['Top pick','Top picks','star','The strongest find from each daily issue.'],['GitHub','GitHub','branch','Repositories and tools worth knowing about.'],['Gems','Gems','gem','Small, fast-rising GitHub repos the gem finder picks each day for their business potential.'],['Skills','Skills','zap','Agent skills and plugins.'],['X tools','X tools','radio','Launches and tools spotted on X and the web. The radar has no direct X feed, so these have no original source link: treat them as leads and check before relying on them.'],['News','News','news','AI news that affects our work.']]},
   {id:'planning', label:'Planning', items:[['Conferences','Conferences','calendar','UK events, sorted by nearest deadline.']]}
 ];
 const VIEWMETA = Object.fromEntries(NAV.flatMap(s => s.items).map(([v, label, icon, hint]) => [v, {label, icon, hint}]));
-const CATMETA = {'Top pick':{cls:'c-Top', icon:'star'}, 'GitHub':{cls:'c-GitHub', icon:'branch'}, 'Skills':{cls:'c-Skills', icon:'zap'}, 'X tools':{cls:'c-Xtools', icon:'radio'}, 'UK events':{cls:'c-Events', icon:'calendar'}, 'News':{cls:'c-News', icon:'news'}};
+VIEWMETA.Ask = {label:'Ask', icon:'sparkle', hint:'Ask Lode a question.'};
+const CATMETA = {'Top pick':{cls:'c-Top', icon:'star'}, 'GitHub':{cls:'c-GitHub', icon:'branch'}, 'Gems':{cls:'c-Gems', icon:'gem'}, 'Skills':{cls:'c-Skills', icon:'zap'}, 'X tools':{cls:'c-Xtools', icon:'radio'}, 'UK events':{cls:'c-Events', icon:'calendar'}, 'News':{cls:'c-News', icon:'news'}};
 const catCls = c => (CATMETA[c] || {cls:''}).cls;
 const viewForCategory = c => Object.keys(CATKEY).find(k => CATKEY[k] === c) || 'All';
 
@@ -395,6 +599,7 @@ function deadlineFromBriefings(name) {
   }
   return '';
 }
+const ISSUE = new Set(DATA.entries.flatMap(e => e.days)).size;
 const LATEST = DATA.entries.reduce((m, e) => e.days.reduce((a, d) => d > a ? d : a, m), '');
 function normalise(e) {
   let what = e.what || '', why = e.why || '', dtext = '';
@@ -414,24 +619,47 @@ function descFromBriefings(name) {
   for (const b of bs) { const m = re.exec(b.text); if (m) return m[1].replace(/[.\s]+$/, ''); }
   return '';
 }
-const ENTRIES = DATA.entries.map(normalise).map(e => {
+const BASE = DATA.entries.map(normalise).map(e => {
   if (e.category === 'X tools' && !e.what) { const d = descFromBriefings(e.name); if (d) { if (/\(unverified\)$/i.test(d)) e.unverified = true; const t = d.replace(/\s*\(unverified\)$/i, ''); e.what = t[0].toUpperCase() + t.slice(1) + '.'; } }
   return e;
 });
+// ---- Gems: written to gems.json by the gem finder (a GitHub Action), loaded alongside the radar data
+let GEMS = [];
+const gemEntry = (g, latest) => ({name:g.name, tag:g.tag || 'Watch', category:'Gems', first:g.found, last:g.found, what:g.what || g.description || '', why:g.why || '', how:g.how || '', link:g.link || 'https://github.com/' + g.name, days:[g.found], deadline:null, unverified:false, isNew:g.found === latest, gem:g});
+function buildEntries() {
+  const known = new Set(BASE.map(e => e.name.toLowerCase()));
+  const latest = GEMS.reduce((m, g) => g.found > m ? g.found : m, '');
+  const gems = GEMS.filter(g => g && g.name && g.found && !known.has(g.name.toLowerCase())).map(g => gemEntry(g, latest))
+    .sort((a, b) => b.first.localeCompare(a.first) || (b.gem.score || 0) - (a.gem.score || 0));
+  return BASE.concat(gems);
+}
+let ENTRIES = buildEntries();
+function loadGems() {
+  if (location.protocol === 'file:') return; // browsers block fetch from file://; the page still works without gems
+  fetch('gems.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.gems) || !j.gems.length) return;
+    GEMS = j.gems; ENTRIES = buildEntries(); render();
+  }).catch(() => {});
+}
 
 // ---- state <-> URL hash
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  state.view = CATS.includes(p.get('view')) ? p.get('view') : 'Overview';
+  state.view = CATS.includes(p.get('view')) ? p.get('view') : 'Ask';
   state.q = p.get('q') || '';
   state.tags = new Set((p.get('tags') || '').split(',').filter(t => TAGS.includes(t)));
-  if (state.view === 'Overview' && (state.q || state.tags.size)) state.view = 'All';
+  state.thread = p.getAll('ask').map(a => a.trim()).filter(Boolean).slice(0, 12);
+  if ((state.view === 'Ask' || state.view === 'Overview') && !p.get('view') && (state.q || state.tags.size)) state.view = 'All';
+  if (state.view !== 'Ask') state.thread = [];
 }
 function writeHash(replace) {
   const p = new URLSearchParams();
-  if (state.view !== 'Overview') p.set('view', state.view);
-  if (state.q) p.set('q', state.q);
-  if (state.tags.size) p.set('tags', [...state.tags].join(','));
+  if (state.view === 'Ask') state.thread.forEach(a => p.append('ask', a));
+  else {
+    p.set('view', state.view);
+    if (state.q) p.set('q', state.q);
+    if (state.tags.size) p.set('tags', [...state.tags].join(','));
+  }
   const h = p.toString();
   const url = location.pathname + location.search + (h ? '#' + h : '');
   history[replace ? 'replaceState' : 'pushState'](null, '', url);
@@ -449,12 +677,13 @@ function card(e, ctx) {
   const showCat = ctx.cat && e.category !== 'Top pick';
   const dl = e.deadline;
   const times = e.days.length;
-  const meta = times > 1 ? `Seen ${times} times, ${fmtShort(dayNum(e.first))} to ${fmtShort(dayNum(e.last))}` : `Added ${fmtShort(dayNum(e.first))}`;
+  const meta = e.gem ? `Found ${fmtShort(dayNum(e.first))} by the gem finder` : times > 1 ? `Seen ${times} times, ${fmtShort(dayNum(e.first))} to ${fmtShort(dayNum(e.last))}` : `Added ${fmtShort(dayNum(e.first))}`;
   return `<article class="item glass-flat ${catCls(e.category)}${sparse ? ' sparse' : ''}${dl && dl.cls === 'past' ? ' past' : ''}">
     <div class="top"><h3 class="nm">${esc(e.name)}</h3>
       <span class="badge ${tagClass(e.tag)}"${e.tag !== tagLabel(e.tag) ? ` title="${esc(e.tag)}"` : ''}>${esc(tagLabel(e.tag))}</span>
+      ${e.gem ? '<span class="badge gem">Gem</span>' : ''}${e.gem && e.gem.area ? `<span class="badge">${esc(e.gem.area)}</span>` : ''}
       ${e.isNew ? '<span class="badge new">New</span>' : ''}
-      ${e.unverified ? '<span class="badge unv" title="The radar flagged this item as unverified">Unverified</span>' : ''}
+      ${e.unverified ? '<span class="badge unv" title="The daily run flagged this item as unverified">Unverified</span>' : ''}
       ${showCat ? catTag(e.category) : ''}
       ${dl && dl.label ? `<span class="dl ${dl.cls}">${esc(dl.label)}</span>` : ''}</div>
     ${e.what ? `<p><span class="lbl">What:</span> ${esc(e.what)}</p>` : ''}
@@ -464,8 +693,18 @@ function card(e, ctx) {
     ${noSrc ? `<div class="act srch"><span class="hint">No source link. Find it:</span>
       <a href="https://x.com/search?q=${q}&amp;f=live" target="_blank" rel="noopener noreferrer" aria-label="Search X for ${esc(e.name)}">Search X<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
       <a class="alt" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer" aria-label="Search the web for ${esc(e.name)}">Search the web<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
+    ${e.gem ? gemStats(e.gem) : ''}
     ${e.link ? `<div class="act"><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(host(e.link))}<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>` : ''}
     <div class="meta tabular">${meta}</div></article>`;
+}
+const num = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n);
+function gemStats(g) {
+  const bits = [];
+  if (g.stars != null) bits.push(`<span><b class="tabular">${num(g.stars)}</b> stars</span>`);
+  if (g.stars_per_week) bits.push(`<span><b class="tabular">+${num(Math.round(g.stars_per_week))}</b> a week</span>`);
+  if (g.language) bits.push(`<span>${esc(g.language)}</span>`);
+  if (g.license) bits.push(`<span>${esc(g.license)}</span>`);
+  return bits.length ? `<div class="gem-stats">${bits.join('')}</div>` : '';
 }
 function deadlineOrder(a, b) {
   const rank = e => !e.deadline || e.deadline.t == null ? 1 : e.deadline.days >= 0 ? 0 : 2;
@@ -514,6 +753,212 @@ function brief(b, i) {
     <span class="hl">${esc(briefHeadline(b))}</span></summary><div class="body">${body}</div></details>`;
 }
 
+// ---- Brand: the Lode mark (three crystal shards on a seam) and riso spot illustrations
+const SHARDS = [[33, 18, 44, -22], [50, 24, 70, 0], [67, 18, 52, 20]];
+const shardPath = ([x, w, h, r]) => `<g transform="rotate(${r} ${x} 84)"><path class="s" d="M${x - w / 2} 84V${84 - h + w * .55}L${x} ${84 - h}L${x + w / 2} ${84 - h + w * .55}V84Z"/></g>`;
+const markSvg = (state, cls) => `<svg class="mark ${state || 'idle'}${cls ? ' ' + cls : ''}" viewBox="0 0 100 100" aria-hidden="true"><g class="off" transform="translate(3.5 3.5)">${SHARDS.map(shardPath).join('')}</g><g class="ink">${SHARDS.map(shardPath).join('')}</g><path class="base" d="M22 85h56"/><path class="spark" d="M84 7 87.1 14.9 95 18 87.1 21.1 84 29 80.9 21.1 73 18 80.9 14.9Z"/></svg>`;
+// riso illustrations: flat ink shapes, a blue misregistered offset, halftone dots. Fixed riso inks read on both papers.
+const RINK = '#1d2433', RRED = '#ff4a3d', RBLUE = '#2b59c3', RYEL = '#ffc83d', RPAPER = '#fffaf0';
+const GP = {T1:[-28,-24],T2:[28,-24],G1:[-50,-4],G2:[50,-4],I1:[-16,-4],I2:[16,-4],M:[0,-4],C:[0,54]};
+const gpoly = (ks, f, x) => `<polygon points="${ks.map(k => GP[k].join(',')).join(' ')}" fill="${f}" ${x || ''}/>`;
+const dots = (id, c) => `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.3" fill="${c}"/></pattern>`;
+const RISO = {
+  gem: () => `<defs>${dots('rd-g', RBLUE)}</defs><g transform="translate(6 6)">${gpoly(['G1','T1','T2','G2','C'], RBLUE)}</g>${gpoly(['G1','T1','T2','G2','C'], RRED, `stroke="${RINK}" stroke-width="2.5" stroke-linejoin="round"`)}${gpoly(['I1','M','C'], 'url(#rd-g)')}${gpoly(['T1','T2','M'], RYEL)}<path d="M-50 -4h100M-16 -4 0 54 16 -4M-28 -24-16-4M28-24 16-4M-28 -24 0 -4 28-24" stroke="${RINK}" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M40 -42l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="${RYEL}" stroke="${RINK}" stroke-width="2"/>`,
+  cal: (n) => `<defs>${dots('rd-c', RRED)}</defs><rect x="-30" y="-26" width="64" height="72" rx="6" fill="${RBLUE}" transform="translate(7 7)"/><rect x="-30" y="-26" width="64" height="72" rx="6" fill="${RPAPER}" stroke="${RINK}" stroke-width="2.5"/><path d="M-30 -20a6 6 0 0 1 6-6h52a6 6 0 0 1 6 6v14h-64z" fill="${RRED}" stroke="${RINK}" stroke-width="2.5"/><rect x="-22" y="2" width="48" height="36" fill="url(#rd-c)" opacity=".45"/><text x="2" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="30" fill="${RINK}">${esc(n || '')}</text><path d="M-16 -36v16M20 -36v16" stroke="${RINK}" stroke-width="4" stroke-linecap="round"/>`,
+  bolt: () => `<polygon points="8,-44 -30,8 -2,8 -12,58 34,-6 6,-6 20,-44" fill="${RBLUE}" transform="translate(7 6)"/><polygon points="8,-44 -30,8 -2,8 -12,58 34,-6 6,-6 20,-44" fill="${RYEL}" stroke="${RINK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-44 -26q8-8 16 0M38 36q8-8 16 0" stroke="${RRED}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  star: () => `<defs>${dots('rd-s', RRED)}</defs><path d="M0 -46 13 -16 46 -13 21 9 28 42 0 25 -28 42 -21 9 -46 -13 -13 -16Z" fill="${RBLUE}" transform="translate(6 6)"/><path d="M0 -46 13 -16 46 -13 21 9 28 42 0 25 -28 42 -21 9 -46 -13 -13 -16Z" fill="${RYEL}" stroke="${RINK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -46 13 -16 46 -13 21 9 0 0Z" fill="url(#rd-s)"/><circle cx="-44" cy="30" r="4" fill="${RRED}" stroke="${RINK}" stroke-width="2"/>`,
+  lens: () => `<defs>${dots('rd-l', RBLUE)}</defs><circle cx="-6" cy="-6" r="34" fill="${RBLUE}" transform="translate(6 6)"/><circle cx="-6" cy="-6" r="34" fill="${RPAPER}" stroke="${RINK}" stroke-width="3"/><circle cx="-6" cy="-6" r="26" fill="url(#rd-l)" opacity=".5"/><path d="M18 18 44 44" stroke="${RINK}" stroke-width="12" stroke-linecap="round"/><path d="M18 18 44 44" stroke="${RRED}" stroke-width="6" stroke-linecap="round"/><path d="M-16 -14a10 10 0 1 1 12 9.8c-2 .5-2.8 2-2.8 4v2" stroke="${RINK}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="-6.8" cy="12" r="2.6" fill="${RINK}"/>`
+};
+const riso = (k, cls, arg) => `<svg class="riso${cls ? ' ' + cls : ''}" viewBox="-70 -50 140 120" aria-hidden="true">${RISO[k](arg)}</svg>`;
+const ART = {
+  scan: () => markSvg('think'),
+  nothing: () => riso('lens'),
+  gems: () => riso('gem')
+};
+// ---- Ask: a local answer engine over the vault. No server or API key: it ranks entries and writes the answer from them.
+const STOP = new Set(('a an the and or but of to for in on at by with about from into is are was were be been am do does did what whats which who how why when where i im me my we us our you your it its this that these those there here any anything something some show tell give find list get got have has had can could should would will may might must please thing things stuff item items vault radar know want need look looking like just really also more most very much many all every each than then them they their out up over again ok okay hi hello hey thanks via use using used worth good').split(' '));
+const SYN = {agent:['agentic'], llm:['model','gpt','claude','gemini'], model:['llm'], code:['coding','coder','developer','ide'], cod:['code'], video:['film','clip'], imag:['picture','photo','visual'], voice:['audio','speech','tts'], audio:['voice','speech'], search:['retrieval','rag'], rag:['retrieval','knowledge'], automat:['workflow','no-code'], workflow:['automat'], sale:['crm','lead'], crm:['sale'], support:['helpdesk','ticket'], doc:['document','pdf','word'], pdf:['document'], sport:['football','betting','score'], footbal:['sport','soccer'], bet:['betting','odds'], design:['ui','figma'], secur:['privacy','safety'], cheap:['free','open'], free:['open'], local:['offline','self-host']};
+const stem = w => { w = w.replace(/'s$/, ''); if (w.length > 4) w = w.replace(/(ies)$/, 'y').replace(/(ing|ers|er|es|ed|s)$/, ''); return w; };
+const words = s => (s || '').toLowerCase().split(/[^a-z0-9+#]+/).filter(Boolean);
+const INTENTS = [
+  {id:'deadline', re:/\b(deadlines?|due|clos(e|es|ing)|conferences?|events?|cfps?|tickets?|early.?bird|apply|applications?|submit)\b/g, noun:['open deadline','open deadlines'], pick:e => e.deadline && e.deadline.days != null && e.deadline.days >= 0},
+  {id:'gems', re:/\b(gems?|hidden|underrated|under.?the.?radar|undiscovered|little.?known|small repos?)\b/g, noun:['gem','gems'], pick:e => e.category === 'Gems'},
+  {id:'github', re:/\b(github|repos?|repositor(y|ies)|open.?source)\b/g, noun:['repo','repos'], pick:e => e.category === 'GitHub' || e.category === 'Gems'},
+  {id:'skills', re:/\b(skills?|plugins?)\b/g, noun:['skill','skills'], pick:e => e.category === 'Skills'},
+  {id:'news', re:/\b(news|headlines?|announcements?|announced)\b/g, noun:['news item','news items'], pick:e => e.category === 'News'},
+  {id:'xtools', re:/\b(x tools?|twitter|on x)\b/g, noun:['X tool','X tools'], pick:e => e.category === 'X tools'},
+  {id:'try', re:/\b(try|trying|test|experiment|quick wins?|hands.?on|this week|play with)\b/g, noun:['thing to try','things to try'], pick:e => e.tag.startsWith('Try')},
+  {id:'top', re:/\b(top( picks?)?|best|most important|priorit(y|ies|ise)|must)\b/g, noun:['top pick','top picks'], pick:e => e.category === 'Top pick' || e.tag === 'Top pick'},
+  {id:'repeat', re:/\b(keeps? coming( up)?|recurring|trending|again|repeat(ed|ing)?)\b/g, noun:['recurring item','recurring items'], pick:e => e.days.length > 1},
+  {id:'new', re:/\b(new|today|latest|fresh|recent|just)\b/g, noun:['new item','new items'], pick:e => e.isNew}
+];
+const FIELDS = [['name', 3], ['what', 2], ['why', 1], ['how', 1], ['category', 1.5]];
+const TAGW = t => t === 'Top pick' ? 1.3 : t.startsWith('Try') ? 1.2 : t === 'Discuss' ? 1.1 : t === 'Ignore' ? .55 : 1;
+const tokIndex = new WeakMap();
+const toks = e => { let t = tokIndex.get(e); if (!t) { t = Object.fromEntries(FIELDS.map(([f]) => [f, words(e[f])])); tokIndex.set(e, t); } return t; };
+const firstSentence = (s, max) => { s = (s || '').trim(); const m = /^(.+?[.!?])(\s|$)/.exec(s); s = m ? m[1] : s; return s.length > (max || 220) ? s.slice(0, (max || 220) - 1).replace(/\s+\S*$/, '') + '…' : s; };
+const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
+
+function interpret(raw) {
+  const q = raw.toLowerCase().replace(/[“”"]/g, ' ');
+  const more = /^\s*more like\s+(.+?)\s*\??$/.exec(q);
+  if (more) {
+    const ref = ENTRIES.find(e => e.name.toLowerCase() === more[1].trim()) || ENTRIES.find(e => e.name.toLowerCase().includes(more[1].trim()));
+    if (ref) return {intents:[], terms:termsOf(words([ref.name, ref.what].join(' ')).filter(w => !STOP.has(w)).slice(0, 10)), like:ref};
+  }
+  let rest = q;
+  const intents = INTENTS.filter(it => { it.re.lastIndex = 0; const hit = it.re.test(q); if (hit) rest = rest.replace(it.re, ' '); return hit; });
+  if (intents.some(i => i.id === 'gems')) { const g = intents.findIndex(i => i.id === 'github'); if (g > -1) intents.splice(g, 1); }
+  const exact = ENTRIES.filter(e => e.name.length > 3 && q.includes(e.name.toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0];
+  return {intents, terms:termsOf(words(rest).filter(w => !STOP.has(w) && w.length > 1)), exact};
+}
+function termsOf(ws) {
+  const seen = new Set();
+  return ws.map(stem).filter(s => s && !seen.has(s) && seen.add(s)).map(s => ({s, alt:SYN[s] || []}));
+}
+function rank(pool, terms, exact) {
+  if (!terms.length) return pool.map(e => ({e, s:TAGW(e.tag) + (e.isNew ? .2 : 0)}));
+  const hitTerm = (e, t) => { let n = 0; const tk = toks(e); for (const [f, w] of FIELDS) for (const word of tk[f]) if (word.startsWith(t.s) || t.alt.some(a => word.startsWith(a))) n += w; return n; };
+  const N = ENTRIES.length, df = terms.map(t => ENTRIES.filter(e => hitTerm(e, t)).length);
+  return pool.map(e => {
+    let s = 0, hit = 0;
+    terms.forEach((t, i) => { const n = hitTerm(e, t); if (n) { hit++; s += Math.min(n, 8) * Math.log(1 + N / (1 + df[i])); } });
+    if (!hit) return null;
+    s *= (.4 + hit / terms.length) * TAGW(e.tag) * (e.isNew ? 1.1 : 1);
+    if (exact === e) s *= 6;
+    return {e, s};
+  }).filter(Boolean);
+}
+function answer(raw) {
+  const it = interpret(raw);
+  let intents = it.intents, note = '';
+  if (intents.some(i => i.id === 'gems') && !ENTRIES.some(e => e.category === 'Gems')) {
+    intents = intents.filter(i => i.id !== 'gems').concat(INTENTS.find(i => i.id === 'github'));
+    note = 'The gem finder has not delivered any repos yet, so these are the GitHub picks from the daily issues.';
+  }
+  if (!intents.length && !it.terms.length && !it.exact && !it.like) intents = [INTENTS.find(i => i.id === 'new')];
+  let pool = ENTRIES.filter(e => e !== it.like);
+  if (intents.length) {
+    const all = pool.filter(e => intents.every(i => i.pick(e)));
+    pool = all.length ? all : pool.filter(e => intents.some(i => i.pick(e)));
+  }
+  let ranked = rank(pool, it.terms, it.exact);
+  let dropped = false;
+  if (!ranked.length && intents.length && it.terms.length) { ranked = rank(pool, [], null); dropped = true; }
+  const dl = intents.some(i => i.id === 'deadline');
+  ranked.sort((a, b) => dl ? deadlineOrder(a.e, b.e) : (b.s - a.s) || b.e.last.localeCompare(a.e.last));
+  const srcs = ranked.map(r => r.e).slice(0, 12);
+  return {raw, it, intents, srcs, total:ranked.length, dl, dropped, note, detail:!!(it.exact && srcs[0] === it.exact)};
+}
+const cite = (t, i) => `<button type="button" class="cite" data-src="${t}-${i}" aria-label="Source ${i + 1}">${i + 1}</button>`;
+function answerHtml(a, t) {
+  const {srcs, total, intents} = a;
+  if (!srcs.length) return '';
+  const e0 = srcs[0];
+  const noun = n => { const it = intents.find(i => i.id !== 'new' && i.id !== 'try') || intents[0]; const w = it ? it.noun : ['item', 'items']; return n === 1 ? w[0] : w[1]; };
+  const kw = a.it.terms.length && !a.dropped && !a.it.like ? ' about ' + a.it.terms.map(x => `“${esc(x.s)}”`).join(', ') : '';
+  let h = '';
+  if (a.note) h += `<p class="muted">${esc(a.note)}</p>`;
+  if (a.detail) {
+    const cat = e0.category === 'UK events' ? 'Conferences' : e0.category;
+    h += `<p><b>${esc(e0.name)}</b>${cite(t, 0)} is tagged <b>${esc(tagLabel(e0.tag))}</b> in ${esc(cat)}, ${e0.gem ? 'found by the gem finder' : 'first seen'} on ${esc(fmtShort(dayNum(e0.first)))}${e0.days.length > 1 ? ` and seen ${e0.days.length} times since` : ''}.</p>`;
+    if (e0.what) h += `<p>${esc(e0.what)}</p>`;
+    if (e0.why) h += `<p><b>Why it matters:</b> ${esc(e0.why)}</p>`;
+    if (e0.how) h += `<p><b>How to use it:</b> ${esc(e0.how)}</p>`;
+    if (e0.deadline && e0.deadline.text) h += `<p><b>Deadline:</b> ${esc(e0.deadline.text)} (${esc(lc1(e0.deadline.label))}).</p>`;
+    if (srcs.length > 1) h += `<p class="muted">Related in the vault: ${srcs.slice(1, 4).map((e, i) => `${esc(e.name)}${cite(t, i + 1)}`).join(', ')}.</p>`;
+    return h;
+  }
+  if (a.it.like) h += `<p>${total} ${total === 1 ? 'item is' : 'items are'} close to <b>${esc(a.it.like.name)}</b>. The nearest:</p>`;
+  else if (a.dl) h += `<p>${total} ${total === 1 ? 'deadline is' : 'deadlines are'} still open${kw}. The nearest is <b>${esc(e0.name)}</b>${cite(t, 0)}, which ${e0.deadline.days === 0 ? 'closes today' : e0.deadline.days === 1 ? 'closes tomorrow' : `closes in ${e0.deadline.days} days`}.</p>`;
+  else h += `<p>I found ${total} ${noun(total)}${kw} in the vault${intents.some(i => i.id === 'new') ? ` from the latest issue (${esc(fmtShort(dayNum(LATEST)))})` : ''}.${a.dropped ? ` None mention ${a.it.terms.map(x => `“${esc(x.s)}”`).join(', ')}, so here are all of them.` : ''}</p>`;
+  const pts = srcs.slice(0, a.dl ? 5 : 4).map((e, i) => {
+    if (a.dl) return `<li><b>${esc(e.name)}</b>${cite(t, i)}: ${esc(lc1(e.deadline.label))}. <span class="muted">${esc(e.deadline.text)}</span></li>`;
+    const what = firstSentence(e.what), why = firstSentence(e.why, 180);
+    return `<li><b>${esc(e.name)}</b>${cite(t, i)}${what ? ': ' + esc(what) : ''}${why ? ` <span class="muted">${esc(why)}</span>` : ''}</li>`;
+  });
+  h += `<ul>${pts.join('')}</ul>`;
+  const start = srcs.slice(0, 4).find(e => e.how);
+  if (start && !a.dl) h += `<p><b>Where to start:</b> ${esc(firstSentence(start.how, 260))}${cite(t, srcs.indexOf(start))}</p>`;
+  if (total > pts.length) h += `<p class="muted">${total - pts.length} more ${total - pts.length === 1 ? 'is' : 'are'} in the sources below.</p>`;
+  return h;
+}
+function related(a) {
+  const ids = new Set(a.intents.map(i => i.id));
+  const out = [];
+  const top = a.srcs[0];
+  if (top && !a.it.like) out.push('More like ' + top.name);
+  if (!ids.has('try')) out.push('What should I try this week?');
+  if (!ids.has('deadline')) out.push('Which deadlines close soon?');
+  if (!ids.has('gems')) out.push('Show me hidden GitHub gems');
+  if (!ids.has('new')) out.push("What's new today?");
+  return out.slice(0, 4);
+}
+const SUGGEST = [['zap', 'What should I try this week?'], ['calendar', 'Which deadlines close soon?'], ['gem', 'Show me hidden GitHub gems'], ['sparkle', "What's new today?"], ['radio', 'Anything about agents?']];
+const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+const composer = (id, ph) => `<form class="composer glass" data-ask-form id="${id}"><label class="sr" for="${id}-in">Ask Lode</label><textarea id="${id}-in" name="q" rows="1" placeholder="${ph}" autocomplete="off" enterkeyhint="send"></textarea><button class="btn btn-primary send" type="submit" aria-label="Ask" disabled>${ico('send')}</button></form>`;
+function askHome() {
+  const by = (a, b) => b.last.localeCompare(a.last);
+  const top = ENTRIES.filter(e => e.category === 'Top pick').sort(by)[0];
+  const upcoming = ENTRIES.filter(e => e.deadline && e.deadline.days != null && e.deadline.days >= 0).sort(deadlineOrder);
+  const next = upcoming[0];
+  const gem = ENTRIES.filter(e => e.category === 'Gems')[0] || ENTRIES.filter(e => e.category === 'GitHub').sort(by)[0];
+  const tryIt = ENTRIES.filter(e => e.tag.startsWith('Try') && e !== top && e !== gem).sort(by)[0];
+  const fresh = ENTRIES.filter(e => e.isNew).length, week = upcoming.filter(e => e.deadline.days <= 7).length;
+  const disc = (il, ilArg, stamp, sc, title, d, ask) => `<button type="button" class="disc glass-flat glass-hover" data-ask="${esc(ask)}"><span class="stamp ${sc}">${esc(stamp)}</span>${riso(il, 'spot-il', ilArg)}<b>${esc(title)}</b>${d ? `<span class="d">${esc(d)}</span>` : ''}</button>`;
+  let cards = '';
+  if (top) cards += disc('star', '', 'Top pick', '', top.name, firstSentence(top.what, 90), 'Tell me about ' + top.name);
+  if (next) cards += disc('cal', String(new Date(next.deadline.t).getUTCDate()), next.deadline.days <= 1 ? 'Closes now' : `Due in ${next.deadline.days} days`, 'b', next.name, next.deadline.text, 'Which deadlines close soon?');
+  if (gem) cards += disc('gem', '', gem.category === 'Gems' ? 'Gem' : 'GitHub find', 'g', gem.name, gem.gem ? `${num(gem.gem.stars || 0)} stars · ${gem.gem.area || 'GitHub'}` : firstSentence(gem.what, 90), 'Tell me about ' + gem.name);
+  if (tryIt) cards += disc('bolt', '', 'Try', 'k', tryIt.name, firstSentence(tryIt.what, 90), 'Tell me about ' + tryIt.name);
+  const sub = [`${fresh} new find${fresh === 1 ? '' : 's'} in the latest issue.`, week ? `${week} deadline${week === 1 ? '' : 's'} this week.` : ''].join(' ');
+  return `<section class="ask-home" aria-label="Ask Lode">${markSvg('idle', 'hero-mark')}
+    <p class="greet">What's worth your time<br>today, <em>Reece?</em></p>
+    <p class="greet-sub">${esc(sub)}</p>
+    ${composer('ask-home', 'Ask Lode anything…')}
+    <p class="comp-note">Answers come from your ${ENTRIES.length} finds only, with numbered sources.</p>
+    <div class="suggest">${SUGGEST.map(([i, q]) => `<button type="button" class="btn btn-sm sugg" data-ask="${esc(q)}">${ico(i)}${esc(q)}</button>`).join('')}</div>
+    ${cards ? `<h2 class="sr">From today's issue</h2><div class="discover">${cards}</div>` : ''}</section>`;
+}
+function turnHtml(q, t, last) {
+  if (state.pending === t) return `<section class="turn"><h2 class="q" id="turn-${t}" tabindex="-1">${esc(q)}</h2><div class="scanning" role="status">${ART.scan()}<span><b>Digging through the vault…</b> ${ENTRIES.length} finds</span></div></section>`;
+  const a = answer(q);
+  if (!a.srcs.length) return `<section class="turn"><h2 class="q" id="turn-${t}" tabindex="-1">${esc(q)}</h2><div class="noans">${ART.nothing()}<b>No finds match that yet.</b><span>Try different words, or start from one of these.</span></div>${last ? relatedHtml(related(a)) : ''}</section>`;
+  const pill = (e, i) => { const m = CATMETA[e.category] || {icon:'list', cls:''}; return `<button type="button" class="src glass-flat glass-hover ${m.cls}" data-src="${t}-${i}"><span class="n">${i + 1}</span><span class="t">${esc(e.name)}</span><small>${ico(m.icon)}${esc(e.link ? host(e.link) : (e.category === 'UK events' ? 'Conferences' : e.category))}</small></button>`; };
+  return `<section class="turn" aria-labelledby="turn-${t}"><h2 class="q" id="turn-${t}" tabindex="-1">${esc(q)}</h2>
+    <h3 class="turn-h">${ico('book')}Sources</h3><div class="srcrow">${a.srcs.slice(0, 6).map(pill).join('')}</div>
+    <h3 class="turn-h">${markSvg(last ? 'found' : 'idle')}Answer</h3><div class="answer">${answerHtml(a, t)}</div>
+    ${last ? relatedHtml(related(a)) : ''}
+    <h3 class="turn-h">${ico('list')}All ${a.srcs.length} source${a.srcs.length === 1 ? '' : 's'}</h3>${a.srcs.map((e, i) => `<div class="srcwrap" id="src-${t}-${i}">${card(e, {cat:true})}</div>`).join('')}</section>`;
+}
+const relatedHtml = qs => `<h3 class="turn-h">${ico('corner')}Related</h3><div class="related">${qs.map(q => `<button type="button" class="rel" data-ask="${esc(q)}">${ico('corner')}<span>${esc(q)}</span></button>`).join('')}</div>`;
+function renderAsk(list) {
+  const dock = document.getElementById('dock');
+  if (!state.thread.length) { list.innerHTML = askHome(); dock.hidden = true; dock.innerHTML = ''; return; }
+  list.innerHTML = `<div class="thread">${state.thread.map((q, t) => turnHtml(q, t, t === state.thread.length - 1)).join('')}</div>`;
+  dock.hidden = false;
+  if (!dock.firstChild) dock.innerHTML = composer('ask-dock', 'Ask a follow-up…');
+}
+// recent questions (first question of each thread), kept on this device
+const RECENT_KEY = 'radar-recent';
+const recentList = () => { try { const r = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(r) ? r.filter(x => typeof x === 'string').slice(0, 8) : []; } catch (e) { return []; } };
+const rememberAsk = q => { const r = [q, ...recentList().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8); try { localStorage.setItem(RECENT_KEY, JSON.stringify(r)); } catch (e) {} };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function ask(q, fresh) {
+  q = q.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (!q) return;
+  if (fresh || state.view !== 'Ask') state.thread = [];
+  if (!state.thread.length) rememberAsk(q);
+  state.view = 'Ask'; state.q = ''; state.tags.clear();
+  state.thread.push(q);
+  const t = state.thread.length - 1;
+  state.pending = reduceMotion.matches ? -1 : t;
+  writeHash(false); render();
+  const focusTurn = () => { const h = document.getElementById('turn-' + t); if (h) { h.focus({preventScroll:true}); h.scrollIntoView({block:'start', behavior:reduceMotion.matches ? 'auto' : 'smooth'}); } };
+  focusTurn();
+  if (state.pending === t) setTimeout(() => { if (state.pending === t) { state.pending = -1; render(); focusTurn(); } }, 420);
+}
+
 // ---- filtering + rendering
 function match(e) {
   if (state.tags.size && ![...state.tags].some(t => t === e.tag || (t === 'Try' && e.tag.startsWith('Try')))) return false;
@@ -528,22 +973,31 @@ function chrome() {
   tabs.innerHTML = NAV.map(sec => `<div role="group" aria-labelledby="nav-${sec.id}"><div class="micro-label nav-group-label" id="nav-${sec.id}"><span class="rail-hide">${esc(sec.label)}</span></div><div class="nav-list">${sec.items.map(([v, label, icon]) => {
     const n = v === 'Overview' ? '' : v === 'Briefings' ? DATA.briefings.length : nCat[v];
     return `<button type="button" class="nav-item" data-view="${esc(v)}" title="${esc(label)}"${state.view === v ? ' aria-current="page"' : ''}>${ico(icon)}<span class="nav-label rail-hide">${esc(label)}</span>${n === '' ? '' : `<span class="nav-count tabular rail-hide">${n}</span>`}</button>`;
-  }).join('')}</div></div>`).join('');
+  }).join('')}</div></div>`).join('') + recentHtml();
+  const nc = document.getElementById('newchat');
+  if (state.view === 'Ask' && !state.thread.length) nc.setAttribute('aria-current', 'page'); else nc.removeAttribute('aria-current');
+  document.body.dataset.view = state.view;
   document.getElementById('chips').innerHTML = TAGS.map(t => `<button type="button" class="btn btn-sm chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join('');
-  document.getElementById('chips').hidden = state.view === 'Briefings';
+  document.getElementById('chips').hidden = state.view === 'Briefings' || state.view === 'Ask';
   const s = document.getElementById('search');
   if (s.value !== state.q) s.value = state.q;
   const meta = VIEWMETA[state.view];
-  document.title = (state.view === 'Overview' ? '' : meta.label + ' – ') + 'Reece AI Radar Vault';
-  document.getElementById('viewtitle').textContent = meta.label;
+  const askTitle = state.thread.length ? state.thread[0] : '';
+  document.title = (askTitle ? askTitle + ' – ' : state.view === 'Ask' ? '' : meta.label + ' – ') + 'Lode';
+  document.getElementById('viewtitle').textContent = state.view === 'Ask' ? (askTitle || 'Ask Lode') : meta.label;
   document.getElementById('crumb').textContent = meta.label;
   document.getElementById('subtitle').textContent = meta.hint;
   const upd = document.getElementById('updated');
-  if (LATEST) upd.textContent = 'updated ' + fmtDay(dayNum(LATEST), {day:'numeric', month:'short', year:'numeric'});
+  if (LATEST) upd.textContent = 'Issue No. ' + ISSUE + ' · ' + fmtDay(dayNum(LATEST), {weekday:'short', day:'numeric', month:'short', year:'numeric'});
   const collapsed = document.documentElement.dataset.sidebar === 'collapsed';
   const cb = document.getElementById('collapse');
   cb.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
   document.getElementById('collapse-text').textContent = collapsed ? 'Expand' : 'Collapse';
+}
+function recentHtml() {
+  const r = recentList();
+  if (!r.length) return '';
+  return `<div role="group" aria-labelledby="nav-recent" class="recent-group"><div class="micro-label nav-group-label" id="nav-recent">Recent questions</div><div class="nav-list">${r.map(q => `<button type="button" class="recent-item" data-ask-recent="${esc(q)}" title="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;
 }
 function overview(list) {
   const seen = new Set();
@@ -555,12 +1009,14 @@ function overview(list) {
     return `<section class="panel glass cat-glow" style="--cat:${opt.color || 'var(--accent-primary)'}"><div class="sec"><h2><span class="ptile">${ico(opt.icon || 'star')}</span>${label}</h2><small>${opt.total != null ? opt.total : arr.length}</small></div>${arr.map(e => card(e, {cat:true})).join('')}${opt.more ? `<a class="more" href="${href(opt.more[0])}">${opt.more[1]} →</a>` : ''}</section>`;
   };
   const kpi = (v, l, view) => `<a class="kpi glass-flat glass-hover" href="${href(view)}"><span class="micro-label">${l}</span><b>${v}</b></a>`;
-  let h = `<nav class="kpis" aria-label="Quick links">${kpi(ENTRIES.length, 'Items tracked', 'All')}${kpi(ENTRIES.filter(e => e.category === 'Top pick').length, 'Top picks', 'Top pick')}${kpi(upcoming.length, 'Open deadlines', 'Conferences')}${kpi(DATA.briefings.length, 'Briefings', 'Briefings')}</nav>`;
+  let h = `<nav class="kpis" aria-label="Quick links">${kpi(ENTRIES.length, 'Finds', 'All')}${kpi(ENTRIES.filter(e => e.category === 'Top pick').length, 'Top picks', 'Top pick')}${kpi(upcoming.length, 'Open deadlines', 'Conferences')}${kpi(DATA.briefings.length, 'Briefings', 'Briefings')}</nav>`;
   const dl = take(upcoming, 6);
   if (dl.length) h += `<section class="panel agenda glass cat-glow" style="--cat:var(--cat-sports)"><div class="sec"><h2><span class="ptile">${ico('calendar')}</span>Deadlines coming up</h2><small>${upcoming.length}</small></div>${dl.map(agendaRow).join('')}<a class="more" href="${href('Conferences')}">All conferences →</a></section>`;
   h += panel('Top picks', take(ENTRIES.filter(e => e.category === 'Top pick')), {icon:'star', color:'var(--accent-primary)', more:['Top pick', 'All top picks']});
   h += panel('Worth trying', take(ENTRIES.filter(e => e.tag.startsWith('Try'))), {icon:'zap', color:'var(--status-verified)'});
   const newsAll = ENTRIES.filter(e => e.category === 'News');
+  const gemsAll = ENTRIES.filter(e => e.category === 'Gems');
+  h += panel('Fresh gems', take(gemsAll, 3), {icon:'gem', color:'var(--cat-gem)', total:gemsAll.length, more:['Gems', 'All gems']});
   h += panel('Latest news', take(newsAll, 3), {icon:'news', color:'var(--cat-competitor)', total:newsAll.length, more:['News', 'All news']});
   h += panel('Keeps coming up', take(ENTRIES.filter(e => e.days.length > 1).sort((a, b) => b.days.length - a.days.length)), {icon:'repeat', color:'var(--cat-trend)'});
   const fresh = ENTRIES.filter(e => e.isNew && !seen.has(e.name));
@@ -575,6 +1031,8 @@ function render() {
   document.getElementById('clear').hidden = !filtered;
   const row = document.getElementById('countrow');
   list.className = state.view === 'Overview' ? 'grid' : '';
+  if (state.view !== 'Ask') { const dock = document.getElementById('dock'); dock.hidden = true; dock.innerHTML = ''; }
+  if (state.view === 'Ask') { row.hidden = true; document.getElementById('listlabel').hidden = true; return renderAsk(list); }
   count.textContent = '';
   row.hidden = state.view === 'Overview' && !filtered;
   document.getElementById('listlabel').hidden = state.view === 'Overview';
@@ -589,10 +1047,11 @@ function render() {
   let es = ENTRIES.filter(match);
   if (state.view !== 'All') es = es.filter(e => e.category === CATKEY[state.view]);
   count.textContent = es.length + ' item' + (es.length === 1 ? '' : 's');
-  if (!es.length) { list.innerHTML = `<div class="empty">Nothing matches${filtered ? ' those filters' : ' yet'}.</div>`; return; }
+  if (!es.length && state.view === 'Gems' && !filtered) { list.innerHTML = `<div class="empty-art">${ART.gems()}<b>No gems yet</b><span>The gem finder digs through GitHub every morning and adds the best small repos here.</span></div>`; return; }
+  if (!es.length) { list.innerHTML = `<div class="empty-art">${ART.nothing()}<span>Nothing matches${filtered ? ' those filters' : ' yet'}.</span></div>`; return; }
   const ordered = arr => arr.slice().sort(deadlineOrder);
   if (state.view === 'All') {
-    const secs = [['Top picks','Top pick'],['GitHub repos','GitHub'],['Skills','Skills'],['X tools','X tools'],['Conferences','UK events'],['News','News']];
+    const secs = [['Top picks','Top pick'],['GitHub repos','GitHub'],['Gems','Gems'],['Skills','Skills'],['X tools','X tools'],['Conferences','UK events'],['News','News']];
     list.innerHTML = secs.map(([label, key]) => {
       let sub = es.filter(e => e.category === key);
       if (!sub.length) return '';
@@ -658,6 +1117,46 @@ document.getElementById('search').addEventListener('input', e => {
   if (state.view === 'Overview' && state.q) state.view = 'All';
   writeHash(true); render();
 });
+document.getElementById('newchat').addEventListener('click', () => {
+  state.view = 'Ask'; state.thread = []; state.q = ''; state.tags.clear(); writeHash(false); render(); window.scrollTo(0, 0);
+  if (root.dataset.nav === 'open') setNav(false);
+  const t = document.getElementById('ask-home-in'); if (t) t.focus({preventScroll:true});
+});
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-ask-recent]'); if (!b) return;
+  if (root.dataset.nav === 'open') setNav(false);
+  ask(b.dataset.askRecent, true);
+});
+// composer: Enter sends, Shift+Enter is a new line; the field grows with its text
+const growField = ta => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 180) + 'px'; };
+document.addEventListener('input', e => {
+  if (!e.target.matches('[data-ask-form] textarea')) return;
+  growField(e.target);
+  e.target.form.querySelector('.send').disabled = !e.target.value.trim();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.matches('[data-ask-form] textarea')) { e.preventDefault(); e.target.form.requestSubmit(); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-ask-form]'); if (!f) return;
+  e.preventDefault();
+  const ta = f.querySelector('textarea'), q = ta.value;
+  if (!q.trim()) return;
+  ta.value = ''; growField(ta); f.querySelector('.send').disabled = true;
+  ask(q, f.id === 'ask-home');
+});
+document.getElementById('main').addEventListener('click', e => {
+  const s = e.target.closest('[data-src]');
+  if (s) {
+    const w = document.getElementById('src-' + s.dataset.src); if (!w) return;
+    w.scrollIntoView({block:'start', behavior:reduceMotion.matches ? 'auto' : 'smooth'});
+    w.classList.add('flash'); setTimeout(() => w.classList.remove('flash'), 1400);
+    const a = w.querySelector('a[href]'); if (a) a.focus({preventScroll:true});
+    return;
+  }
+  const b = e.target.closest('[data-ask]');
+  if (b) ask(b.dataset.ask, !b.classList.contains('rel'));
+});
 document.getElementById('clear').addEventListener('click', () => {
   state.q = ''; state.tags.clear(); writeHash(false); render(); document.getElementById('search').focus();
 });
@@ -710,5 +1209,6 @@ pal.list.addEventListener('click', e => { const li = e.target.closest('[data-i]'
 pal.dlg.addEventListener('click', e => { if (e.target === pal.dlg) palClose(); });
 pal.dlg.addEventListener('close', () => { if (pal.opener && document.body.contains(pal.opener) && document.activeElement === document.body) pal.opener.focus({preventScroll:true}); });
 
-readHash(); render();
+document.getElementById('logo').innerHTML = markSvg('idle');
+readHash(); render(); loadGems();
 </script></body></html>

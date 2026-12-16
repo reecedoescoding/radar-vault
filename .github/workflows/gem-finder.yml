@@ -1,0 +1,46 @@
+name: Gem finder
+
+# Digs GitHub every morning for small, fast-rising repos with business potential and
+# adds the best few to gems.json, which Lode shows in its Gems section.
+# Runs before Hermes's daily updates (08:45 and 13:45 UTC) and only touches gems.json.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gem-finder
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Dig for gems
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEM_MODEL: ${{ vars.GEM_MODEL }}
+          GEMS_PER_DAY: ${{ vars.GEMS_PER_DAY }}
+          GEM_CONTEXT: ${{ vars.GEM_CONTEXT }}
+        run: node scripts/gem-finder.mjs
+      - name: Commit gems.json
+        run: |
+          if git diff --quiet -- gems.json; then echo "No new gems"; exit 0; fi
+          git config user.name "lode-gem-finder"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gems.json
+          git commit -m "Gem finder $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
