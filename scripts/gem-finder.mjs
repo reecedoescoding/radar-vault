@@ -156,16 +156,22 @@ Reply with JSON only: {"repos":[...]}
 
 Repos:
 ${JSON.stringify(repos)}`;
+  // Reasoning models (e.g. DeepSeek's) think before answering, so leave room for that; some providers
+  // refuse JSON mode, so retry once without it. Any <think> text is stripped before parsing.
+  const call = (json) => fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', 'X-Title': 'Lode gem finder' },
+    body: JSON.stringify(Object.assign({ model: MODEL, temperature: 0.2, max_tokens: 12000, messages: [{ role: 'user', content: prompt }] }, json ? { response_format: { type: 'json_object' } } : {})),
+  });
   try {
-    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', 'X-Title': 'Lode gem finder' },
-      body: JSON.stringify({ model: MODEL, temperature: 0.2, max_tokens: 4000, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }),
-    });
+    let r = await call(true);
+    if (r.status === 400) { log('OpenRouter refused JSON mode for', MODEL, '- retrying without it'); r = await call(false); }
     if (!r.ok) { log('OpenRouter', r.status, (await r.text()).slice(0, 300)); return null; }
     const j = await r.json();
-    const text = j.choices?.[0]?.message?.content || '';
+    const text = String(j.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '');
+    if (!text.includes('{')) { log('OpenRouter returned no JSON (finish_reason:', j.choices?.[0]?.finish_reason + ')'); return null; }
     const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    log(`judged ${(json.repos || []).length} repos with ${MODEL}`);
     return new Map((json.repos || []).map((v) => [String(v.name).toLowerCase(), v]));
   } catch (e) { log('OpenRouter failed:', e.message); return null; }
 }
