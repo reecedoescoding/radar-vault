@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lode naive concepts</title>
+<meta name="claude:search" content="Three naive, hand-drawn redesign concepts for Lode, a daily digest of AI finds with an ask box. Each concept shows a mock-up of the home screen beside the idea and the UX changes it brings. Styles: scrapbook with tape and sticky notes, a crayon picture-book, and a biro-in-a-school-notebook look.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gochi+Hand&family=Kalam:wght@400;700&family=Patrick+Hand&family=Schoolbell&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#1b1a17);--ink:light-dark(#22201b,#f1ece0);--mut:light-dark(#5b564b,#bdb6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Kalam,'Comic Sans MS',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1{font:700 clamp(40px,6vw,64px)/1.05 Caveat,cursive;margin:0 0 8px}
+h2{font:700 clamp(34px,4.4vw,48px)/1.05 Caveat,cursive;margin:0 0 6px}
+.lede{max-width:62ch;color:var(--mut);margin:0}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;color:var(--ink);text-decoration:none;font-family:'Patrick Hand',cursive;font-size:19px}
+.nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff5a3c;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.notes p{margin:0 0 12px}
+.notes ul{margin:0;padding-left:1.1em}.notes li{margin-bottom:8px}
+.tag{display:inline-block;font:700 15px 'Patrick Hand',cursive;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.wob{filter:url(#wob)}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.mock{display:grid;grid-template-columns:minmax(0,1fr);min-height:540px}
+button{font:inherit;cursor:pointer}
+.ask{display:flex;gap:8px;align-items:center}
+.ask input{flex:1;font:inherit;font-size:19px;min-height:52px;padding:0 16px;background:transparent;border:0;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cards h4{margin:4px 0;font-size:18px;line-height:1.2}
+.cards p{margin:0;font-size:15px;line-height:1.35}
+
+/* A: Scrapbook */
+#scrap{background:#c9a878;color:#2a2116}
+#scrap .lede,#scrap .notes{color:#3b2e1c}
+#scrap .tag{background:#2a2116;color:#f6e9c9}
+.sA{background:#d8bf93 repeating-linear-gradient(90deg,transparent 0 3px,rgba(80,50,10,.04) 3px 4px);padding:22px;font-family:'Gochi Hand',cursive;color:#2a2116;position:relative}
+.sA .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sA .logo{font:700 34px Caveat,cursive;background:#fffdf6;padding:2px 14px;transform:rotate(-3deg);box-shadow:2px 3px 0 rgba(0,0,0,.15)}
+.sA .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.sA .tabs span{background:#fffdf6;padding:4px 10px;font-size:16px;border-radius:2px;box-shadow:1px 2px 0 rgba(0,0,0,.12)}
+.sA .tabs span:nth-child(odd){transform:rotate(2deg)}.sA .tabs span:nth-child(1){background:#ffe066}
+.sA .hello{background:#fffdf6;margin:22px auto 0;max-width:560px;padding:22px 24px 18px;transform:rotate(-1deg);box-shadow:3px 5px 0 rgba(0,0,0,.14);position:relative}
+.tape{position:absolute;width:90px;height:26px;background:rgba(255,236,150,.75);top:-12px;left:calc(50% - 45px);transform:rotate(-4deg)}
+.sA .hello h3{font:700 40px/1 Caveat,cursive;margin:0 0 6px}
+.sA .hello .ask{border-bottom:2.5px solid #2a2116;margin-top:8px}
+.sA .hello button{background:#ff5a3c;color:#fff;border:0;min-width:48px;min-height:44px;border-radius:50% 45% 50% 40%;font-size:22px}
+.sA .chips span{border:2px dashed #2a2116;padding:2px 10px;border-radius:12px;font-size:15px}
+.sA .cards{margin-top:26px}
+.sA .card{padding:14px;box-shadow:2px 4px 0 rgba(0,0,0,.15);position:relative}
+.sA .card:nth-child(1){background:#ffe066;transform:rotate(-2.5deg)}
+.sA .card:nth-child(2){background:#ff9fb2;transform:rotate(1.5deg)}
+.sA .card:nth-child(3){background:#9fe3d0;transform:rotate(-1deg)}
+.sA .card:nth-child(4){background:#a9c8ff;transform:rotate(2.5deg)}
+.sA .card b{font-size:14px;text-decoration:underline wavy}
+.pin{position:absolute;top:-7px;right:14px;width:16px;height:16px;border-radius:50%;background:#e23b2e;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+
+/* B: Crayon picture book */
+#crayon{background:#2f6df6;color:#fff}
+#crayon .lede,#crayon .notes{color:#e8efff}
+#crayon .tag{background:#ffd23f;color:#1b1b3a}
+.sB{background:#fff6dc;color:#1b1b3a;font-family:'Patrick Hand',cursive;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.sB .sky{background:#ffd23f;padding:22px 24px 70px;position:relative}
+.sB .sky .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:18px}
+.sB .sky h3{font:400 clamp(30px,4vw,46px)/1.05 Schoolbell,cursive;margin:16px 0 0;max-width:15ch}
+.sB .rock{position:absolute;right:22px;bottom:-34px;width:clamp(120px,22%,190px)}
+.sB .body{padding:26px 24px 24px}
+.sB .ask{background:#fff;border:3px solid #1b1b3a;border-radius:28px 34px 26px 38px/36px 26px 34px 24px;padding:4px 6px 4px 6px}
+.sB .ask button{background:#ff5a3c;color:#fff;border:3px solid #1b1b3a;border-radius:22px 26px 20px 28px;min-height:44px;padding:0 18px;font-size:19px}
+.sB .chips{margin-top:12px}
+.sB .chips span{background:#fff;border:2.5px solid #1b1b3a;border-radius:20px 14px 22px 12px;padding:2px 12px}
+.sB .cards{margin-top:20px}
+.sB .card{border:3px solid #1b1b3a;border-radius:26px 18px 30px 14px/18px 28px 14px 26px;padding:14px;background:#fff}
+.sB .card svg{width:54px;height:54px;display:block}
+.sB .card:nth-child(1){background:#ffe7ef}.sB .card:nth-child(2){background:#dff3ff}.sB .card:nth-child(3){background:#e3f8e8}.sB .card:nth-child(4){background:#fff0c9}
+
+/* C: Notebook biro */
+#note{background:#ffffff;color:#1c2a6b}
+:root[data-theme=dark] #note{background:#121833;color:#e4e8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #note{background:#121833;color:#e4e8ff}}
+#note .tag{background:#1c3fd1;color:#fff}
+#note .lede,#note .notes{color:inherit;opacity:.85}
+.sC{background:#fdfdf8 repeating-linear-gradient(transparent 0 31px,#b9d3f2 31px 32px);color:#1c3fd1;font-family:Kalam,cursive;position:relative;padding:32px 22px 24px 86px;line-height:32px}
+.sC::before{content:"";position:absolute;left:62px;top:0;bottom:0;width:2px;background:#ef6b6b}
+.sC .holes{position:absolute;left:18px;top:40px;display:grid;gap:120px}
+.sC .holes i{width:20px;height:20px;border-radius:50%;background:#e9e4d6;box-shadow:inset 2px 2px 3px rgba(0,0,0,.15);display:block}
+.sC .date{position:absolute;right:22px;top:8px;font-size:16px;color:#ef6b6b}
+.sC h3{font:700 42px/64px Caveat,cursive;margin:0;color:#14216b}
+.sC h3 u{text-decoration:none;background:linear-gradient(transparent 62%,#fff27a 62% 92%,transparent 92%)}
+.sC .ask{margin-right:clamp(0px,20%,170px)}
+.sC .ask input{border-bottom:2px solid #1c3fd1;min-height:44px;padding:0 4px;color:#14216b}
+.sC .ask button{background:none;border:2.5px solid #1c3fd1;color:#1c3fd1;border-radius:50%;width:48px;height:48px;font-size:22px}
+.sC ul{list-style:none;padding:0;margin:8px 0 0}
+.sC li{display:flex;gap:12px;align-items:flex-start;min-height:64px}
+.sC li .box{flex:none;width:22px;height:22px;border:2.5px solid #1c3fd1;border-radius:3px 6px 4px 5px;margin-top:5px;position:relative}
+.sC li.done .box::after{content:"";position:absolute;left:3px;top:-6px;width:9px;height:18px;border:solid #ef6b6b;border-width:0 3.5px 3.5px 0;transform:rotate(40deg)}
+.sC li b{color:#14216b}
+.sC li .k{font-family:'Patrick Hand',cursive;font-size:15px;border:2px solid currentColor;border-radius:14px;padding:0 8px;margin-left:6px;line-height:22px;display:inline-block}
+.sC .doodle{position:absolute;right:18px;top:70px;width:clamp(90px,18%,150px)}
+.sC .tabs{position:absolute;right:-1px;top:200px;display:grid;gap:4px}
+.sC .tabs span{background:#ffe066;padding:0 10px;font:16px/32px 'Patrick Hand',cursive;color:#14216b;border-radius:8px 0 0 8px}
+.sC .tabs span:nth-child(2){background:#ff9fb2}.sC .tabs span:nth-child(3){background:#9fe3d0}
+@media(max-width:600px){.sC .tabs,.sC .doodle{display:none}.sC{padding-left:56px}.sC::before{left:40px}.sC .holes{left:10px}}
+
+/* Compare */
+#cmp{background:#22201b;color:#f6efe0}
+#cmp h2{color:#fff}
+.rows{display:grid;gap:14px;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:12px;align-items:center}
+.row .tr{background:rgba(255,255,255,.1);border-radius:30px 12px 26px 14px;height:26px;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:inherit}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-family:'Patrick Hand',cursive;font-size:18px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio i{height:22px;border-radius:20px 8px 18px 10px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.next{margin-top:34px;max-width:70ch}
+.small{font-size:14px;opacity:.75;margin-top:10px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+
+<header class="band"><div class="in">
+<h1>Lode, drawn by hand</h1>
+<p class="lede">Three naive concepts for the Lode home screen. Same content as today: the ask box, five quick questions and four picks from the latest issue. Each one trades the riso dashboard for something that looks made by a person, and strips the UX back to fewer, plainer choices.</p>
+<nav class="nav" aria-label="Concepts"><a href="#scrap">A · Scrapbook</a><a href="#crayon">B · Picture book</a><a href="#note">C · Notebook</a><a href="#cmp">Compare</a></nav>
+</div></header>
+
+<section id="scrap" class="band"><div class="in grid">
+<div class="notes">
+<span class="tag">Concept A</span>
+<h2>Scrapbook</h2>
+<p>Each issue is a page in a scrapbook. Finds are sticky notes pinned and taped on kraft paper, colour-coded by type. It feels like a friend's collage of things worth your time.</p>
+<ul>
+<li><b>Sidebar becomes tabs</b> of torn paper across the top. Ten sections fold into five: Today, Picks, Gems, Events, Everything.</li>
+<li><b>One question first.</b> The ask box sits on its own taped card; quick questions are dashed "scribble" chips underneath.</li>
+<li><b>Notes, not cards.</b> Each find is one note: label, title, one line. Tap to flip it over for why and how.</li>
+<li><b>Done = crumple.</b> Swipe a note off the board to mark it seen; the board empties as you read.</li>
+</ul>
+</div>
+<div class="shot"><div class="mock sA" role="img" aria-label="Scrapbook concept mock-up of the Lode home screen">
+<div class="top"><span class="logo">lode</span><div class="tabs"><span>Today</span><span>Picks</span><span>Gems</span><span>Events</span><span>Everything</span></div></div>
+<div class="hello"><span class="tape"></span>
+<h3>What's worth your time today?</h3>
+<div style="font-size:16px">14 new finds · 3 deadlines this week</div>
+<div class="ask"><input id="askA" aria-label="Ask Lode" placeholder="Ask me anything about your finds…"><button aria-label="Ask">→</button></div>
+<div class="chips" style="margin-top:12px"><span>What should I try?</span><span>Deadlines?</span><span>Hidden gems</span><span>Agents</span></div>
+</div>
+<div class="cards">
+<div class="card"><span class="pin"></span><b>Top pick</b><h4>Zapier agent-built Zaps</h4><p>An agent in Claude or Cursor builds the Zap for you.</p></div>
+<div class="card"><span class="pin"></span><b>Closes 18 Dec</b><h4>Physical AI Summit London</h4><p>Three days away.</p></div>
+<div class="card"><span class="pin"></span><b>Gem</b><h4>ofinTech-Desk</h4><p>114 stars · Finance</p></div>
+<div class="card"><span class="pin"></span><b>Try it</b><h4>Kling 4.5 Preview</h4><p>45-second clips with dialogue and music.</p></div>
+</div>
+</div></div>
+</div></section>
+
+<section id="crayon" class="band"><div class="in grid">
+<div class="notes">
+<span class="tag">Concept B</span>
+<h2>Picture book</h2>
+<p>Bold flat colour, blobby crayon shapes and a mascot: Lode is a little rock with a face who digs up the finds for you. Loud, friendly, impossible to mistake for another AI dashboard.</p>
+<ul>
+<li><b>A guide, not a tool.</b> The mascot greets you, says what's new in one sentence and changes mood: shiny eyes for gems, worried for closing deadlines.</li>
+<li><b>Big buttons.</b> Every target is a thumb-sized blob; the whole home screen works one-handed on a phone.</li>
+<li><b>Hand-drawn icons</b> replace labels where they can: a star, a calendar, a gem, a lightning bolt.</li>
+<li><b>Answers as a story.</b> Ask results come back as a short list with crayon numbers for sources.</li>
+</ul>
+</div>
+<div class="shot"><div class="mock sB" role="img" aria-label="Picture book concept mock-up of the Lode home screen">
+<div class="sky">
+<div class="bar"><b style="font-family:Schoolbell,cursive;font-size:26px">lode</b><span>Issue 10 · Thu 17 Dec</span></div>
+<h3>I dug up 14 new things for you today!</h3>
+<svg class="rock wob" viewBox="0 0 200 170" aria-hidden="true">
+<ellipse cx="100" cy="160" rx="80" ry="9" fill="#1b1b3a" opacity=".18"/>
+<path d="M30 140 Q18 90 52 52 Q80 18 120 26 Q168 36 178 88 Q188 140 150 150 Q90 162 30 140Z" fill="#ff5a3c" stroke="#1b1b3a" stroke-width="5"/>
+<path d="M60 60 Q74 44 92 42" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+<circle cx="80" cy="92" r="12" fill="#fff" stroke="#1b1b3a" stroke-width="4"/><circle cx="83" cy="94" r="5" fill="#1b1b3a"/>
+<circle cx="128" cy="90" r="12" fill="#fff" stroke="#1b1b3a" stroke-width="4"/><circle cx="131" cy="92" r="5" fill="#1b1b3a"/>
+<path d="M88 118 Q106 134 124 116" stroke="#1b1b3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M150 24 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#fff" stroke="#1b1b3a" stroke-width="3"/>
+</svg>
+</div>
+<div class="body">
+<div class="ask"><input id="askB" aria-label="Ask Lode" placeholder="Ask Lode a question…"><button>Ask!</button></div>
+<div class="chips"><span>Try this week?</span><span>Deadlines</span><span>Hidden gems</span><span>New today</span></div>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6 37 22 54 23 41 34 45 51 30 42 15 51 19 34 6 23 23 22Z" fill="#ffd23f" stroke="#1b1b3a" stroke-width="3" stroke-linejoin="round"/></svg><h4>Zapier agent-built Zaps</h4><p>Top pick</p></div>
+<div class="card"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="12" width="44" height="40" rx="6" fill="#fff" stroke="#1b1b3a" stroke-width="3"/><path d="M8 24h44" stroke="#1b1b3a" stroke-width="3"/><rect x="8" y="12" width="44" height="12" rx="6" fill="#ff5a3c" stroke="#1b1b3a" stroke-width="3"/><text x="30" y="46" text-anchor="middle" font-family="Schoolbell" font-size="18" fill="#1b1b3a">18</text></svg><h4>Physical AI Summit</h4><p>Hurry, 3 days left</p></div>
+<div class="card"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 22 20 10h20l10 12-20 28Z" fill="#4fd1a5" stroke="#1b1b3a" stroke-width="3" stroke-linejoin="round"/><path d="M10 22h40M24 10l-4 12 10 28 10-28-4-12" fill="none" stroke="#1b1b3a" stroke-width="2.5"/></svg><h4>ofinTech-Desk</h4><p>Gem · 114 stars</p></div>
+<div class="card"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M34 4 12 34h16l-4 22 24-32H32Z" fill="#ffd23f" stroke="#1b1b3a" stroke-width="3" stroke-linejoin="round"/></svg><h4>Kling 4.5 Preview</h4><p>Try in 15 minutes</p></div>
+</div>
+</div>
+</div></div>
+</div></section>
+
+<section id="note" class="band"><div class="in grid">
+<div class="notes">
+<span class="tag">Concept C</span>
+<h2>Notebook</h2>
+<p>The quietest of the three. Lode is a school exercise book written in blue biro: ruled lines, a red margin, highlighter on what matters, coloured divider tabs for sections.</p>
+<ul>
+<li><b>A to-do list, not a feed.</b> Each find is a line with a hand-drawn tick box. Ticking it is the whole "seen / tried" workflow.</li>
+<li><b>Tabs on the page edge</b> replace the sidebar: Today, Gems, Events. Everything else lives behind "Jump to".</li>
+<li><b>Write to ask.</b> The ask box is just the next empty line; answers are written in below it, with sources in the margin.</li>
+<li><b>Calm by default.</b> No counts or badges; a highlighter marks the one thing that closes soon.</li>
+</ul>
+</div>
+<div class="shot"><div class="mock sC" role="img" aria-label="Notebook concept mock-up of the Lode home screen">
+<div class="holes"><i></i><i></i><i></i></div>
+<span class="date">Thu 17 Dec · issue 10</span>
+<div class="tabs"><span>Today</span><span>Gems</span><span>Events</span></div>
+<svg class="doodle" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#1c3fd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 50 40 26h40l20 24-40 54Z"/><path d="M20 50h80M46 26l-6 24 20 54 20-54-6-24"/><path d="M96 14l4 8M106 26l-8 2M88 12l0 8"/></svg>
+<h3>What's worth your time <u>today?</u></h3>
+<div class="ask"><input id="askC" aria-label="Ask Lode" placeholder="write a question on this line…"><button aria-label="Ask">?</button></div>
+<ul>
+<li class="done"><span class="box"></span><span><b>Zapier agent-built Zaps</b> <span class="k">top pick</span><br>an agent builds the Zap for you</span></li>
+<li><span class="box"></span><span><b style="background:linear-gradient(transparent 55%,#fff27a 55%)">Physical AI Summit London</b> <span class="k">closes 18 Dec</span><br>three days away</span></li>
+<li><span class="box"></span><span><b>ofinTech-Desk</b> <span class="k">gem</span><br>114 stars · finance desk app</span></li>
+<li><span class="box"></span><span><b>Kling 4.5 Preview</b> <span class="k">try</span><br>45s video clips with dialogue</span></li>
+</ul>
+</div></div>
+</div></section>
+
+<section id="cmp" class="band"><div class="in">
+<h2>How they compare</h2>
+<p class="lede" style="color:#d9d1bf">My read on each, from low to high. Scrapbook keeps the most of today's layout; the picture book is the boldest change; the notebook is the easiest to build and live with daily.</p>
+<div class="legend"><span style="--c:#ffd23f">A · Scrapbook</span><span style="--c:#ff5a3c">B · Picture book</span><span style="--c:#7aa2ff">C · Notebook</span></div>
+<div class="rows" id="rows"></div>
+<div class="next">
+<h2 style="font-size:34px">Next step</h2>
+<p>Pick one (or mix: e.g. notebook layout with the picture-book mascot) and I'll restyle <code>index.html</code> on a branch, keeping every section, search, Ask and the dark theme working, then rerun <code>ui-check.js</code>.</p>
+<p class="small">Mock-ups use finds from issue 10; the comparison scores are my judgement, not measured.</p>
+</div>
+</div></section>
+
+<script>{
+const data=[["How playful it feels",[7,10,5]],["Calm to read daily",[6,4,10]],["Works on a phone",[7,9,8]],["Effort to build",[6,9,4]],["Change from today's UI",[5,10,7]]];
+const cs=["#ffd23f","#ff5a3c","#7aa2ff"];
+document.getElementById('rows').innerHTML=data.map(([l,v])=>`<div class="row"><span>${l}</span><div class="trio">${v.map((x,i)=>`<div class="tr" title="${x}/10"><i style="width:${x*10}%;background:${cs[i]}"></i></div>`).join('')}</div></div>`).join('');
+}</script>
+</body></html>
