@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lode doodle concepts</title>
+<meta name="claude:search" content="Three naive doodle redesign concepts for Lode, a daily digest of AI finds with an ask box. Each shows a full home-screen mock-up drawn in wobbly hand-drawn lines: a monoline figure on cream and orange, a child's crayon poster in four inks, and a set of doodle characters on white tiles. Like a hand-drawn illustration style board or moodboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allison&family=Cutive+Mono&family=Gaegu:wght@400;700&family=Inter:wght@400;500;600&family=Schoolbell&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#191816);--ink:light-dark(#2a2622,#efeadf);--mut:light-dark(#5e5850,#b9b2a5);--line:light-dark(#2a2622,#efeadf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.hand{font-family:Schoolbell,'Comic Sans MS',cursive;font-weight:400}
+h1{font-size:clamp(46px,7vw,84px);line-height:1;margin:0 0 14px}
+h2{font-size:clamp(36px,4.6vw,54px);line-height:1.05;margin:0}
+h1 span,h2 span{display:inline-block}
+p{margin:0 0 12px;max-width:66ch}
+.lede{color:var(--mut)}
+.took{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:26px}
+.took div{border-top:2px dashed var(--line);padding-top:12px}
+.took b{font:400 24px Schoolbell,cursive;display:block}
+.took p{font-size:15px;color:var(--mut)}
+@media(max-width:760px){.took{grid-template-columns:minmax(0,1fr)}}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:240px 18px 220px 16px/18px 220px 16px 240px;color:var(--ink);text-decoration:none;font:20px Schoolbell,cursive}
+a:focus-visible,input:focus-visible{outline:3px solid #f2541b;outline-offset:3px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,48px);align-items:end;margin-bottom:22px}
+.head ol{margin:0;padding-left:1.2em;font-size:16px}.head li{margin-bottom:6px}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+.no{font:400 20px Schoolbell,cursive;color:#f2541b;display:block;margin-bottom:4px}
+.frame{position:relative;width:100%;aspect-ratio:1200/750;overflow:hidden;border-radius:18px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 24px 50px -20px rgba(0,0,0,.35)}
+.m{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;transform:scale(var(--k,1))}
+.m>svg{position:absolute;inset:0;width:1200px;height:750px;overflow:visible}
+.m .t{position:absolute;margin:0}
+.cap{font-size:14px;color:var(--mut);margin-top:10px}
+
+/* 1 One line */
+.m1{background:linear-gradient(90deg,#f1ece1 50%,#f2541b 50%);color:#161412}
+.m1 .sm{font:500 14px Inter,sans-serif}
+.m1 .script{font:400 128px/.82 Allison,cursive;transform:rotate(-6deg);transform-origin:left}
+.m1 .row{display:flex;gap:14px;align-items:center;font:500 16px Inter,sans-serif;width:460px;border-bottom:1.5px solid #161412;height:46px}
+.m1 .row svg{width:28px;height:28px;flex:none;overflow:visible}
+.m1 .row small{margin-left:auto;font-size:13px}
+.m1 input{font:500 17px Inter,sans-serif;background:none;border:0;width:420px;color:#161412;height:44px}
+.m1 input::placeholder{color:#3a1607}
+
+/* 2 Small voices */
+.m2{background:#f2f0e9;color:#5f5650}
+.m2 .tw{font:15px/1.45 'Cutive Mono',monospace;color:#5f5650}
+.m2 .big{font:400 76px/1 Schoolbell,cursive;letter-spacing:2px}
+.m2 .big span,.m2 .mixed span{display:inline-block}
+.m2 .say{font:400 30px/1.1 Schoolbell,cursive}
+.m2 .ln{font:400 40px/1 Schoolbell,cursive}
+.m2 input{font:400 34px Schoolbell,cursive;background:none;border:0;color:#5f5650;width:330px;height:48px}
+.m2 input::placeholder{color:#9b938a}
+
+/* 3 Doodle dudes */
+.m3{background:#0e1014;color:#111}
+.m3 .card{position:absolute;background:#fff;border-radius:26px}
+.m3 .lab{font:600 17px Inter,sans-serif;display:flex;justify-content:space-between;width:237px}
+.m3 .lab small{font:500 15px Inter;color:#6b6f76}
+.m3 .chip{display:inline-block;font:500 14px Inter,sans-serif;border:1.5px solid #111;border-radius:20px;padding:6px 14px;margin-right:8px}
+.m3 .hallo{font:700 60px/1 Gaegu,cursive}
+.m3 input{font:500 16px Inter,sans-serif;border:0;background:none;width:420px;height:44px;color:#111}
+
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px);margin-top:22px}
+.mix div{border:2px solid var(--line);border-radius:22px 14px 26px 12px/14px 24px 12px 26px;padding:16px 18px}
+.mix b{font:400 24px Schoolbell,cursive;display:block;margin-bottom:4px}
+.mix p{font-size:15px;margin:0}
+@media(max-width:860px){.mix{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px;margin-top:20px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar .tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bar i{display:block;height:16px;border-radius:12px 4px 10px 6px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font:20px Schoolbell,cursive;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="c" in2="w" scale="3"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="2" result="n"/><feComposite in="SourceAlpha" in2="n" operator="arithmetic" k2="1" k3="1.1" k4="-.55" result="s"/><feComponentTransfer in="s" result="mask"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 30 0" result="solid"/><feComposite in="solid" in2="mask" operator="in"/></filter>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+</defs></svg>
+
+<header class="band"><div class="in">
+<h1 class="hand mixed" data-t="lode, doodled">Lode, doodled</h1>
+<p class="lede">Round two, built from your three references. Each concept is the full Lode home screen with today's real content (issue 10: 14 new finds, 3 deadlines, the ask box). The drawing is now actual wobbly line work, not tidy shapes.</p>
+<div class="took">
+<div><b>From the food doodles</b><p>One continuous wobbly line, a lot of empty cream, one flat orange field, a thin script headline, tiny sans labels.</p></div>
+<div><b>From small voices</b><p>Crayon drawings in four inks, mixed-case lettering, a crossed-out mistake left in, typewriter notes, things scattered rather than gridded.</p></div>
+<div><b>From the doodle packs</b><p>Characters with eyes and legs, marker scribbles over grainy shapes, all sitting on clean white tiles on black.</p></div>
+</div>
+<nav class="nav" aria-label="Concepts"><a href="#one-line">1 · One line</a><a href="#small-voices">2 · Small voices</a><a href="#doodle-dudes">3 · Doodle dudes</a><a href="#pick">Pick or mix</a></nav>
+</div></header>
+
+<section id="one-line" class="band"><div class="in">
+<div class="head"><div><span class="no">Concept 1</span><h2 class="hand mixed" data-t="one line">One line</h2></div>
+<ol><li><b>One find at a time.</b> The figure holds up today's top pick; next swaps what it's holding (a gem for gems, a calendar for events).</li>
+<li><b>The orange half is the conversation:</b> ask on the line, answers write in underneath.</li>
+<li><b>Ten sections become two words</b> in the corners: Today and Archive.</li></ol></div>
+<div class="frame"><div class="m m1" role="img" aria-label="Concept 1 mock-up: a monoline figure holding a gem on cream, with Today's finds in script on an orange field">
+<svg id="s1"></svg>
+<p class="t sm" style="left:58px;top:50px;font:400 22px Allison,cursive">by lode.</p>
+<p class="t sm" style="left:40px;top:690px">Top pick · Zapier agent-built Zaps</p>
+<p class="t sm" style="left:420px;top:690px">next find</p>
+<p class="t sm" style="left:640px;top:30px">Today</p>
+<p class="t sm" style="left:1110px;top:30px">Archive</p>
+<p class="t script" style="left:680px;top:120px">Today's<br>&nbsp;&nbsp;&nbsp;&nbsp;Finds</p>
+<p class="t sm" style="left:900px;top:380px;width:260px;text-align:center">Fourteen new finds in issue 10.<br>Three of them close this week.</p>
+<div class="t" style="left:680px;top:448px" id="rows1">
+<div class="row"><svg data-i="star"></svg>Zapier agent-built Zaps<small>Top pick</small></div>
+<div class="row"><svg data-i="cal"></svg>Physical AI Summit London<small>Closes 18 Dec</small></div>
+<div class="row"><svg data-i="gem"></svg>ofinTech-Desk<small>114 stars</small></div>
+<div class="row"><svg data-i="bolt"></svg>Kling 4.5 Preview<small>Try it</small></div>
+</div>
+<div class="t" style="left:680px;top:660px;width:470px;border-bottom:1.5px solid #161412;display:flex"><input id="ask1" aria-label="Ask Lode" placeholder="Ask about any find…"></div>
+</div></div>
+<p class="cap">Closest to the food-doodle reference. The calmest one to use every day.</p>
+</div></section>
+
+<section id="small-voices" class="band"><div class="in">
+<div class="head"><div><span class="no">Concept 2</span><h2 class="hand mixed" data-t="small voices">Small voices</h2></div>
+<ol><li><b>The issue is a poster, not a feed.</b> Each find is a drawing; bigger means more worth your time. Tap a drawing to open it.</li>
+<li><b>Urgency is drawn in:</b> pink and "!!" for closing soon, crossed out once it's gone.</li>
+<li><b>A creature takes questions.</b> Its speech bubble is the ask box; answers come back as scribbled notes.</li></ol></div>
+<div class="frame"><div class="m m2" role="img" aria-label="Concept 2 mock-up: a child's crayon poster of today's finds in pink, yellow, green and brown">
+<svg id="s2"></svg>
+<p class="t big mixed" data-t="a pile of small finds" style="left:390px;top:26px">a pile of small finds</p>
+<p class="t tw" style="left:430px;top:128px;width:330px">This is not a feed. it is a pile of<br>small finds, dug up by hand<br>each morning.</p>
+<p class="t big mixed" data-t="issue 10" style="left:1218px;top:120px;transform:rotate(90deg);transform-origin:0 0;font-size:70px;white-space:nowrap">issue 10</p>
+<p class="t tw" style="left:150px;top:276px;width:230px">top pick: zapier<br>agent-built zaps</p>
+<p class="t say mixed" data-t="closes 18 dec!!" style="left:790px;top:282px;color:#e8336e">closes 18 dec!!</p>
+<p class="t tw" style="left:792px;top:320px">physical AI summit, london</p>
+<p class="t say mixed" data-t="ofintech-desk" style="left:300px;top:458px">ofintech-desk</p>
+<p class="t tw" style="left:300px;top:492px">114 stars · finance</p>
+<p class="t say mixed" data-t="try: kling 4.5" style="left:590px;top:450px">try: kling 4.5</p>
+<p class="t say mixed" data-t="28 news bits" style="left:990px;top:440px">28 news bits</p>
+<p class="t ln" style="left:46px;top:560px"><span id="crossed">1<s style="text-decoration:none;position:relative">3</s>4</span> new finds</p>
+<p class="t ln" style="left:46px;top:624px">thu 17 dec</p>
+<div class="t" style="left:46px;top:676px"><input id="ask2" aria-label="Ask Lode" placeholder="ask me anything…"></div>
+<p class="t say" style="left:902px;top:548px;color:#5f5650;transform:rotate(-6deg)">ask me!</p>
+</div></div>
+<p class="cap">Closest to the poster. The most personality, and the biggest change from today.</p>
+</div></section>
+
+<section id="doodle-dudes" class="band"><div class="in">
+<div class="head"><div><span class="no">Concept 3</span><h2 class="hand mixed" data-t="doodle dudes">Doodle dudes</h2></div>
+<ol><li><b>Every section is a character.</b> Gems is a gem with legs, News is a newspaper with eyes. The sidebar becomes a sticker sheet you can tap.</li>
+<li><b>Characters travel.</b> They sit beside answers to show where a source came from, and sweat when a deadline is close.</li>
+<li><b>Same structure as today.</b> Search, counts and sections stay; only the skin changes, so it's the easiest to ship.</li></ol></div>
+<div class="frame"><div class="m m3" role="img" aria-label="Concept 3 mock-up: white tiles on black, each with a doodle character for a Lode section">
+<svg id="s3"></svg>
+<p class="t" style="left:38px;top:16px;font:700 44px Gaegu,cursive;color:#fff">lode</p>
+<div class="card" style="left:330px;top:18px;width:520px;height:48px;border-radius:24px"></div>
+<div class="t" style="left:376px;top:20px"><input id="ask3" aria-label="Ask Lode" placeholder="Ask Lode anything…"></div>
+<p class="t" style="left:900px;top:30px;width:264px;text-align:right;font:500 14px Inter;color:#9aa0a8">Thu 17 Dec · issue 10</p>
+<div class="card" style="left:36px;top:88px;width:762px;height:206px"></div>
+<p class="t hallo" style="left:70px;top:112px">hallo! 14 new<br>things today</p>
+<div class="t" style="left:70px;top:238px"><span class="chip">What should I try?</span><span class="chip">Deadlines?</span><span class="chip">Hidden gems</span><span class="chip">New today</span></div>
+<div class="card" style="left:812px;top:88px;width:352px;height:206px"></div>
+<p class="t" style="left:972px;top:120px;width:176px;font:500 14px Inter;color:#c0392b">Closes soon</p>
+<p class="t" style="left:972px;top:144px;width:176px;font:600 19px/1.25 Inter">Physical AI Summit London</p>
+<p class="t" style="left:972px;top:222px;width:176px;font:500 14px Inter;color:#6b6f76">18 Dec · 3 days</p>
+<div id="tiles3"></div>
+</div></div>
+<p class="cap">Closest to the doodle packs. Keeps today's layout and search, so it's the least risky to ship.</p>
+</div></section>
+
+<section id="pick" class="band"><div class="in">
+<h2 class="hand mixed" data-t="pick or mix">Pick or mix</h2>
+<p class="lede">They share one line style, so parts swap freely. Three mixes I'd consider:</p>
+<div class="mix">
+<div><b>Calm + characters</b><p>One line's cream and orange layout, with the doodle dudes standing in for the four find types.</p></div>
+<div><b>Poster home, tidy inside</b><p>Small voices as the morning landing page; tap through to doodle-dude tiles for sections and search.</p></div>
+<div><b>Just the skin</b><p>Keep today's structure and swap in hand-drawn icons, the grain filter and marker scribbles. Smallest change.</p></div>
+</div>
+<div class="key"><span style="--c:#161412">1 · One line</span><span style="--c:#e8336e">2 · Small voices</span><span style="--c:#4a7bf7">3 · Doodle dudes</span></div>
+<div class="bars" id="bars"></div>
+<p class="cap">These scores are my own judgement, not measured.</p>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>{
+const NS='http://www.w3.org/2000/svg';let seed=11;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const pen=(svg,parent,base)=>{const rc=rough.svg(svg);return(fn,...a)=>{const last=a[a.length-1];const o=Object.assign({seed:seed++},base,last&&typeof last==='object'&&!Array.isArray(last)?a.pop():{});const g=rc[fn](...a,o);parent.appendChild(g);return g}};
+
+/* mixed-case lettering */
+const rnd=(()=>{let s=3;return()=>(s=(s*16807)%2147483647)/2147483647})();
+document.querySelectorAll('.mixed').forEach(h=>{const t=h.dataset.t;if(!t)return;h.setAttribute('aria-label',h.textContent);h.innerHTML=[...t].map((c,i)=>{if(c===' ')return '<span>&nbsp;</span>';const up=rnd()<.38?c.toUpperCase():c;const sz=(.86+rnd()*.32).toFixed(2),r=((rnd()-.5)*10).toFixed(1),y=((rnd()-.5)*.14).toFixed(2);return `<span aria-hidden="true" style="font-size:${sz}em;transform:translateY(${y}em) rotate(${r}deg)">${up}</span>`}).join('')});
+
+/* unit shapes, 0..100 box */
+const star=(()=>{const p=[];for(let i=0;i<10;i++){const r=i%2?22:48,a=-Math.PI/2+i*Math.PI/5;p.push([50+r*Math.cos(a),54+r*Math.sin(a)])}return p})();
+const shapes={
+star:{poly:star,face:[50,58]},
+gem:{poly:[[12,34],[30,10],[70,10],[88,34],[50,92]],lines:[[12,34,88,34],[30,10,40,34],[40,34,50,92],[70,10,60,34],[60,34,50,92],[50,10,40,34],[50,10,60,34]],face:[50,52]},
+cal:{rect:[12,20,76,72],lines:[[12,38,88,38],[32,10,32,28],[68,10,68,28]],face:[50,64]},
+bolt:{poly:[[60,4],[22,56],[46,56],[36,96],[80,40],[56,40],[66,4]],face:[48,44]},
+paper:{rect:[16,8,68,84],lines:[[28,62,72,62],[28,74,72,74],[28,86,60,86]],face:[50,36]},
+box:{rect:[12,32,76,60],lines:[[12,32,26,14],[26,14,90,14],[90,14,88,32],[12,32,88,32]],face:[50,62]},
+tool:{rect:[10,40,80,52],lines:[[36,40,38,24],[38,24,62,24],[62,24,64,40],[10,58,90,58]],face:[50,76]},
+horn:{poly:[[10,38],[40,38],[84,12],[84,88],[40,62],[10,62]],face:[60,50]},
+plane:{poly:[[6,52],[94,14],[62,90],[48,60]],lines:[[48,60,94,14]],face:[44,50]},
+bean:{ell:[50,54,70,84],face:[50,44]}};
+function draw(d,name,x,y,s,o={}){const S=shapes[name],P=([a,b])=>[x+a*s/100,y+b*s/100];
+ if(S.poly)d('polygon',S.poly.map(P),o.body||{});
+ if(S.rect)d('rectangle',x+S.rect[0]*s/100,y+S.rect[1]*s/100,S.rect[2]*s/100,S.rect[3]*s/100,o.body||{});
+ if(S.ell)d('ellipse',x+S.ell[0]*s/100,y+S.ell[1]*s/100,S.ell[2]*s/100,S.ell[3]*s/100,o.body||{});
+ (S.lines||[]).forEach(l=>d('line',x+l[0]*s/100,y+l[1]*s/100,x+l[2]*s/100,y+l[3]*s/100,o.line||{}));
+ return P(S.face)}
+function face(d,cx,cy,s,o={}){const e=s*.12,g=s*.1,ink=o.ink||'#111',sw=o.strokeWidth?{strokeWidth:o.strokeWidth}:{};
+ [-1,1].forEach(k=>{d('circle',cx+k*g,cy,e,{fill:'#fff',fillStyle:'solid',stroke:ink,...sw});d('circle',cx+k*g+(o.look||1.5),cy+1,e*.42,{fill:ink,fillStyle:'solid',stroke:ink,strokeWidth:1})});
+ if(o.worry)d('arc',cx,cy+s*.2,s*.16,s*.1,Math.PI,Math.PI*2,false,{stroke:ink,...sw});else d('arc',cx,cy+s*.11,s*.18,s*.12,.2,Math.PI-.2,false,{stroke:ink,...sw})}
+function legs(d,x,y,s,o={}){[[.38,.34],[.62,.66]].forEach(([a,b])=>{d('line',x+a*s,y+.94*s,x+b*s,y+1.2*s,o);d('line',x+b*s,y+1.2*s,x+b*s+(b<.5?-.1:.1)*s,y+1.2*s,o)})}
+function arms(d,x,y,s,mode,o={}){d('line',x+.12*s,y+.55*s,x-.1*s,y+(mode==='up'?.2:.74)*s,o);
+ if(mode==='wave'){d('curve',[[x+.88*s,y+.5*s],[x+1.05*s,y+.32*s],[x+1.12*s,y+.08*s]],o);d('line',x+1.18*s,y,x+1.24*s,y-.08*s,o);d('line',x+1.24*s,y+.06*s,x+1.32*s,y+.02*s,o)}
+ else d('line',x+.88*s,y+.55*s,x+1.1*s,y+(mode==='up'?.2:.74)*s,o)}
+
+/* ---------- 1 One line ---------- */
+{const svg=document.getElementById('s1'),g=el('g',{filter:'url(#wob)'},svg);
+ const d=pen(svg,g,{stroke:'#161412',strokeWidth:2.6,roughness:1.1,bowing:1.2,disableMultiStroke:true});
+ d('ellipse',92,64,130,52,{strokeWidth:1.6});
+ // gem held overhead
+ d('polygon',[[200,178],[236,128],[364,128],[400,178],[300,300]]);
+ [[200,178,400,178],[236,128,262,178],[262,178,300,300],[364,128,338,178],[338,178,300,300],[300,128,262,178],[300,128,338,178]].forEach(l=>d('line',...l));
+ [[412,110],[178,236]].forEach(([x,y])=>{d('line',x-12,y,x+12,y);d('line',x,y-12,x,y+12)});
+ d('line',420,150,438,142);d('line',170,120,186,132);
+ // hands and arms
+ d('curve',[[206,186],[192,206],[206,226],[226,214]]);d('curve',[[394,186],[408,206],[394,226],[374,214]]);
+ d('curve',[[204,224],[210,300],[246,370]]);d('curve',[[226,218],[236,292],[262,352]]);
+ d('curve',[[396,224],[390,300],[354,370]]);d('curve',[[374,218],[364,292],[338,352]]);
+ // head
+ d('curve',[[272,306],[262,330],[270,352],[300,362],[326,352],[334,326],[326,304]]);
+ d('circle',288,328,4,{fill:'#161412',fillStyle:'solid'});d('circle',312,328,4,{fill:'#161412',fillStyle:'solid'});
+ d('curve',[[292,346],[300,350],[310,345]]);d('line',300,331,296,340);
+ // body and legs
+ d('curve',[[262,352],[272,364],[300,368],[328,364],[338,352]]);
+ d('curve',[[246,370],[252,450],[258,520]]);d('curve',[[354,370],[348,450],[342,520]]);
+ d('line',258,520,342,520);d('line',282,386,282,440);
+ d('curve',[[262,520],[258,590],[252,652]]);d('curve',[[338,520],[344,590],[350,652]]);
+ d('curve',[[300,530],[296,590],[294,652]]);d('curve',[[300,530],[306,590],[308,652]]);
+ d('curve',[[252,652],[226,656],[222,666],[292,664],[294,652]]);d('curve',[[308,652],[310,664],[378,666],[374,656],[350,652]]);
+ // next arrow
+ d('curve',[[500,700],[540,694],[574,700]],{strokeWidth:2});d('line',574,700,562,690,{strokeWidth:2});d('line',574,700,560,710,{strokeWidth:2});
+ // row icons
+ document.querySelectorAll('#rows1 svg').forEach(s=>{const ig=el('g',{filter:'url(#wob)'},s);const p=pen(s,ig,{stroke:'#161412',strokeWidth:1.8,roughness:.9,disableMultiStroke:true});draw(p,s.dataset.i,0,0,28)});
+}
+
+/* ---------- 2 Small voices ---------- */
+{const svg=document.getElementById('s2'),g=el('g',{filter:'url(#crayon)'},svg);
+ const P='#e8336e',Y='#f2c53b',G='#5e9e6e',B='#5f5650';
+ const d=pen(svg,g,{strokeWidth:4.2,roughness:2.2,bowing:2,disableMultiStroke:true});
+ // green vine with beads
+ d('curve',[[70,520],[86,420],[60,330],[92,230],[70,140],[110,70],[180,56],[230,60]],{stroke:G,strokeWidth:6});
+ d('curve',[[96,520],[112,420],[86,330],[118,230],[96,140],[128,90]],{stroke:G,strokeWidth:5});
+ [[84,470],[98,380],[80,300],[104,215],[86,160],[150,70]].forEach(([x,y])=>d('circle',x,y,10,{stroke:G,fill:G,fillStyle:'solid'}));
+ // star top pick
+ draw(d,'star',150,96,160,{body:{stroke:Y,strokeWidth:5,fill:Y,fillStyle:'zigzag',hachureGap:9,fillWeight:3}});
+ face(d,230,180,110,{ink:B,strokeWidth:3});
+ [[130,92,150,112],[120,130,146,134],[318,96,300,114]].forEach(l=>d('line',...l,{stroke:Y,strokeWidth:5}));
+ 
+ // calendar pink
+ draw(d,'cal',840,150,128,{body:{stroke:P,strokeWidth:5},line:{stroke:P,strokeWidth:5}});
+ const t=el('text',{x:878,y:262,'font-family':'Schoolbell','font-size':52,fill:B},g);t.textContent='18';
+ d('curve',[[790,320],[840,312],[900,322],[960,314]],{stroke:P,strokeWidth:4});
+ // gem green with face
+ draw(d,'gem',120,330,150,{body:{stroke:G,strokeWidth:5},line:{stroke:G,strokeWidth:3.5}});
+ face(d,195,392,96,{ink:P});
+ // bolt yellow
+ draw(d,'bolt',610,300,140,{body:{stroke:Y,strokeWidth:5,fill:Y,fillStyle:'hachure',hachureGap:8,fillWeight:3}});
+ d('curve',[[580,330],[566,320],[560,300]],{stroke:P,strokeWidth:4});d('curve',[[760,350],[776,340],[778,322]],{stroke:P,strokeWidth:4});
+ // sun-bug for news
+ d('circle',1010,375,96,{stroke:B,strokeWidth:4});
+ for(let i=0;i<11;i++){const a=i*Math.PI*2/11+.2,r1=50,r2=82+((i*37)%20);d('line',1010+r1*Math.cos(a),375+r1*Math.sin(a),1010+r2*Math.cos(a),375+r2*Math.sin(a),{stroke:B,strokeWidth:3.5})}
+ face(d,1010,366,90,{ink:B});
+ // grass, scribbles, dashes
+ d('curve',[[350,690],[370,676],[390,692],[410,676],[430,692],[450,676],[470,692],[490,676],[510,692],[530,678],[550,690]],{stroke:G,strokeWidth:5});
+ [[1080,40,1190,14],[1086,62,1196,34],[1100,82,1196,58]].forEach(l=>d('line',...l,{stroke:Y,strokeWidth:9}));
+ d('line',430,262,478,244,{stroke:P,strokeWidth:9});
+ for(let i=0;i<5;i++)d('line',560+i*20,560+((i*7)%10),566+i*20,640,{stroke:G,strokeWidth:7});
+ // crossed-out 3
+ d('linearPath',[[70,566],[100,602],[74,598],[104,574],[80,606]],{stroke:P,strokeWidth:6});
+ // underlines
+ [[44,620,360,624],[44,682,290,680],[44,730,390,734]].forEach(l=>d('line',...l,{stroke:B,strokeWidth:3}));
+ // pink dog with bubble
+ d('curve',[[960,700],[950,640],[1000,620],[1080,626],[1118,640],[1124,700]],{stroke:P,strokeWidth:4.5});
+ d('curve',[[970,640],[956,606],[984,598],[1004,622]],{stroke:P,strokeWidth:4.5});
+ d('linearPath',[[994,618],[992,588],[1008,606],[1016,584],[1022,620]],{stroke:P,strokeWidth:4});
+ [[982,700,978,740],[1004,702,1006,740],[1090,700,1086,740],[1112,700,1118,740]].forEach(l=>d('line',...l,{stroke:P,strokeWidth:4.5}));
+ d('curve',[[1118,650],[1150,626],[1160,590],[1176,600]],{stroke:P,strokeWidth:4.5});
+ d('circle',984,648,8,{stroke:P,fill:P,fillStyle:'solid'});
+ d('curve',[[888,548],[880,520],[940,508],[1010,516],[1020,548],[990,570],[940,574],[930,600],[918,572],[888,566],[888,548]],{stroke:Y,strokeWidth:4});
+}
+
+/* ---------- 3 Doodle dudes ---------- */
+{const svg=document.getElementById('s3');
+ const grains=el('g',{filter:'url(#grain)'},svg),ink=el('g',{filter:'url(#wob)'},svg);
+ let gid=0;const blob=(cx,cy,w,h,c)=>{const id='gr'+gid++;const lg=el('linearGradient',{id,x1:0,y1:0,x2:.3,y2:1},svg);el('stop',{offset:0,'stop-color':c},lg);el('stop',{offset:1,'stop-color':c,'stop-opacity':0},lg);
+  const r=rough.svg(svg).generator.ellipse(cx,cy,w,h,{seed:seed++,roughness:2.5});const ps=rough.svg(svg).generator.toPaths(r);el('path',{d:ps[0].d,fill:`url(#${id})`},grains)};
+ const d=pen(svg,ink,{stroke:'#111',strokeWidth:2.6,roughness:1.4,bowing:1.4});
+ const W={fill:'#fff',fillStyle:'solid'};
+ // search magnifier
+ d('circle',358,40,18,{strokeWidth:2.2});d('line',364,47,372,55,{strokeWidth:2.2});
+ // hero dude waving + scribble underline
+ blob(690,170,200,170,'#ffb4d1');
+ const hf=draw(d,'bean',630,98,104,{body:W});face(d,hf[0],hf[1],84);legs(d,630,92,104);arms(d,630,98,104,'wave');
+ d('curve',[[70,214],[150,222],[260,212],[360,220]],{stroke:'#e5392b',strokeWidth:5,roughness:2});
+ d('curve',[[74,226],[180,232],[300,226]],{stroke:'#e5392b',strokeWidth:4,roughness:2});
+ // sweating calendar dude
+ blob(890,200,150,140,'#ffcf4a');
+ draw(d,'cal',838,118,110,{body:W});face(d,893,192,80,{worry:true});
+ d('ellipse',830,136,10,16,{stroke:'#3d7bf7',fill:'#3d7bf7',fillStyle:'solid'});d('ellipse',822,162,8,12,{stroke:'#3d7bf7',fill:'#3d7bf7',fillStyle:'solid'});
+ legs(d,838,118,110);
+ // tiles
+ const tiles=[['star','Top picks',8,'#ffd23f','wave'],['box','GitHub',20,'#8fb6ff','side'],['gem','Gems',18,'#58d6b8','up'],['tool','Skills',10,'#ff9b5a','side'],
+  ['horn','X tools',18,'#ff8fb8','side'],['paper','News',28,'#c9ced6','up'],['cal','Conferences',14,'#ff6b5e','side'],['plane','Briefings',18,'#c6a6ff','wave']];
+ const host=document.getElementById('tiles3');
+ host.innerHTML=tiles.map(([,l,n],i)=>{const x=36+(i%4)*285,y=310+Math.floor(i/4)*222;return `<div class="card" style="left:${x}px;top:${y}px;width:273px;height:208px"></div><p class="t lab" style="left:${x+18}px;top:${y+168}px">${l}<small>${n}</small></p>`}).join('');
+ host.parentNode.appendChild(svg);svg.style.zIndex=1;
+ document.querySelectorAll('.m3 .t').forEach(t=>t.style.zIndex=2);
+ tiles.forEach(([sh,,,c,arm],i)=>{const x=36+(i%4)*285,y=310+Math.floor(i/4)*222,cx=x+136;
+  blob(cx+14,y+80,150,118,c);
+  const sz=92,bx=cx-sz/2,by=y+10;
+  const f=draw(d,sh,bx,by,sz,{body:W});face(d,f[0],f[1],sz*.72,{look:i%2?-1.5:1.5});legs(d,bx,by-6,sz);arms(d,bx,by,sz,arm);
+  if(i%3===0){const pts=[];for(let k=0;k<22;k++){const a=k*.9,r=26+(k%3)*6;pts.push([cx+44+r*Math.cos(a)*.9+k*1.2,y+34+r*Math.sin(a)*.5])}d('curve',pts,{stroke:'#e5392b',strokeWidth:2,roughness:1.6})}
+  d('line',x+10,y+150,x+263,y+150,{stroke:'#e4e6ea',strokeWidth:1.4,roughness:.6})});
+}
+
+/* scale mock-ups */
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.querySelector('.m').style.setProperty('--k',e.contentRect.width/1200)));
+document.querySelectorAll('.frame').forEach(f=>ro.observe(f));
+
+/* compare bars */
+const rows=[['How playful',[5,10,8]],['Calm to read daily',[10,4,7]],['Works on a phone',[8,6,9]],['Easy to build',[7,4,9]],['Change from today',[8,10,5]]];
+const cs=['var(--line)','#e8336e','#4a7bf7'];
+document.getElementById('bars').innerHTML=rows.map(([l,v])=>`<div class="bar"><span>${l}</span><div class="tr">${v.map((x,i)=>`<div><i style="width:${x*10}%;background:${cs[i]}" title="${x} of 10"></i></div>`).join('')}</div></div>`).join('');
+}</script>
+</body></html>
