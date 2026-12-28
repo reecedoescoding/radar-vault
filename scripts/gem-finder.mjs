@@ -7,6 +7,7 @@
 // Env:  GITHUB_TOKEN        required in CI (the Action's built-in token is enough)
 //       OPENROUTER_API_KEY  optional; without it, write-ups come from a plain template
 //       GEM_MODEL           OpenRouter model id (default below)
+//       GEM_FALLBACK_MODEL  model to retry with if GEM_MODEL fails (default below)
 //       GEMS_PER_DAY        how many gems to add per run (default 5)
 //       GEM_CONTEXT         optional one line about who the gems are for, e.g. "a sports media company"
 //       GEM_USE_GH_CLI=1    use the `gh` CLI for GitHub calls instead of GITHUB_TOKEN (local runs)
@@ -24,7 +25,8 @@ const TODAY = new Date(NOW).toISOString().slice(0, 10);
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 const PER_DAY = Math.max(1, Math.min(15, Number(process.env.GEMS_PER_DAY) || 5));
 const KEEP = 300;
-const MODEL = process.env.GEM_MODEL || 'anthropic/claude-sonnet-4.5';
+const MODEL = process.env.GEM_MODEL || 'deepseek/deepseek-v4.1-flash-1214';
+const FALLBACK_MODEL = process.env.GEM_FALLBACK_MODEL || 'anthropic/claude-sonnet-4.5';
 const CONTEXT = (process.env.GEM_CONTEXT || '').slice(0, 300);
 const log = (...a) => console.log('[gems]', ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -136,7 +138,7 @@ async function enrich(c) {
 }
 
 // ---- LLM judge + writer (OpenRouter). Returns a map name -> verdict, or null on any failure.
-async function judge(cands) {
+async function judgeWith(cands, MODEL) {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) { log('no OPENROUTER_API_KEY: using template write-ups'); return null; }
   const repos = cands.map((c) => ({ name: c.r.full_name, area_guess: c.area, stars: c.r.stargazers_count, stars_per_week: Math.round(c.perWeek), language: c.r.language, topics: c.r.topics, description: c.r.description, readme_excerpt: c.readme }));
@@ -176,6 +178,17 @@ ${JSON.stringify(repos)}`;
   } catch (e) { log('OpenRouter failed:', e.message); return null; }
 }
 
+async function judge(cands) {
+  if (!process.env.OPENROUTER_API_KEY) return judgeWith(cands, MODEL);
+  for (const m of [...new Set([MODEL, FALLBACK_MODEL])]) {
+    const v = await judgeWith(cands, m);
+    if (v && v.size) { judge.model = m; return v; }
+    log(`no usable verdicts from ${m}`);
+  }
+  return null;
+}
+judge.model = MODEL;
+
 const sentence = (s) => { s = String(s || '').trim().replace(/\s+/g, ' '); return s && !/[.!?]$/.test(s) ? s + '.' : s; };
 function template(c) {
   const s = c.r.stargazers_count, w = Math.round(c.perWeek);
@@ -213,7 +226,7 @@ async function main() {
       stars: c.r.stargazers_count, stars_per_week: Math.round(c.perWeek * 10) / 10, language: c.r.language || '',
       license: c.r.license && c.r.license.spdx_id !== 'NOASSERTION' ? c.r.license.spdx_id : '',
       topics: (c.r.topics || []).slice(0, 6), created: c.r.created_at.slice(0, 10), pushed: c.r.pushed_at.slice(0, 10),
-      score: Math.round(c.final), impact: v ? Number(v.impact) : null, writer: v ? 'openrouter:' + MODEL : 'template',
+      score: Math.round(c.final), impact: v ? Number(v.impact) : null, writer: v ? 'openrouter:' + judge.model : 'template',
     };
   });
   for (const g of gems) log(`${g.score}  ${g.name}  ★${g.stars} +${g.stars_per_week}/wk  ${g.area}  ${g.tag}`);

@@ -28,7 +28,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEM_MODEL: ${{ vars.GEM_MODEL }}
+          # DeepSeek by default; a GEM_MODEL repository variable overrides it.
+          # If the model fails, the finder retries with GEM_FALLBACK_MODEL (Claude Sonnet).
+          GEM_MODEL: ${{ vars.GEM_MODEL || 'deepseek/deepseek-v4.1-flash-1214' }}
+          GEM_FALLBACK_MODEL: ${{ vars.GEM_FALLBACK_MODEL }}
           GEMS_PER_DAY: ${{ vars.GEMS_PER_DAY }}
           GEM_CONTEXT: ${{ vars.GEM_CONTEXT }}
         run: node scripts/gem-finder.mjs
